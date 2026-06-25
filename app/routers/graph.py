@@ -9,6 +9,7 @@ Returns nodes + weighted edges for force-directed visualization:
 Modes:
   GET /graph?ticker=NVDA&depth=1     ego galaxy around one company
   GET /graph?subsector=10102010      one subsector's cluster
+  GET /graph?top=50                  the N largest companies by market cap
   GET /graph                         whole-universe top edges (capped)
 """
 
@@ -108,11 +109,14 @@ def galaxy_graph(
     ticker: str | None = Query(None, description="ego graph around this company"),
     depth: int = Query(1, ge=1, le=2),
     subsector: str | None = Query(None, description="ICB subsector code cluster"),
+    top: int | None = Query(None, ge=5, le=300,
+                            description="the N largest companies by market cap"),
     min_strength: float = Query(0.3, ge=0, le=1),
     max_edges: int = Query(400, ge=10, le=2000),
     db: sqlite3.Connection = Depends(get_db),
 ):
     edges = [e for e in _all_edges(db) if e["strength"] >= min_strength]
+    force_nodes: set[str] = set()  # nodes to include even if they have no kept edge
 
     if ticker:
         t = ticker.upper()
@@ -133,6 +137,15 @@ def galaxy_graph(
         edges = [e for e in edges
                  if e["source"] in tickers and e["target"] in tickers]
         center = None
+    elif top:
+        rows = db.execute(
+            """SELECT ticker FROM companies WHERE market_cap_usd IS NOT NULL
+               ORDER BY market_cap_usd DESC LIMIT ?""", (top,)).fetchall()
+        tickers = {r[0] for r in rows}
+        edges = [e for e in edges
+                 if e["source"] in tickers and e["target"] in tickers]
+        force_nodes = tickers  # show all N largest, even unconnected ones
+        center = None
     else:
         center = None
 
@@ -140,6 +153,7 @@ def galaxy_graph(
     edges = edges[:max_edges]
     nodes = _nodes_for(db, {e["source"] for e in edges} |
                            {e["target"] for e in edges} |
+                           force_nodes |
                            ({center} if center else set()))
     return {"center": center, "node_count": len(nodes),
             "edge_count": len(edges), "nodes": nodes, "edges": edges,
