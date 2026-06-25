@@ -17,6 +17,18 @@ def test_health():
     assert counts["products"] > 10000
 
 
+def test_revenue_sources_no_duplicate_listings():
+    # revenue mix must come from ONE canonical listing — no duplicated/conflicting
+    # segments from a company's adjacent lanes (the NVDA "Compute & Networking x2" bug).
+    for t in ("NVDA", "ACMR", "AAOI", "ADI"):
+        r = client.get(f"/companies/{t}").json()
+        rs = r["revenue_sources"]
+        listing_ids = {x["listing_id"] for x in rs}
+        assert len(listing_ids) <= 1, f"{t} revenue spans multiple listings: {listing_ids}"
+        names = [x["name"] for x in rs]
+        assert len(names) == len(set(names)), f"{t} has duplicate revenue segment names"
+
+
 def test_search_ticker():
     r = client.get("/search", params={"q": "NVDA"})
     assert r.status_code == 200

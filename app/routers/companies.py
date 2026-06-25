@@ -9,6 +9,38 @@ from app.db import get_db, rows_to_dicts
 router = APIRouter(prefix="/companies", tags=["companies"])
 
 
+def _canonical_listing_id(listings: list[dict], revenue: list[dict]) -> int | None:
+    """Pick the single listing whose revenue segments represent the company.
+
+    A company can appear in several listings (a primary subsector lane plus
+    "adjacent" review lanes); each carries its own revenue-source set, which
+    otherwise shows up as duplicated / conflicting segments. We keep exactly one:
+      1. prefer comparison_scope == 'primary_subsector'
+      2. prefer a set whose disclosed percentages sum closest to 100%
+      3. then higher quality_score, then higher pipeline_consistency, then id
+    """
+    if not listings:
+        return None
+    sums: dict[int, float] = {}
+    for r in revenue:
+        if r.get("percent") is not None:
+            sums[r["listing_id"]] = sums.get(r["listing_id"], 0.0) + r["percent"]
+
+    def key(l: dict):
+        lid = l["id"]
+        has_pct = lid in sums
+        return (
+            0 if l.get("comparison_scope") == "primary_subsector" else 1,
+            0 if has_pct else 1,
+            abs(100.0 - sums[lid]) if has_pct else 1e9,
+            -(l.get("quality_score") or 0),
+            -(l.get("pipeline_consistency_score") or 0),
+            lid,
+        )
+
+    return sorted(listings, key=key)[0]["id"]
+
+
 def _company_or_404(db, ticker: str) -> dict:
     row = db.execute(
         """SELECT c.*, s.label AS subsector_label, s.sector_code, s.sector_label
@@ -33,6 +65,14 @@ def company_profile(ticker: str, db: sqlite3.Connection = Depends(get_db)):
     revenue = rows_to_dicts(db.execute(
         """SELECT * FROM revenue_sources WHERE ticker = ?
            ORDER BY listing_id, source_rank""", (t,)).fetchall())
+    # collapse to one canonical listing so revenue segments aren't duplicated
+    # across a company's primary + adjacent lanes, then drop any repeated names.
+    canonical = _canonical_listing_id(listings, revenue)
+    if canonical is not None:
+        revenue = [r for r in revenue if r["listing_id"] == canonical]
+    _seen: set = set()
+    revenue = [r for r in revenue
+               if not (r["name"] in _seen or _seen.add(r["name"]))]
     tags = rows_to_dicts(db.execute(
         "SELECT kind, tag FROM tags WHERE ticker = ?", (t,)).fetchall())
     counts = db.execute(
@@ -42,7 +82,7 @@ def company_profile(ticker: str, db: sqlite3.Connection = Depends(get_db)):
              (SELECT COUNT(*) FROM product_matches WHERE ticker = ?) AS product_matches""",
         (t, t, t)).fetchone()
     return {"company": company, "listings": listings, "revenue_sources": revenue,
-            "tags": tags, "counts": dict(counts)}
+            "canonical_listing_id": canonical, "tags": tags, "counts": dict(counts)}
 
 
 @router.get("/{ticker}/products")
