@@ -1,0 +1,21 @@
+# Render Blueprint — one-click deploy of the serving API (Docker).
+# In Render: New > Blueprint > point at the repo. Render injects $PORT and the
+# Dockerfile CMD binds to it. Free plan is fine for a demo (sleeps when idle).
+services:
+  - type: web
+    name: product-intel-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    # The DB is baked into the image, so no env vars are required.
+    # To serve from a mounted disk instead, add a disk and set DB_PATH:
+    # envVars:
+    #   - key: DB_PATH
+    #     value: /data/product_intel.db
+    # disk:
+    #   name: data
+    #   mountPath: /data
+    #   sizeGB: 1

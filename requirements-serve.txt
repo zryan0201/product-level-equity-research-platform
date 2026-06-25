@@ -1,0 +1,6 @@
+# Runtime (serving) dependencies only — the API uses sqlite3 (stdlib), so no
+# pandas/numpy here. Keeps the deploy image small and fast to build.
+# The ETL/rebuild deps (pandas, pytest, httpx) live in requirements.txt and are
+# only needed offline when regenerating product_intel.db.
+fastapi>=0.110
+uvicorn[standard]>=0.29

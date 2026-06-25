@@ -1,0 +1,29 @@
+# Keep the image tiny: ship only app/ + product_intel.db.
+# Everything below is offline/ETL/dev-only and not needed to serve.
+
+# ETL + raw data + caches (used only to rebuild the DB offline)
+etl/
+data/
+reports/
+
+# Tests & dev
+tests/
+.pytest_cache/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Docs / configs not needed at runtime
+README.md
+DEPLOY.md
+requirements.txt
+render.yaml
+fly.toml
+.git/
+.gitignore
+.DS_Store
+
+# Scratch DBs / journals
+*.db-journal
+*.db-wal
+*.sqlite

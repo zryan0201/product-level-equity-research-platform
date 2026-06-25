@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+.fuse_hidden*
+
+# SQLite transient side-files — the committed product_intel.db is self-contained.
+# (product_intel.db itself IS committed on purpose: it's the serving snapshot.)
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Scratch SEC-fetch chunk lists (regenerated on demand)
+data/sec_ext/sw_chunks/

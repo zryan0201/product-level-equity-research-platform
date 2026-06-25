@@ -1,0 +1,33 @@
+ticker,source_rank,name_prefix,decision,reason,note
+FORTY,2,Software services and other,exclude,parent_child_overlap,Subset/rollup of source 1 (Software services 92.1%)
+FORTY,3,From discontinued operations,exclude,discontinued_operations,Not part of continuing revenue mix
+CLPS,1,IT services subtotal,exclude,duplicate_axis_subtotal,Subtotal line duplicates component lines
+CLPS,2,IT consulting service,exclude,duplicate_axis,Near-duplicate of source 3 at different base
+IZM,1,Sales volume for semiconductor,exclude,volume_not_revenue,Unit-volume share misread as revenue share
+GWRE,2,Subscription,exclude,child_of_parent_source,Child of source 1 (Subscription and support)
+FROG,2,Self-managed subscription,exclude,duplicate_axis,Same subscription line at different base
+FROG,3,Subscription,exclude,duplicate_axis,Same subscription line at different base
+ACIW,2,Payment Software,exclude,overlapping_rollup,Rollup overlapping SaaS and License lines
+INUV,2,Legacy Search,exclude,superseded_legacy_line,Legacy line from different period mixed with current mix
+NXPL,3,Professional fees,exclude,not_revenue_cost_item,Cost item misread as revenue source
+MPWR,1,Storage and Computing,exclude,bad_percent_parse,100% implausible next to sibling segments
+COHU,3,Non-systems Semiconductor Test,exclude,duplicate_axis_mislabeled,Recurring/Systems axis already covers 100%
+COHU,3,Non-systems-Semiconductor Test,exclude,duplicate_axis_mislabeled,Recurring/Systems axis already covers 100%
+BLND,3,Software platform,exclude,overlapping_rollup,Rollup overlapping Consumer Banking Suite + Services (=100%)
+MCRP,3,Scrap-item,exclude,non_core_other_income,Non-core scrap income outside the product mix
+TEL,1,Digital data networks,exclude,inconsistent_extraction_unreliable,Values contradict known segment structure; whole row unreliable
+TEL,2,Automotive,exclude,inconsistent_extraction_unreliable,0.2% for TE's largest end market is implausible
+TEL,3,Industrial Solutions,exclude,inconsistent_extraction_unreliable,Axis inconsistent with sources 1-2
+VIAV,2,Product,exclude,different_axis_product_vs_service,Product/service axis mixed into segment axis
+VIAV,3,Service,exclude,different_axis_product_vs_service,Product/service axis mixed into segment axis
+BHE,3,AC&C,exclude,bad_percent_parse,79.64% inconsistent with sibling sector shares
+KOPN,1,Industrial,exclude,bad_percent_parse,100% implausible single segment
+KOPN,2,DRS Network & Imaging Systems,exclude,customer_share_not_segment,Customer concentration % misread as segment share
+KOPN,3,Collins Aerospace,exclude,customer_share_not_segment,Customer concentration % misread as segment share
+SPWR,2,New Homes Business,exclude,overlapping_rollup,Overlaps Residential Installation line
+TER,2,Product Test,exclude,different_axis_or_base,Share of a sub-base mixed into total-revenue axis
+TER,3,Robotics,exclude,different_axis_or_base,Share of a sub-base mixed into total-revenue axis
+SSYS,3,Consumables,exclude,bad_percent_parse,100% implausible next to Products + Services
+MTLS,1,Segment Adjusted EBIT %,exclude,not_revenue_ebit_metric,EBIT margin misread as revenue share
+ALOT,2,Supplies,exclude,sub_axis_of_segment,Product-type axis mixed into segment axis
+ALOT,3,Hardware,exclude,sub_axis_of_segment,Product-type axis mixed into segment axis

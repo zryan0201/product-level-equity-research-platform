@@ -1,0 +1,169 @@
+"""Company endpoints: profile, products, revenue, peers, comparables, evidence."""
+
+import sqlite3
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+
+from app.db import get_db, rows_to_dicts
+
+router = APIRouter(prefix="/companies", tags=["companies"])
+
+
+def _company_or_404(db, ticker: str) -> dict:
+    row = db.execute(
+        """SELECT c.*, s.label AS subsector_label, s.sector_code, s.sector_label
+           FROM companies c
+           LEFT JOIN subsectors s ON s.code = c.primary_subsector_code
+           WHERE c.ticker = ?""", (ticker.upper(),)).fetchone()
+    if not row:
+        raise HTTPException(404, f"unknown ticker: {ticker}")
+    return dict(row)
+
+
+@router.get("/{ticker}")
+def company_profile(ticker: str, db: sqlite3.Connection = Depends(get_db)):
+    """Full profile: company + lanes + revenue sources + tags. Backs the company page."""
+    company = _company_or_404(db, ticker)
+    t = company["ticker"]
+    listings = rows_to_dicts(db.execute(
+        """SELECT l.*, s.label AS subsector_label
+           FROM listings l LEFT JOIN subsectors s ON s.code = l.subsector_code
+           WHERE l.ticker = ? ORDER BY l.comparison_scope = 'primary_subsector' DESC""",
+        (t,)).fetchall())
+    revenue = rows_to_dicts(db.execute(
+        """SELECT * FROM revenue_sources WHERE ticker = ?
+           ORDER BY listing_id, source_rank""", (t,)).fetchall())
+    tags = rows_to_dicts(db.execute(
+        "SELECT kind, tag FROM tags WHERE ticker = ?", (t,)).fetchall())
+    counts = db.execute(
+        """SELECT
+             (SELECT COUNT(*) FROM products WHERE ticker = ?) AS products,
+             (SELECT COUNT(*) FROM peers WHERE ticker = ?) AS peers,
+             (SELECT COUNT(*) FROM product_matches WHERE ticker = ?) AS product_matches""",
+        (t, t, t)).fetchone()
+    return {"company": company, "listings": listings, "revenue_sources": revenue,
+            "tags": tags, "counts": dict(counts)}
+
+
+@router.get("/{ticker}/products")
+def company_products(
+    ticker: str,
+    granularity: str | None = None,
+    name_class: str | None = Query(
+        None, pattern="^(specific_product|named_product_line|product_category|needs_review)$",
+        description="corrected classification; use specific_product|named_product_line "
+                    "to exclude generic categories"),
+    entities_only: bool = Query(True),
+    db: sqlite3.Connection = Depends(get_db),
+):
+    """Product list for the product map / product detail pages.
+
+    Deduplicated by product name across cross-lane listings.
+    """
+    company = _company_or_404(db, ticker)
+    sql = """SELECT p.name, p.name_class, p.granularity, p.is_entity, p.source,
+                    MAX(p.description) AS description,
+                    GROUP_CONCAT(DISTINCT l.product_lane_label) AS lanes
+             FROM products p JOIN listings l ON l.id = p.listing_id
+             WHERE p.ticker = ?"""
+    params: list = [company["ticker"]]
+    if entities_only:
+        sql += " AND p.is_entity = 1"
+    if granularity:
+        sql += " AND p.granularity = ?"
+        params.append(granularity)
+    if name_class:
+        sql += " AND p.name_class = ?"
+        params.append(name_class)
+    sql += """ GROUP BY p.name, p.name_class, p.granularity, p.is_entity, p.source
+               ORDER BY CASE p.name_class
+                 WHEN 'specific_product' THEN 0
+                 WHEN 'named_product_line' THEN 1
+                 WHEN 'product_category' THEN 2 ELSE 3 END, p.name"""
+    products = rows_to_dicts(db.execute(sql, params).fetchall())
+    return {"ticker": company["ticker"], "count": len(products), "products": products}
+
+
+@router.get("/{ticker}/peers")
+def company_peers(
+    ticker: str,
+    source: str | None = Query(None, pattern="^(nlp|human)$"),
+    db: sqlite3.Connection = Depends(get_db),
+):
+    """Peer companies; human-validated rows carry analyst notes."""
+    company = _company_or_404(db, ticker)
+    sql = """SELECT p.peer_ticker, p.tier, p.score, p.method, p.source, p.note,
+                    c.name AS peer_name, c.market_cap_usd, c.quality_score
+             FROM peers p LEFT JOIN companies c ON c.ticker = p.peer_ticker
+             WHERE p.ticker = ? AND p.tier != 'reject'"""
+    params: list = [company["ticker"]]
+    if source:
+        sql += " AND p.source = ?"
+        params.append(source)
+    sql += """ ORDER BY CASE p.tier WHEN 'core_peer' THEN 0 WHEN 'partial_peer' THEN 1
+               WHEN 'adjacent_ecosystem' THEN 2 ELSE 3 END,
+               p.source = 'human' DESC, p.score DESC"""
+    peers = rows_to_dicts(db.execute(sql, params).fetchall())
+    return {"ticker": company["ticker"], "count": len(peers), "peers": peers}
+
+
+@router.get("/{ticker}/comparables")
+def company_comparables(
+    ticker: str,
+    level: str | None = Query(None, pattern="^(lane|entity)$"),
+    min_score: float = Query(0.0, ge=0, le=1),
+    db: sqlite3.Connection = Depends(get_db),
+):
+    """Product-to-product comparable matches across companies."""
+    company = _company_or_404(db, ticker)
+    sql = """SELECT m.level, m.anchor_product, m.peer_ticker, m.peer_product,
+                    m.score, m.confidence, m.tier, c.name AS peer_name
+             FROM product_matches m LEFT JOIN companies c ON c.ticker = m.peer_ticker
+             WHERE m.ticker = ? AND m.score >= ?"""
+    params: list = [company["ticker"], min_score]
+    if level:
+        sql += " AND m.level = ?"
+        params.append(level)
+    sql += " ORDER BY m.score DESC"
+    matches = rows_to_dicts(db.execute(sql, params).fetchall())
+    return {"ticker": company["ticker"], "count": len(matches), "matches": matches}
+
+
+@router.get("/{ticker}/insight")
+def company_insight(ticker: str, db: sqlite3.Connection = Depends(get_db)):
+    """AI insight card: deterministic by default, LLM-enriched when available.
+
+    Every bullet carries a `basis` pointing at the DB field it derives from.
+    """
+    import json as _json
+
+    company = _company_or_404(db, ticker)
+    row = db.execute("SELECT * FROM insights WHERE ticker = ?",
+                     (company["ticker"],)).fetchone()
+    if not row:
+        raise HTTPException(404, f"no insight generated for {ticker}")
+    r = dict(row)
+    r["bullets"] = _json.loads(r["bullets"] or "[]")
+    r["caveats"] = _json.loads(r["caveats"] or "[]")
+    return r
+
+
+@router.get("/{ticker}/evidence")
+def company_evidence(
+    ticker: str,
+    context: str | None = None,
+    db: sqlite3.Connection = Depends(get_db),
+):
+    """Evidence items (urls / cached filing paths / snippets) for the evidence viewer."""
+    company = _company_or_404(db, ticker)
+    sql = """SELECT e.listing_id, e.context, e.kind, e.value, l.product_lane_label
+             FROM evidence e JOIN listings l ON l.id = e.listing_id
+             WHERE e.ticker = ?"""
+    params: list = [company["ticker"]]
+    if context:
+        sql += " AND e.context = ?"
+        params.append(context)
+    sql += " ORDER BY e.listing_id, e.context, e.kind"
+    items = rows_to_dicts(db.execute(sql, params).fetchall())
+    return {"ticker": company["ticker"], "count": len(items),
+            "sec_filing_url": company.get("sec_filing_url"), "evidence": items}

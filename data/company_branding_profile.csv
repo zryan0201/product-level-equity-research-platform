@@ -1,0 +1,44 @@
+ticker,profile,rationale
+APH,category_native,Connector/interconnect maker; products are spec-driven part numbers without consumer-facing brands
+TEL,category_native,Connectivity and sensor components; SKU-numbered catalog business
+LFUS,category_native,Circuit protection components; catalog part-number business
+DIOD,category_native,Discrete semiconductors; part-number catalog business
+ST,category_native,Sensors sold into OEM platforms; no branded end products
+AXTI,category_native,Compound semiconductor substrate materials supplier
+MPWR,category_native,Analog power ICs sold as MP-numbered SKUs; no consumer brands
+ACN,category_native,IT consulting and outsourcing; engagements not products
+INFY,category_native,IT services and consulting (limited platform brands like Finacle held at subsidiary level)
+CTSH,category_native,IT services and consulting; engagements not products
+WIT,category_native,IT services and consulting
+GIB,category_native,IT services and consulting
+EPAM,category_native,Software engineering services
+G,category_native,Business process services
+DOX,category_native,Telecom billing/OSS software delivered as managed services
+UMC,category_native,Pure-play foundry; manufactures customer designs
+TSEM,category_native,Specialty foundry; manufactures customer designs
+ASX,category_native,OSAT assembly and test services for customer chips
+FN,category_native,Optical/electronic contract manufacturer (EMS)
+CLS,category_native,Electronics contract manufacturer (EMS)
+CDW,category_native,IT products distributor/reseller
+ARW,category_native,Electronic components distributor
+CRWV,category_native,GPU cloud infrastructure service; capacity is the product
+APLD,category_native,Data center operator
+GDS,category_native,Data center operator
+CORZ,category_native,Bitcoin mining / HPC hosting
+CIFR,category_native,Bitcoin mining
+IDCC,category_native,Patent licensing; no shipped products
+VRSN,category_native,Domain registry operator (.com/.net)
+BR,category_native,Investor communications and back-office services
+ESE,category_native,Diversified industrial holding; brands live at subsidiary level
+KSPI,single_product,Kaspi.kz super app IS the product
+RELY,single_product,Remitly consumer remittance app IS the product
+PCOR,single_product,Procore construction management platform IS the product
+TTAN,single_product,ServiceTitan trades platform IS the product
+TOST,single_product,Toast restaurant POS platform IS the product
+DOCN,single_product,DigitalOcean developer cloud platform IS the product
+KVYO,single_product,Klaviyo marketing automation platform IS the product
+HUBS,single_product,HubSpot CRM platform with Hub modules
+DDOG,single_product,Datadog observability platform with module SKUs
+MDB,single_product,MongoDB database platform IS the product; Atlas and Compass cover the branded surface
+RBRK,single_product,Rubrik Security Cloud platform IS the product; Ruby covers the AI surface
+VSAT,single_product,Satellite connectivity service; ViaSat-3 and Inmarsat GX cover the branded asset surface
