@@ -157,9 +157,16 @@ def company_comparables(
     """Product-to-product comparable matches across companies."""
     company = _company_or_404(db, ticker)
     sql = """SELECT m.level, m.anchor_product, m.peer_ticker, m.peer_product,
-                    m.score, m.confidence, m.tier, c.name AS peer_name
-             FROM product_matches m LEFT JOIN companies c ON c.ticker = m.peer_ticker
-             WHERE m.ticker = ? AND m.score >= ?"""
+                    m.score, m.confidence, m.tier, m.description, c.name AS peer_name,
+                    c.market_cap_usd AS peer_market_cap,
+                    c.primary_subsector_code AS peer_subsector_code,
+                    s.label AS peer_subsector_label
+             FROM product_matches m
+             LEFT JOIN companies c ON c.ticker = m.peer_ticker
+             LEFT JOIN subsectors s ON s.code = c.primary_subsector_code
+             WHERE m.ticker = ? AND m.score >= ?
+               AND m.anchor_product NOT LIKE '%General Review%'
+               AND m.peer_product NOT LIKE '%General Review%'"""
     params: list = [company["ticker"], min_score]
     if level:
         sql += " AND m.level = ?"
@@ -167,6 +174,29 @@ def company_comparables(
     sql += " ORDER BY m.score DESC"
     matches = rows_to_dicts(db.execute(sql, params).fetchall())
     return {"ticker": company["ticker"], "count": len(matches), "matches": matches}
+
+
+@router.get("/{ticker}/segments")
+def company_segments(ticker: str, db: sqlite3.Connection = Depends(get_db)):
+    """Per-segment quarterly revenue series (from segment_quarterly).
+
+    Powers the per-segment forecast chart. Series are revenue-share allocations
+    of the company's disclosed quarterly total (method='allocated') unless the
+    filing disclosed the segment quarterly directly.
+    """
+    company = _company_or_404(db, ticker)
+    rows = rows_to_dicts(db.execute(
+        """SELECT segment_name, breakdown_type, period_end, fiscal_year, amount, unit, method
+           FROM segment_quarterly WHERE ticker = ? ORDER BY segment_name, period_end""",
+        (company["ticker"],)).fetchall())
+    segs: dict = {}
+    for r in rows:
+        s = segs.setdefault(r["segment_name"], {
+            "name": r["segment_name"], "breakdown_type": r["breakdown_type"],
+            "unit": r["unit"], "method": r["method"], "quarterly": []})
+        s["quarterly"].append({"period_end": r["period_end"], "revenue": r["amount"]})
+    return {"ticker": company["ticker"], "count": len(segs),
+            "segments": list(segs.values())}
 
 
 @router.get("/{ticker}/insight")

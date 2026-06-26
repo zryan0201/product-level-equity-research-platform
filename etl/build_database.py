@@ -379,6 +379,9 @@ def build(release_dir: Path, out_path: Path):
 
     from etl.build_growth import build as build_growth
     print(f"Growth layer: {build_growth(out_path)}")
+
+    from etl.build_segment_intel import build as build_segment_intel
+    print(f"Segment intel: {build_segment_intel(out_path)}")
     print(f"\nDone -> {out_path}")
 
 
