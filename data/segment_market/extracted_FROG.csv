@@ -1,0 +1,15 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+FROG,Self-managed subscription,Q1,2024-03-31,2024,63.390,disclosed,0000950170-25-068025
+FROG,SaaS,Q1,2024-03-31,2024,36.921,disclosed,0000950170-25-068025
+FROG,Self-managed subscription,Q2,2024-06-30,2024,63.765,disclosed,0000950170-25-105867
+FROG,SaaS,Q2,2024-06-30,2024,39.278,disclosed,0000950170-25-105867
+FROG,Self-managed subscription,Q3,2024-09-30,2024,66.703,disclosed,0001193125-25-272362
+FROG,SaaS,Q3,2024-09-30,2024,42.353,disclosed,0001193125-25-272362
+FROG,Self-managed subscription,Q1,2025-03-31,2025,69.797,disclosed,0000950170-25-068025
+FROG,SaaS,Q1,2025-03-31,2025,52.610,disclosed,0000950170-25-068025
+FROG,Self-managed subscription,Q2,2025-06-30,2025,70.118,disclosed,0000950170-25-105867
+FROG,SaaS,Q2,2025-06-30,2025,57.102,disclosed,0000950170-25-105867
+FROG,Self-managed subscription,Q3,2025-09-30,2025,73.532,disclosed,0001193125-25-272362
+FROG,SaaS,Q3,2025-09-30,2025,63.375,disclosed,0001193125-25-272362
+FROG,Self-managed subscription,Q1,2026-03-31,2026,75.081,disclosed,0001193125-26-214647
+FROG,SaaS,Q1,2026-03-31,2026,78.896,disclosed,0001193125-26-214647

@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+PLTR,Government,FY25Q1,2025-03-31,2025,486.963,disclosed,0001321655-26-000028
+PLTR,Commercial,FY25Q1,2025-03-31,2025,396.892,disclosed,0001321655-26-000028
+PLTR,Government,FY26Q1,2026-03-31,2026,858.410,disclosed,0001321655-26-000028
+PLTR,Commercial,FY26Q1,2026-03-31,2026,774.173,disclosed,0001321655-26-000028

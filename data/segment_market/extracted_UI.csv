@@ -1,0 +1,21 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+UI,Enterprise Technology,Q1,2023-09-30,2024,380.095,disclosed,0001511737-24-000078
+UI,Service Provider Technology,Q1,2023-09-30,2024,82.983,disclosed,0001511737-24-000078
+UI,Enterprise Technology,Q2,2023-12-31,2024,391.492,disclosed,0001511737-25-000013
+UI,Service Provider Technology,Q2,2023-12-31,2024,73.462,disclosed,0001511737-25-000013
+UI,Enterprise Technology,Q3,2024-03-31,2024,414.345,disclosed,0001511737-25-000033
+UI,Service Provider Technology,Q3,2024-03-31,2024,78.652,disclosed,0001511737-25-000033
+UI,Enterprise Technology,Q4,2024-06-30,2024,431.733,disclosed,0001511737-25-000055
+UI,Service Provider Technology,Q4,2024-06-30,2024,75.728,disclosed,0001511737-25-000055
+UI,Enterprise Technology,Q1,2024-09-30,2025,470.184,disclosed,0001511737-24-000078
+UI,Service Provider Technology,Q1,2024-09-30,2025,80.160,disclosed,0001511737-24-000078
+UI,Enterprise Technology,Q2,2024-12-31,2025,518.202,disclosed,0001511737-25-000013
+UI,Service Provider Technology,Q2,2024-12-31,2025,81.677,disclosed,0001511737-25-000013
+UI,Enterprise Technology,Q3,2025-03-31,2025,585.723,disclosed,0001511737-25-000033
+UI,Service Provider Technology,Q3,2025-03-31,2025,78.447,disclosed,0001511737-25-000033
+UI,Enterprise Technology,Q4,2025-06-30,2025,680.147,disclosed,0001511737-25-000055
+UI,Service Provider Technology,Q4,2025-06-30,2025,79.006,disclosed,0001511737-25-000055
+UI,Enterprise Technology,Q1,2025-09-30,2026,657.147,disclosed,0001511737-25-000076
+UI,Service Provider Technology,Q1,2025-09-30,2026,76.626,disclosed,0001511737-25-000076
+UI,Enterprise Technology,Q2,2025-12-31,2026,728.991,disclosed,0001511737-26-000014
+UI,Service Provider Technology,Q2,2025-12-31,2026,85.876,disclosed,0001511737-26-000014

@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+EXFY,Subscription fees,FY2026 Q1,2026-03-31,2026,30.945,disclosed,0001476840-26-000032
+EXFY,Interchange,FY2026 Q1,2026-03-31,2026,5.541,disclosed,0001476840-26-000032
+EXFY,Other,FY2026 Q1,2026-03-31,2026,0.119,disclosed,0001476840-26-000032
+EXFY,Cashback rewards,FY2026 Q1,2026-03-31,2026,-2.636,disclosed,0001476840-26-000032
+EXFY,Subscription fees,FY2025 Q1,2025-03-31,2025,33.243,disclosed,0001476840-26-000032
+EXFY,Interchange,FY2025 Q1,2025-03-31,2025,5.034,disclosed,0001476840-26-000032
+EXFY,Other,FY2025 Q1,2025-03-31,2025,0.071,disclosed,0001476840-26-000032
+EXFY,Cashback rewards,FY2025 Q1,2025-03-31,2025,-2.274,disclosed,0001476840-26-000032

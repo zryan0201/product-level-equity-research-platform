@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+SMRT,Hardware,Q1,2026-03-31,2026,15.381,disclosed,0001193125-26-207630
+SMRT,Professional services,Q1,2026-03-31,2026,6.033,disclosed,0001193125-26-207630
+SMRT,Hosted services,Q1,2026-03-31,2026,17.269,disclosed,0001193125-26-207630
+SMRT,Hardware,Q1,2025-03-31,2025,18.83,disclosed,0001193125-26-207630
+SMRT,Professional services,Q1,2025-03-31,2025,3.893,disclosed,0001193125-26-207630
+SMRT,Hosted services,Q1,2025-03-31,2025,18.621,disclosed,0001193125-26-207630

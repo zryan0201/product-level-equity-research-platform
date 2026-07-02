@@ -1,0 +1,22 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+ROP,Application Software,Q1,2024-03-31,2024,895.2,disclosed,0000882835-25-000020
+ROP,Network Software,Q1,2024-03-31,2024,370.8,disclosed,0000882835-25-000020
+ROP,Technology Enabled Products,Q1,2024-03-31,2024,414.7,disclosed,0000882835-25-000020
+ROP,Application Software,Q2,2024-06-30,2024,931.8,disclosed,0000882835-25-000036
+ROP,Network Software,Q2,2024-06-30,2024,364.2,disclosed,0000882835-25-000036
+ROP,Technology Enabled Products,Q2,2024-06-30,2024,420.8,disclosed,0000882835-25-000036
+ROP,Application Software,Q3,2024-09-30,2024,984.4,disclosed,0000882835-25-000045
+ROP,Network Software,Q3,2024-09-30,2024,367.1,disclosed,0000882835-25-000045
+ROP,Technology Enabled Products,Q3,2024-09-30,2024,413.1,disclosed,0000882835-25-000045
+ROP,Application Software,Q4,2024-12-31,2024,1056.9,derived,0000882835-25-000008
+ROP,Network Software,Q4,2024-12-31,2024,373.5,derived,0000882835-25-000008
+ROP,Technology Enabled Products,Q4,2024-12-31,2024,446.7,derived,0000882835-25-000008
+ROP,Application Software,Q1,2025-03-31,2025,1068.2,disclosed,0000882835-25-000020
+ROP,Network Software,Q1,2025-03-31,2025,375.9,disclosed,0000882835-25-000020
+ROP,Technology Enabled Products,Q1,2025-03-31,2025,438.7,disclosed,0000882835-25-000020
+ROP,Application Software,Q2,2025-06-30,2025,1094.9,disclosed,0000882835-25-000036
+ROP,Network Software,Q2,2025-06-30,2025,385.4,disclosed,0000882835-25-000036
+ROP,Technology Enabled Products,Q2,2025-06-30,2025,463.3,disclosed,0000882835-25-000036
+ROP,Application Software,Q3,2025-09-30,2025,1161.0,disclosed,0000882835-25-000045
+ROP,Network Software,Q3,2025-09-30,2025,413.4,disclosed,0000882835-25-000045
+ROP,Technology Enabled Products,Q3,2025-09-30,2025,443.1,disclosed,0000882835-25-000045

@@ -1,0 +1,10 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+ESTC,Elastic Cloud,Q3,2026-01-31,2026,218.485,disclosed,0001707753-26-000006
+ESTC,Other subscription,Q3,2026-01-31,2026,207.242,disclosed,0001707753-26-000006
+ESTC,Services,Q3,2026-01-31,2026,24.154,disclosed,0001707753-26-000006
+ESTC,Elastic Cloud,Q3,2025-01-31,2025,179.996,disclosed,0001707753-26-000006
+ESTC,Other subscription,Q3,2025-01-31,2025,178.202,disclosed,0001707753-26-000006
+ESTC,Services,Q3,2025-01-31,2025,23.885,disclosed,0001707753-26-000006
+ESTC,Elastic Cloud,Q4,2025-04-30,2025,181.507,derived,0001707753-25-000021
+ESTC,Other subscription,Q4,2025-04-30,2025,180.234,derived,0001707753-25-000021
+ESTC,Services,Q4,2025-04-30,2025,26.691,derived,0001707753-25-000021

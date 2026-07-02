@@ -1,0 +1,19 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+NXPL,e-Commerce revenue,Q1,2025-03-31,2025,3.006,disclosed,0001437749-26-017156
+NXPL,Pharmacy prescription and other revenue net of PBM fees,Q1,2025-03-31,2025,9.491,disclosed,0001437749-26-017156
+NXPL,Pharmacy 340B contract revenue,Q1,2025-03-31,2025,1.429,disclosed,0001437749-26-017156
+NXPL,e-Commerce revenue,Q3,2024-09-30,2024,3.834,disclosed,0001437749-25-034525
+NXPL,Pharmacy prescription and other revenue net of PBM fees,Q3,2024-09-30,2024,9.076,disclosed,0001437749-25-034525
+NXPL,Pharmacy 340B contract revenue,Q3,2024-09-30,2024,2.457,disclosed,0001437749-25-034525
+NXPL,e-Commerce revenue,Q3,2025-09-30,2025,3.702,disclosed,0001437749-25-034525
+NXPL,Pharmacy prescription and other revenue net of PBM fees,Q3,2025-09-30,2025,9.495,disclosed,0001437749-25-034525
+NXPL,Pharmacy 340B contract revenue,Q3,2025-09-30,2025,0.555,disclosed,0001437749-25-034525
+NXPL,e-Commerce revenue,Q4,2024-12-31,2024,3.581,derived,0001437749-26-010668
+NXPL,Pharmacy prescription and other revenue net of PBM fees,Q4,2024-12-31,2024,10.985,derived,0001437749-26-010668
+NXPL,Pharmacy 340B contract revenue,Q4,2024-12-31,2024,1.667,derived,0001437749-26-010668
+NXPL,e-Commerce revenue,Q4,2025-12-31,2025,3.780,derived,0001437749-26-010668
+NXPL,Pharmacy prescription and other revenue net of PBM fees,Q4,2025-12-31,2025,7.946,derived,0001437749-26-010668
+NXPL,Pharmacy 340B contract revenue,Q4,2025-12-31,2025,1.079,derived,0001437749-26-010668
+NXPL,e-Commerce revenue,Q1,2026-03-31,2026,3.199,disclosed,0001437749-26-017156
+NXPL,Pharmacy prescription and other revenue net of PBM fees,Q1,2026-03-31,2026,4.784,disclosed,0001437749-26-017156
+NXPL,Pharmacy 340B contract revenue,Q1,2026-03-31,2026,1.872,disclosed,0001437749-26-017156

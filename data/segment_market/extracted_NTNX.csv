@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+NTNX,Subscription,Q1,2024-10-31,2025,560.696,derived,0001193125-26-085397
+NTNX,Professional services and other,Q1,2024-10-31,2025,30.26,derived,0001193125-26-085397
+NTNX,Subscription,Q2,2025-01-31,2025,624.418,disclosed,0001193125-26-085397
+NTNX,Professional services and other,Q2,2025-01-31,2025,30.303,disclosed,0001193125-26-085397
+NTNX,Subscription,Q1,2025-10-31,2026,637.84,derived,0001193125-26-085397
+NTNX,Professional services and other,Q1,2025-10-31,2026,32.736,derived,0001193125-26-085397
+NTNX,Subscription,Q2,2026-01-31,2026,690.531,disclosed,0001193125-26-085397
+NTNX,Professional services and other,Q2,2026-01-31,2026,32.294,disclosed,0001193125-26-085397

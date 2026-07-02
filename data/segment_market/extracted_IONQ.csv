@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+IONQ,Quantum hardware,Q1,2026-03-31,2026,35.709,disclosed,0001193125-26-211876
+IONQ,"""Platform, consulting and support services""",Q1,2026-03-31,2026,28.959,disclosed,0001193125-26-211876
+IONQ,Quantum hardware,Q1,2025-03-31,2025,3.063,disclosed,0001193125-26-211876
+IONQ,"""Platform, consulting and support services""",Q1,2025-03-31,2025,4.503,disclosed,0001193125-26-211876

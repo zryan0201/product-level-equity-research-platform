@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+PAY,Payment Transaction Processing Revenue,Q2,2024-06-30,2024,193.564,disclosed,0000950170-25-102218
+PAY,Other,Q2,2024-06-30,2024,3.858,disclosed,0000950170-25-102218
+PAY,Payment Transaction Processing Revenue,Q3,2024-09-30,2024,229.258,disclosed,0001193125-25-262925
+PAY,Other,Q3,2024-09-30,2024,2.313,disclosed,0001193125-25-262925
+PAY,Payment Transaction Processing Revenue,Q4,2024-12-31,2024,255.707,derived,0001193125-26-064510
+PAY,Other,Q4,2024-12-31,2024,2.170,derived,0001193125-26-064510
+PAY,Payment Transaction Processing Revenue,Q1,2025-03-31,2025,273.280,disclosed,0001193125-26-204469
+PAY,Other,Q1,2025-03-31,2025,1.955,disclosed,0001193125-26-204469
+PAY,Payment Transaction Processing Revenue,Q2,2025-06-30,2025,278.080,disclosed,0000950170-25-102218
+PAY,Other,Q2,2025-06-30,2025,1.997,disclosed,0000950170-25-102218
+PAY,Payment Transaction Processing Revenue,Q3,2025-09-30,2025,308.803,disclosed,0001193125-25-262925
+PAY,Other,Q3,2025-09-30,2025,1.934,disclosed,0001193125-25-262925
+PAY,Payment Transaction Processing Revenue,Q4,2025-12-31,2025,326.941,derived,0001193125-26-064510
+PAY,Other,Q4,2025-12-31,2025,3.517,derived,0001193125-26-064510
+PAY,Payment Transaction Processing Revenue,Q1,2026-03-31,2026,355.664,disclosed,0001193125-26-204469
+PAY,Other,Q1,2026-03-31,2026,2.777,disclosed,0001193125-26-204469

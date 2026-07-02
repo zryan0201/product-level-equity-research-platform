@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+CDNS,Product and maintenance,Q1,2024-03-31,2024,913.385,disclosed,0000813672-25-000051
+CDNS,Services,Q1,2024-03-31,2024,95.718,disclosed,0000813672-25-000051
+CDNS,Product and maintenance,Q2,2024-06-30,2024,960.457,disclosed,0000813672-25-000113
+CDNS,Services,Q2,2024-06-30,2024,100.224,disclosed,0000813672-25-000113
+CDNS,Product and maintenance,Q3,2024-09-30,2024,1100.380,disclosed,0000813672-25-000148
+CDNS,Services,Q3,2024-09-30,2024,115.119,disclosed,0000813672-25-000148
+CDNS,Product and maintenance,Q4,2024-12-31,2024,1238.778,derived,0000813672-25-000024
+CDNS,Services,Q4,2024-12-31,2024,116.939,derived,0000813672-25-000024
+CDNS,Product and maintenance,Q1,2025-03-31,2025,1110.850,disclosed,0000813672-25-000051
+CDNS,Services,Q1,2025-03-31,2025,131.516,disclosed,0000813672-25-000051
+CDNS,Product and maintenance,Q2,2025-06-30,2025,1170.510,disclosed,0000813672-25-000113
+CDNS,Services,Q2,2025-06-30,2025,104.931,disclosed,0000813672-25-000113
+CDNS,Product and maintenance,Q3,2025-09-30,2025,1207.703,disclosed,0000813672-25-000148
+CDNS,Services,Q3,2025-09-30,2025,131.135,disclosed,0000813672-25-000148
+CDNS,Product and maintenance,Q4,2025-12-31,2025,1332.937,derived,0000813672-26-000016
+CDNS,Services,Q4,2025-12-31,2025,107.418,derived,0000813672-26-000016

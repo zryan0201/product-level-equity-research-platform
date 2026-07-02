@@ -1,0 +1,12 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+KULR,Product sales,Q3,2024-09-30,2024,0.765201,disclosed,0001104659-25-113662
+KULR,Contract services,Q3,2024-09-30,2024,1.391810,disclosed,0001104659-25-113662
+KULR,IP license,Q3,2024-09-30,2024,1.028767,disclosed,0001104659-25-113662
+KULR,Product sales,Q3,2025-09-30,2025,1.624929,disclosed,0001104659-25-113662
+KULR,Contract services,Q3,2025-09-30,2025,0.362276,disclosed,0001104659-25-113662
+KULR,Grant revenue,Q3,2025-09-30,2025,0.501032,disclosed,0001104659-25-113662
+KULR,Mining of digital assets,Q3,2025-09-30,2025,4.396603,disclosed,0001104659-25-113662
+KULR,Product sales,Q4,2025-12-31,2025,0.289217,derived,0001104659-26-037918
+KULR,Contract services,Q4,2025-12-31,2025,0.244928,derived,0001104659-26-037918
+KULR,Grant revenue,Q4,2025-12-31,2025,1.385344,derived,0001104659-26-037918
+KULR,Mining of digital assets,Q4,2025-12-31,2025,0.944472,derived,0001104659-26-037918

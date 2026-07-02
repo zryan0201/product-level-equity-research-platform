@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+SPWR,Residential Solar Installation,Q3,2025-09-28,2025,38.579,disclosed,0001213900-25-123769
+SPWR,New Homes Business,Q3,2025-09-28,2025,27.116,disclosed,0001213900-25-123769
+SPWR,Dealer,Q3,2025-09-28,2025,4.31,disclosed,0001213900-25-123769
+SPWR,Residential Solar Installation,Q3,2024-09-29,2024,5.536,disclosed,0001213900-25-123769

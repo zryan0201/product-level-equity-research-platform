@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+DT,Subscription,Q3,2024-12-31,2025,417.207,disclosed,0001773383-26-000008
+DT,Service,Q3,2024-12-31,2025,18.962,disclosed,0001773383-26-000008
+DT,Subscription,Q4,2025-03-31,2025,423.570,derived,0001773383-26-000019
+DT,Service,Q4,2025-03-31,2025,21.595,derived,0001773383-26-000019
+DT,Subscription,Q3,2025-12-31,2026,493.372,disclosed,0001773383-26-000008
+DT,Service,Q3,2025-12-31,2026,22.101,disclosed,0001773383-26-000008
+DT,Subscription,Q4,2026-03-31,2026,505.754,derived,0001773383-26-000019
+DT,Service,Q4,2026-03-31,2026,25.962,derived,0001773383-26-000019

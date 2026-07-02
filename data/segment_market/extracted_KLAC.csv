@@ -1,0 +1,25 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+KLAC,Semiconductor Process Control,FY24Q1,2023-09-30,2024,2135.478,disclosed,0000319201-24-000024
+KLAC,Specialty Semiconductor Process,FY24Q1,2023-09-30,2024,126.719,disclosed,0000319201-24-000024
+KLAC,PCB and Component Inspection,FY24Q1,2023-09-30,2024,136.043,disclosed,0000319201-24-000024
+KLAC,Semiconductor Process Control,FY24Q2,2023-12-31,2024,2194.079,disclosed,0000319201-25-000004
+KLAC,Specialty Semiconductor Process,FY24Q2,2023-12-31,2024,150.065,disclosed,0000319201-25-000004
+KLAC,PCB and Component Inspection,FY24Q2,2023-12-31,2024,143.032,disclosed,0000319201-25-000004
+KLAC,Semiconductor Process Control,FY25Q1,2024-09-30,2025,2575.151,disclosed,0000319201-24-000024
+KLAC,Specialty Semiconductor Process,FY25Q1,2024-09-30,2025,128.334,disclosed,0000319201-24-000024
+KLAC,PCB and Component Inspection,FY25Q1,2024-09-30,2025,137.983,disclosed,0000319201-24-000024
+KLAC,Semiconductor Process Control,FY25Q2,2024-12-31,2025,2755.743,disclosed,0000319201-25-000004
+KLAC,Specialty Semiconductor Process,FY25Q2,2024-12-31,2025,160.407,disclosed,0000319201-25-000004
+KLAC,PCB and Component Inspection,FY25Q2,2024-12-31,2025,161.080,disclosed,0000319201-25-000004
+KLAC,Semiconductor Process Control,FY25Q3,2025-03-31,2025,2738.817,disclosed,0000319201-25-000009
+KLAC,Specialty Semiconductor Process,FY25Q3,2025-03-31,2025,156.500,disclosed,0000319201-25-000009
+KLAC,PCB and Component Inspection,FY25Q3,2025-03-31,2025,168.552,disclosed,0000319201-25-000009
+KLAC,Semiconductor Process Control,FY25Q4,2025-06-30,2025,2877.647,disclosed,0000319201-25-000020
+KLAC,Specialty Semiconductor Process,FY25Q4,2025-06-30,2025,141.866,disclosed,0000319201-25-000020
+KLAC,PCB and Component Inspection,FY25Q4,2025-06-30,2025,154.106,disclosed,0000319201-25-000020
+KLAC,Semiconductor Process Control,FY26Q1,2025-09-30,2026,2899.392,disclosed,0000319201-25-000031
+KLAC,Specialty Semiconductor Process,FY26Q1,2025-09-30,2026,119.755,disclosed,0000319201-25-000031
+KLAC,PCB and Component Inspection,FY26Q1,2025-09-30,2026,189.488,disclosed,0000319201-25-000031
+KLAC,Semiconductor Process Control,FY26Q2,2025-12-31,2026,3004.648,disclosed,0000319201-26-000006
+KLAC,Specialty Semiconductor Process,FY26Q2,2025-12-31,2026,140.577,disclosed,0000319201-26-000006
+KLAC,PCB and Component Inspection,FY26Q2,2025-12-31,2026,152.175,disclosed,0000319201-26-000006

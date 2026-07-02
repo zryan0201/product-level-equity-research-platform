@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+DOMO,Subscription,Q3,2024-10-31,2025,71.113,disclosed,0001628280-25-055921
+DOMO,Professional services and other,Q3,2024-10-31,2025,8.651,disclosed,0001628280-25-055921
+DOMO,Subscription,Q3,2025-10-31,2026,71.879,disclosed,0001628280-25-055921
+DOMO,Professional services and other,Q3,2025-10-31,2026,7.524,disclosed,0001628280-25-055921
+DOMO,Subscription,Q4,2025-01-31,2025,71.858,derived,0001628280-26-025356
+DOMO,Professional services and other,Q4,2025-01-31,2025,6.912,derived,0001628280-26-025356
+DOMO,Subscription,Q4,2026-01-31,2026,73.354,derived,0001628280-26-025356
+DOMO,Professional services and other,Q4,2026-01-31,2026,6.271,derived,0001628280-26-025356

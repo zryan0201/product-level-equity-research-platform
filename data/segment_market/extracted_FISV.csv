@@ -1,0 +1,19 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+FISV,Merchant Solutions,Q1,2024-03-31,2024,2253,disclosed,0000798354-25-000104
+FISV,Financial Solutions,Q1,2024-03-31,2024,2285,disclosed,0000798354-25-000104
+FISV,Corporate and Other,Q1,2024-03-31,2024,345,disclosed,0000798354-25-000104
+FISV,Merchant Solutions,Q1,2025-03-31,2025,2372,disclosed,0000798354-25-000104
+FISV,Financial Solutions,Q1,2025-03-31,2025,2417,disclosed,0000798354-25-000104
+FISV,Corporate and Other,Q1,2025-03-31,2025,341,disclosed,0000798354-25-000104
+FISV,Merchant Solutions,Q2,2024-06-30,2024,2410,disclosed,0000798354-25-000163
+FISV,Financial Solutions,Q2,2024-06-30,2024,2379,disclosed,0000798354-25-000163
+FISV,Corporate and Other,Q2,2024-06-30,2024,318,disclosed,0000798354-25-000163
+FISV,Merchant Solutions,Q2,2025-06-30,2025,2644,disclosed,0000798354-25-000163
+FISV,Financial Solutions,Q2,2025-06-30,2025,2552,disclosed,0000798354-25-000163
+FISV,Corporate and Other,Q2,2025-06-30,2025,320,disclosed,0000798354-25-000163
+FISV,Merchant Solutions,Q3,2024-09-30,2024,2469,disclosed,0000798354-25-000171
+FISV,Financial Solutions,Q3,2024-09-30,2024,2412,disclosed,0000798354-25-000171
+FISV,Corporate and Other,Q3,2024-09-30,2024,334,disclosed,0000798354-25-000171
+FISV,Merchant Solutions,Q3,2025-09-30,2025,2586,disclosed,0000798354-25-000171
+FISV,Financial Solutions,Q3,2025-09-30,2025,2333,disclosed,0000798354-25-000171
+FISV,Corporate and Other,Q3,2025-09-30,2025,344,disclosed,0000798354-25-000171

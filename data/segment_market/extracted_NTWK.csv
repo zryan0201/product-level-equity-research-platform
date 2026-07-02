@@ -1,0 +1,10 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+NTWK,License fees,Q3,2025-03-31,2025,0.001198,disclosed,0001493152-26-022930
+NTWK,Subscription and support,Q3,2025-03-31,2025,7.888360,disclosed,0001493152-26-022930
+NTWK,Services,Q3,2025-03-31,2025,9.654399,disclosed,0001493152-26-022930
+NTWK,License fees,Q4,2025-06-30,2025,0.523518,derived,0001493152-25-015950
+NTWK,Subscription and support,Q4,2025-06-30,2025,8.211188,derived,0001493152-25-015950
+NTWK,Services,Q4,2025-06-30,2025,9.674407,derived,0001493152-25-015950
+NTWK,License fees,Q3,2026-03-31,2026,4.728411,disclosed,0001493152-26-022930
+NTWK,Subscription and support,Q3,2026-03-31,2026,8.810115,disclosed,0001493152-26-022930
+NTWK,Services,Q3,2026-03-31,2026,6.294117,disclosed,0001493152-26-022930

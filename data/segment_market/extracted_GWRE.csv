@@ -1,0 +1,13 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+GWRE,Subscription and support,Q1,2024-10-31,2025,169.742,derived,0001528396-26-000014
+GWRE,License,Q1,2024-10-31,2025,37.370,derived,0001528396-26-000014
+GWRE,Services,Q1,2024-10-31,2025,55.789,derived,0001528396-26-000014
+GWRE,Subscription and support,Q2,2025-01-31,2025,177.838,disclosed,0001528396-26-000014
+GWRE,License,Q2,2025-01-31,2025,63.694,disclosed,0001528396-26-000014
+GWRE,Services,Q2,2025-01-31,2025,47.948,disclosed,0001528396-26-000014
+GWRE,Subscription and support,Q1,2025-10-31,2026,222.203,derived,0001528396-26-000014
+GWRE,License,Q1,2025-10-31,2026,41.967,derived,0001528396-26-000014
+GWRE,Services,Q1,2025-10-31,2026,68.469,derived,0001528396-26-000014
+GWRE,Subscription and support,Q2,2026-01-31,2026,237.209,disclosed,0001528396-26-000014
+GWRE,License,Q2,2026-01-31,2026,59.528,disclosed,0001528396-26-000014
+GWRE,Services,Q2,2026-01-31,2026,62.358,disclosed,0001528396-26-000014

@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+WK,Subscription and support,Q1 2024,2024-03-31,2024,154.979,disclosed,0001445305-25-000091
+WK,Professional services,Q1 2024,2024-03-31,2024,20.688,disclosed,0001445305-25-000091
+WK,Subscription and support,Q2 2024,2024-06-30,2024,160.735,disclosed,0001445305-25-000125
+WK,Professional services,Q2 2024,2024-06-30,2024,16.768,disclosed,0001445305-25-000125
+WK,Subscription and support,Q3 2024,2024-09-30,2024,171.035,disclosed,0001445305-25-000142
+WK,Professional services,Q3 2024,2024-09-30,2024,14.586,disclosed,0001445305-25-000142
+WK,Subscription and support,Q4 2024,2024-12-31,2024,180.897,derived,0001445305-25-000034
+WK,Professional services,Q4 2024,2024-12-31,2024,18.992,derived,0001445305-25-000034
+WK,Subscription and support,Q1 2025,2025-03-31,2025,185.512,disclosed,0001445305-25-000091
+WK,Professional services,Q1 2025,2025-03-31,2025,20.768,disclosed,0001445305-25-000091
+WK,Subscription and support,Q2 2025,2025-06-30,2025,198.223,disclosed,0001445305-25-000125
+WK,Professional services,Q2 2025,2025-06-30,2025,16.964,disclosed,0001445305-25-000125
+WK,Subscription and support,Q3 2025,2025-09-30,2025,209.560,disclosed,0001445305-25-000142
+WK,Professional services,Q3 2025,2025-09-30,2025,14.606,disclosed,0001445305-25-000142
+WK,Subscription and support,Q4 2025,2025-12-31,2025,219.332,derived,0001445305-26-000016
+WK,Professional services,Q4 2025,2025-12-31,2025,19.603,derived,0001445305-26-000016

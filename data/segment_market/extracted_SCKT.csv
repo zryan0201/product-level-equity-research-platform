@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+SCKT,United States,Q1,2026-03-31,2026,2.838126,disclosed,0000944075-26-000040
+SCKT,Europe,Q1,2026-03-31,2026,0.622816,disclosed,0000944075-26-000040
+SCKT,Asia and rest of world,Q1,2026-03-31,2026,0.239367,disclosed,0000944075-26-000040
+SCKT,United States,Q1,2025-03-31,2025,3.060782,disclosed,0000944075-26-000040
+SCKT,Europe,Q1,2025-03-31,2025,0.546078,disclosed,0000944075-26-000040
+SCKT,Asia and rest of world,Q1,2025-03-31,2025,0.359060,disclosed,0000944075-26-000040

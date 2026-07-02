@@ -1,0 +1,25 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+SNPS,Time-based products,Q1,2024-01-31,2024,805.063,disclosed,0000883241-25-000014
+SNPS,Upfront products,Q1,2024-01-31,2024,442.366,disclosed,0000883241-25-000014
+SNPS,Maintenance and service,Q1,2024-01-31,2024,263.560,disclosed,0000883241-25-000014
+SNPS,Time-based products,Q2,2024-04-30,2024,781.714,disclosed,0000883241-25-000017
+SNPS,Upfront products,Q2,2024-04-30,2024,396.389,disclosed,0000883241-25-000017
+SNPS,Maintenance and service,Q2,2024-04-30,2024,276.609,disclosed,0000883241-25-000017
+SNPS,Time-based products,Q3,2024-07-31,2024,803.147,disclosed,0000883241-25-000024
+SNPS,Upfront products,Q3,2024-07-31,2024,442.528,disclosed,0000883241-25-000024
+SNPS,Maintenance and service,Q3,2024-07-31,2024,280.074,disclosed,0000883241-25-000024
+SNPS,Time-based products,Q4,2024-10-31,2024,834.375,disclosed,0001193125-25-314200
+SNPS,Upfront products,Q4,2024-10-31,2024,520.939,disclosed,0001193125-25-314200
+SNPS,Maintenance and service,Q4,2024-10-31,2024,280.672,disclosed,0001193125-25-314200
+SNPS,Time-based products,Q1,2025-01-31,2025,828.238,disclosed,0000883241-25-000014
+SNPS,Upfront products,Q1,2025-01-31,2025,368.124,disclosed,0000883241-25-000014
+SNPS,Maintenance and service,Q1,2025-01-31,2025,258.953,disclosed,0000883241-25-000014
+SNPS,Time-based products,Q2,2025-04-30,2025,828.326,disclosed,0000883241-25-000017
+SNPS,Upfront products,Q2,2025-04-30,2025,510.676,disclosed,0000883241-25-000017
+SNPS,Maintenance and service,Q2,2025-04-30,2025,265.264,disclosed,0000883241-25-000017
+SNPS,Time-based products,Q3,2025-07-31,2025,892.364,disclosed,0000883241-25-000024
+SNPS,Upfront products,Q3,2025-07-31,2025,516.404,disclosed,0000883241-25-000024
+SNPS,Maintenance and service,Q3,2025-07-31,2025,330.969,disclosed,0000883241-25-000024
+SNPS,Time-based products,Q4,2025-10-31,2025,940.681,disclosed,0001193125-25-314200
+SNPS,Upfront products,Q4,2025-10-31,2025,615.398,disclosed,0001193125-25-314200
+SNPS,Maintenance and service,Q4,2025-10-31,2025,698.781,disclosed,0001193125-25-314200

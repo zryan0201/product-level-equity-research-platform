@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+PGY,Revenue from fees,Q1,2026-03-31,2026,298.991,disclosed,0001883085-26-000031
+PGY,Interest income,Q1,2026-03-31,2026,17.666,disclosed,0001883085-26-000031
+PGY,"Investment income (loss), net",Q1,2026-03-31,2026,1.287,disclosed,0001883085-26-000031
+PGY,Revenue from fees,Q1,2025-03-31,2025,282.704,disclosed,0001883085-26-000031
+PGY,Interest income,Q1,2025-03-31,2025,7.676,disclosed,0001883085-26-000031
+PGY,"Investment income (loss), net",Q1,2025-03-31,2025,-0.391,disclosed,0001883085-26-000031

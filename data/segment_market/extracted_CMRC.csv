@@ -1,0 +1,19 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+CMRC,Subscription Solutions,Q1,2024-03-31,2024,60.959,disclosed,0000950170-25-066379
+CMRC,Partner and Services,Q1,2024-03-31,2024,19.401,disclosed,0000950170-25-066379
+CMRC,Subscription Solutions,Q2,2024-06-30,2024,61.796,disclosed,0000950170-25-100557
+CMRC,Partner and Services,Q2,2024-06-30,2024,20.033,disclosed,0000950170-25-100557
+CMRC,Subscription Solutions,Q3,2024-09-30,2024,62.826,disclosed,0001193125-25-268071
+CMRC,Partner and Services,Q3,2024-09-30,2024,20.884,disclosed,0001193125-25-268071
+CMRC,Subscription Solutions,Q4,2024-12-31,2024,62.288,derived,0001193125-26-085687
+CMRC,Partner and Services,Q4,2024-12-31,2024,24.740,derived,0001193125-26-085687
+CMRC,Subscription Solutions,Q1,2025-03-31,2025,62.114,disclosed,0000950170-25-066379
+CMRC,Partner and Services,Q1,2025-03-31,2025,20.256,disclosed,0000950170-25-066379
+CMRC,Subscription Solutions,Q2,2025-06-30,2025,63.656,disclosed,0000950170-25-100557
+CMRC,Partner and Services,Q2,2025-06-30,2025,20.777,disclosed,0000950170-25-100557
+CMRC,Subscription Solutions,Q3,2025-09-30,2025,64.703,disclosed,0001193125-25-268071
+CMRC,Partner and Services,Q3,2025-09-30,2025,21.326,disclosed,0001193125-25-268071
+CMRC,Subscription Solutions,Q4,2025-12-31,2025,65.150,derived,0001193125-26-085687
+CMRC,Partner and Services,Q4,2025-12-31,2025,24.367,derived,0001193125-26-085687
+CMRC,Subscription Solutions,Q1,2026-03-31,2026,63.675,disclosed,0001193125-26-210321
+CMRC,Partner and Services,Q1,2026-03-31,2026,23.167,disclosed,0001193125-26-210321

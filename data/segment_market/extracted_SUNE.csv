@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+SUNE,Residential contracts,Q3,2024-09-30,2024,10.135,disclosed,0000022701-25-000015
+SUNE,Commercial contracts,Q3,2024-09-30,2024,3.940,disclosed,0000022701-25-000015
+SUNE,Service revenue,Q3,2024-09-30,2024,0.644,disclosed,0000022701-25-000015
+SUNE,Residential contracts,Q3,2025-09-30,2025,15.657,disclosed,0000022701-25-000015
+SUNE,Commercial contracts,Q3,2025-09-30,2025,2.228,disclosed,0000022701-25-000015
+SUNE,Service revenue,Q3,2025-09-30,2025,1.108,disclosed,0000022701-25-000015

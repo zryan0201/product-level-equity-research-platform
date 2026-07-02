@@ -1,0 +1,19 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+BR,Recurring revenues,Q1,2024-09-30,2025,900.3,disclosed,0001628280-25-048668
+BR,Event-driven revenues,Q1,2024-09-30,2025,63.0,disclosed,0001628280-25-048668
+BR,Distribution revenues,Q1,2024-09-30,2025,459.5,disclosed,0001628280-25-048668
+BR,Recurring revenues,Q2,2024-12-31,2025,980.2,disclosed,0001383312-25-000006
+BR,Event-driven revenues,Q2,2024-12-31,2025,124.6,disclosed,0001383312-25-000006
+BR,Distribution revenues,Q2,2024-12-31,2025,484.5,disclosed,0001383312-25-000006
+BR,Recurring revenues,Q3,2025-03-31,2025,1203.9,disclosed,0001628280-25-021409
+BR,Event-driven revenues,Q3,2025-03-31,2025,52.7,disclosed,0001628280-25-021409
+BR,Distribution revenues,Q3,2025-03-31,2025,555.0,disclosed,0001628280-25-021409
+BR,Recurring revenues,Q4,2025-06-30,2025,1423.6,derived,0001628280-25-037656
+BR,Event-driven revenues,Q4,2025-06-30,2025,79.0,derived,0001628280-25-037656
+BR,Distribution revenues,Q4,2025-06-30,2025,563.0,derived,0001628280-25-037656
+BR,Recurring revenues,Q1,2025-09-30,2026,977.5,disclosed,0001628280-25-048668
+BR,Event-driven revenues,Q1,2025-09-30,2026,113.8,disclosed,0001628280-25-048668
+BR,Distribution revenues,Q1,2025-09-30,2026,498.1,disclosed,0001628280-25-048668
+BR,Recurring revenues,Q2,2025-12-31,2026,1070.1,disclosed,0001628280-26-004859
+BR,Event-driven revenues,Q2,2025-12-31,2026,90.6,disclosed,0001628280-26-004859
+BR,Distribution revenues,Q2,2025-12-31,2026,553.2,disclosed,0001628280-26-004859

@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+ASAN,United States,Q3,2025-10-31,2026,118.487,disclosed,0001477720-25-000237
+ASAN,International,Q3,2025-10-31,2026,82.546,disclosed,0001477720-25-000237
+ASAN,United States,Q3,2024-10-31,2025,110.320,disclosed,0001477720-25-000237
+ASAN,International,Q3,2024-10-31,2025,73.562,disclosed,0001477720-25-000237
+ASAN,United States,Q4,2026-01-31,2026,121.792,derived,0001477720-26-000021
+ASAN,International,Q4,2026-01-31,2026,83.778,derived,0001477720-26-000021

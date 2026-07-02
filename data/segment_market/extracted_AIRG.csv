@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+AIRG,Enterprise,Q1,2025-03-31,2025,4.341,disclosed,0001193125-26-209133
+AIRG,Consumer,Q1,2025-03-31,2025,6.401,disclosed,0001193125-26-209133
+AIRG,Automotive,Q1,2025-03-31,2025,1.271,disclosed,0001193125-26-209133
+AIRG,Enterprise,Q1,2026-03-31,2026,4.952,disclosed,0001193125-26-209133
+AIRG,Consumer,Q1,2026-03-31,2026,5.614,disclosed,0001193125-26-209133
+AIRG,Automotive,Q1,2026-03-31,2026,0.945,disclosed,0001193125-26-209133

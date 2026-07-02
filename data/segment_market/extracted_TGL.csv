@@ -1,0 +1,15 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+TGL,Gift card or E-voucher,Q3,2026-03-31,2026,1.471469,disclosed,0001213900-26-059507
+TGL,Health care computer and food and beverage products,Q3,2026-03-31,2026,0.012812,disclosed,0001213900-26-059507
+TGL,Loyalty program,Q3,2026-03-31,2026,0.008515,disclosed,0001213900-26-059507
+TGL,Transaction,Q3,2026-03-31,2026,0.008111,disclosed,0001213900-26-059507
+TGL,Gift card or E-voucher,Q3,2025-03-31,2025,0.025786,disclosed,0001213900-26-059507
+TGL,Loyalty program,Q3,2025-03-31,2025,0.002808,disclosed,0001213900-26-059507
+TGL,Transaction,Q3,2025-03-31,2025,0.035321,disclosed,0001213900-26-059507
+TGL,Customized software development,Q3,2025-03-31,2025,0.602606,disclosed,0001213900-26-059507
+TGL,Gift card or E-voucher,Q4,2025-06-30,2025,0.055948,derived,0001213900-25-098882
+TGL,Health care computer and food and beverage products,Q4,2025-06-30,2025,0.002055,derived,0001213900-25-098882
+TGL,Loyalty program,Q4,2025-06-30,2025,0.183296,derived,0001213900-25-098882
+TGL,Transaction,Q4,2025-06-30,2025,0.020248,derived,0001213900-25-098882
+TGL,Member subscription,Q4,2025-06-30,2025,0.015826,derived,0001213900-25-098882
+TGL,Customized software development,Q4,2025-06-30,2025,0.877394,derived,0001213900-25-098882

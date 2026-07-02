@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+P,Product,Q1,2024-05-05,2025,347.384,disclosed,0001628280-25-030567
+P,Subscription services,Q1,2024-05-05,2025,346.095,disclosed,0001628280-25-030567
+P,Product,Q2,2024-08-04,2025,402.595,disclosed,0001474432-25-000046
+P,Subscription services,Q2,2024-08-04,2025,361.176,disclosed,0001474432-25-000046
+P,Product,Q3,2024-11-03,2025,454.735,disclosed,0001474432-25-000065
+P,Subscription services,Q3,2024-11-03,2025,376.337,disclosed,0001474432-25-000065
+P,Product,Q4,2025-02-02,2025,494.780,disclosed,0001474432-26-000015
+P,Subscription services,Q4,2025-02-02,2025,385.062,disclosed,0001474432-26-000015
+P,Product,Q1,2025-05-04,2026,372.144,disclosed,0001628280-25-030567
+P,Subscription services,Q1,2025-05-04,2026,406.341,disclosed,0001628280-25-030567
+P,Product,Q2,2025-08-03,2026,446.303,disclosed,0001474432-25-000046
+P,Subscription services,Q2,2025-08-03,2026,414.699,disclosed,0001474432-25-000046
+P,Product,Q3,2025-11-02,2026,534.760,disclosed,0001474432-25-000065
+P,Subscription services,Q3,2025-11-02,2026,429.693,disclosed,0001474432-25-000065
+P,Product,Q4,2026-02-01,2026,618.471,disclosed,0001474432-26-000015
+P,Subscription services,Q4,2026-02-01,2026,440.432,disclosed,0001474432-26-000015

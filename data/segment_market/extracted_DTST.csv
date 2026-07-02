@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+DTST,VoIP services,Q1,2026-03-31,2026,0.124323,disclosed,0001731122-26-000732
+DTST,Data transport services,Q1,2026-03-31,2026,0.207978,disclosed,0001731122-26-000732
+DTST,Other,Q1,2026-03-31,2026,0.014406,disclosed,0001731122-26-000732
+DTST,VoIP services,Q1,2025-03-31,2025,0.130931,disclosed,0001731122-26-000732
+DTST,Data transport services,Q1,2025-03-31,2025,0.169640,disclosed,0001731122-26-000732
+DTST,Other,Q1,2025-03-31,2025,0.012173,disclosed,0001731122-26-000732

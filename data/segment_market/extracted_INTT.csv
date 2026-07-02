@@ -1,0 +1,29 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+INTT,Thermal test,Q3,2024-09-30,2024,4.602,disclosed,0001036262-25-000029
+INTT,Thermal process,Q3,2024-09-30,2024,6.362,disclosed,0001036262-25-000029
+INTT,Semiconductor test,Q3,2024-09-30,2024,7.169,disclosed,0001036262-25-000029
+INTT,Video imaging,Q3,2024-09-30,2024,1.906,disclosed,0001036262-25-000029
+INTT,Flying probe and in-circuit testers,Q3,2024-09-30,2024,1.100,disclosed,0001036262-25-000029
+INTT,Alfamation products,Q3,2024-09-30,2024,4.173,disclosed,0001036262-25-000029
+INTT,Service/other,Q3,2024-09-30,2024,4.960,disclosed,0001036262-25-000029
+INTT,Thermal test,Q4,2024-12-31,2024,5.293,derived,0001036262-26-000012
+INTT,Thermal process,Q4,2024-12-31,2024,6.623,derived,0001036262-26-000012
+INTT,Semiconductor test,Q4,2024-12-31,2024,6.619,derived,0001036262-26-000012
+INTT,Video imaging,Q4,2024-12-31,2024,1.933,derived,0001036262-26-000012
+INTT,Flying probe and in-circuit testers,Q4,2024-12-31,2024,4.465,derived,0001036262-26-000012
+INTT,Alfamation products,Q4,2024-12-31,2024,8.112,derived,0001036262-26-000012
+INTT,Service/other,Q4,2024-12-31,2024,3.558,derived,0001036262-26-000012
+INTT,Thermal test,Q3,2025-09-30,2025,4.818,disclosed,0001036262-25-000029
+INTT,Thermal process,Q3,2025-09-30,2025,5.038,disclosed,0001036262-25-000029
+INTT,Semiconductor test,Q3,2025-09-30,2025,5.167,disclosed,0001036262-25-000029
+INTT,Video imaging,Q3,2025-09-30,2025,1.898,disclosed,0001036262-25-000029
+INTT,Flying probe and in-circuit testers,Q3,2025-09-30,2025,1.484,disclosed,0001036262-25-000029
+INTT,Alfamation products,Q3,2025-09-30,2025,3.385,disclosed,0001036262-25-000029
+INTT,Service/other,Q3,2025-09-30,2025,4.446,disclosed,0001036262-25-000029
+INTT,Thermal test,Q4,2025-12-31,2025,6.357,derived,0001036262-26-000012
+INTT,Thermal process,Q4,2025-12-31,2025,5.599,derived,0001036262-26-000012
+INTT,Semiconductor test,Q4,2025-12-31,2025,2.964,derived,0001036262-26-000012
+INTT,Video imaging,Q4,2025-12-31,2025,1.840,derived,0001036262-26-000012
+INTT,Flying probe and in-circuit testers,Q4,2025-12-31,2025,3.497,derived,0001036262-26-000012
+INTT,Alfamation products,Q4,2025-12-31,2025,7.749,derived,0001036262-26-000012
+INTT,Service/other,Q4,2025-12-31,2025,4.816,derived,0001036262-26-000012

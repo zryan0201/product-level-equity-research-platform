@@ -1,0 +1,25 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+PATH,Licenses,Q1,2024-04-30,2025,140.128,disclosed,0001734722-25-000030
+PATH,Subscription services,Q1,2024-04-30,2025,185.131,disclosed,0001734722-25-000030
+PATH,Professional services and other,Q1,2024-04-30,2025,9.853,disclosed,0001734722-25-000030
+PATH,Licenses,Q2,2024-07-31,2025,112.251,disclosed,0001734722-25-000043
+PATH,Subscription services,Q2,2024-07-31,2025,194.673,disclosed,0001734722-25-000043
+PATH,Professional services and other,Q2,2024-07-31,2025,9.329,disclosed,0001734722-25-000043
+PATH,Licenses,Q3,2024-10-31,2025,137.174,disclosed,0001734722-25-000050
+PATH,Subscription services,Q3,2024-10-31,2025,206.922,disclosed,0001734722-25-000050
+PATH,Professional services and other,Q3,2024-10-31,2025,10.557,disclosed,0001734722-25-000050
+PATH,Licenses,Q4,2025-01-31,2025,197.609,derived,0001734722-25-000007
+PATH,Subscription services,Q4,2025-01-31,2025,215.221,derived,0001734722-25-000007
+PATH,Professional services and other,Q4,2025-01-31,2025,10.816,derived,0001734722-25-000007
+PATH,Licenses,Q1,2025-04-30,2026,128.286,disclosed,0001734722-25-000030
+PATH,Subscription services,Q1,2025-04-30,2026,217.303,disclosed,0001734722-25-000030
+PATH,Professional services and other,Q1,2025-04-30,2026,11.035,disclosed,0001734722-25-000030
+PATH,Licenses,Q2,2025-07-31,2026,112.161,disclosed,0001734722-25-000043
+PATH,Subscription services,Q2,2025-07-31,2026,238.363,disclosed,0001734722-25-000043
+PATH,Professional services and other,Q2,2025-07-31,2026,11.204,disclosed,0001734722-25-000043
+PATH,Licenses,Q3,2025-10-31,2026,150.043,disclosed,0001734722-25-000050
+PATH,Subscription services,Q3,2025-10-31,2026,247.573,disclosed,0001734722-25-000050
+PATH,Professional services and other,Q3,2025-10-31,2026,13.497,disclosed,0001734722-25-000050
+PATH,Licenses,Q4,2026-01-31,2026,215.904,derived,0001734722-26-000012
+PATH,Subscription services,Q4,2026-01-31,2026,251.233,derived,0001734722-26-000012
+PATH,Professional services and other,Q4,2026-01-31,2026,13.970,derived,0001734722-26-000012

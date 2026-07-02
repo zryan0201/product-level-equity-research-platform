@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+MSN,Net product sales,Q3,2025-12-31,2026,1.804,disclosed,0001437749-26-004337
+MSN,Licensing revenue,Q3,2025-12-31,2026,0.087,disclosed,0001437749-26-004337
+MSN,Net product sales,Q3,2024-12-31,2025,3.892,disclosed,0001437749-26-004337
+MSN,Licensing revenue,Q3,2024-12-31,2025,0.111,disclosed,0001437749-26-004337
+MSN,Net product sales,Q4,2025-03-31,2025,1.758,derived,0001437749-25-021421
+MSN,Licensing revenue,Q4,2025-03-31,2025,0.088,derived,0001437749-25-021421

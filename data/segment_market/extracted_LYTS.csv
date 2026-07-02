@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+LYTS,Lighting,Q3,2025-03-31,2025,58.968,disclosed,0001437749-26-015958
+LYTS,Display Solutions,Q3,2025-03-31,2025,73.513,disclosed,0001437749-26-015958
+LYTS,Lighting,Q3,2026-03-31,2026,60.038,disclosed,0001437749-26-015958
+LYTS,Display Solutions,Q3,2026-03-31,2026,90.487,disclosed,0001437749-26-015958
+LYTS,Lighting,Q4,2025-06-30,2025,72.744,derived,0001437749-25-028862
+LYTS,Display Solutions,Q4,2025-06-30,2025,82.323,derived,0001437749-25-028862

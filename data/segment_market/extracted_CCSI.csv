@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+CCSI,Corporate,Q3,2024-09-30,2024,53.085,disclosed,0001866633-25-000025
+CCSI,SoHo,Q3,2024-09-30,2024,34.664,disclosed,0001866633-25-000025
+CCSI,Other,Q3,2024-09-30,2024,0.004,disclosed,0001866633-25-000025
+CCSI,Corporate,Q3,2025-09-30,2025,56.299,disclosed,0001866633-25-000025
+CCSI,SoHo,Q3,2025-09-30,2025,31.461,disclosed,0001866633-25-000025
+CCSI,Other,Q3,2025-09-30,2025,0.007,disclosed,0001866633-25-000025

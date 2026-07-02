@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+ALGM,Magnetic Sensors,Q3,2024-12-27,2025,113.842,disclosed,0001193125-26-030636
+ALGM,Power Integrated Circuits,Q3,2024-12-27,2025,64.030,disclosed,0001193125-26-030636
+ALGM,Magnetic Sensors,Q4,2025-03-28,2025,116.906,derived,0000950170-25-076059
+ALGM,Power Integrated Circuits,Q4,2025-03-28,2025,75.918,derived,0000950170-25-076059
+ALGM,Magnetic Sensors,Q3,2025-12-26,2026,137.771,disclosed,0001193125-26-030636
+ALGM,Power Integrated Circuits,Q3,2025-12-26,2026,91.439,disclosed,0001193125-26-030636
+ALGM,Magnetic Sensors,Q4,2026-03-27,2026,140.881,derived,0001193125-26-233537
+ALGM,Power Integrated Circuits,Q4,2026-03-27,2026,102.306,derived,0001193125-26-233537

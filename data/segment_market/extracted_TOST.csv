@@ -1,0 +1,28 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+TOST,Subscription services,Q1,2024-03-31,2024,151,disclosed,0001650164-25-000177
+TOST,Financial technology solutions,Q1,2024-03-31,2024,873,disclosed,0001650164-25-000177
+TOST,Hardware and professional services,Q1,2024-03-31,2024,51,disclosed,0001650164-25-000177
+TOST,Subscription services,Q2,2024-06-30,2024,166,disclosed,0001650164-25-000290
+TOST,Financial technology solutions,Q2,2024-06-30,2024,1023,disclosed,0001650164-25-000290
+TOST,Hardware and professional services,Q2,2024-06-30,2024,53,disclosed,0001650164-25-000290
+TOST,Subscription services,Q3,2024-09-30,2024,189,disclosed,0001650164-25-000341
+TOST,Financial technology solutions,Q3,2024-09-30,2024,1067,disclosed,0001650164-25-000341
+TOST,Hardware and professional services,Q3,2024-09-30,2024,49,disclosed,0001650164-25-000341
+TOST,Subscription services,Q4,2024-12-31,2024,200,derived,0001650164-25-000072
+TOST,Financial technology solutions,Q4,2024-12-31,2024,1090,derived,0001650164-25-000072
+TOST,Hardware and professional services,Q4,2024-12-31,2024,48,derived,0001650164-25-000072
+TOST,Subscription services,Q1,2025-03-31,2025,209,disclosed,0001650164-25-000177
+TOST,Financial technology solutions,Q1,2025-03-31,2025,1082,disclosed,0001650164-25-000177
+TOST,Hardware and professional services,Q1,2025-03-31,2025,46,disclosed,0001650164-25-000177
+TOST,Subscription services,Q2,2025-06-30,2025,227,disclosed,0001650164-25-000290
+TOST,Financial technology solutions,Q2,2025-06-30,2025,1276,disclosed,0001650164-25-000290
+TOST,Hardware and professional services,Q2,2025-06-30,2025,47,disclosed,0001650164-25-000290
+TOST,Subscription services,Q3,2025-09-30,2025,244,disclosed,0001650164-25-000341
+TOST,Financial technology solutions,Q3,2025-09-30,2025,1345,disclosed,0001650164-25-000341
+TOST,Hardware and professional services,Q3,2025-09-30,2025,44,disclosed,0001650164-25-000341
+TOST,Subscription services,Q4,2025-12-31,2025,256,derived,0001650164-26-000050
+TOST,Financial technology solutions,Q4,2025-12-31,2025,1334,derived,0001650164-26-000050
+TOST,Hardware and professional services,Q4,2025-12-31,2025,43,derived,0001650164-26-000050
+TOST,Subscription services,Q1,2026-03-31,2026,268,disclosed,0001650164-26-000114
+TOST,Financial technology solutions,Q1,2026-03-31,2026,1323,disclosed,0001650164-26-000114
+TOST,Hardware and professional services,Q1,2026-03-31,2026,39,disclosed,0001650164-26-000114

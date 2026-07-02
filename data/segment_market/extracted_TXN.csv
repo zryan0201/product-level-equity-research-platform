@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+TXN,Analog,FY25Q1,2025-03-31,2025,3210,disclosed,0000097476-26-000101
+TXN,Embedded Processing,FY25Q1,2025-03-31,2025,647,disclosed,0000097476-26-000101
+TXN,Other,FY25Q1,2025-03-31,2025,212,disclosed,0000097476-26-000101
+TXN,Analog,FY26Q1,2026-03-31,2026,3924,disclosed,0000097476-26-000101
+TXN,Embedded Processing,FY26Q1,2026-03-31,2026,723,disclosed,0000097476-26-000101
+TXN,Other,FY26Q1,2026-03-31,2026,178,disclosed,0000097476-26-000101

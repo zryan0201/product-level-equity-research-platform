@@ -1,0 +1,37 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+STM,"""Analog products, MEMS and Sensors (AM&S)""",Q1,2024-03-30,2024,1406,disclosed,0000947871-25-000422
+STM,Power and discrete products (P&D),Q1,2024-03-30,2024,631,disclosed,0000947871-25-000422
+STM,Embedded Processing (EMP),Q1,2024-03-30,2024,1047,disclosed,0000947871-25-000422
+STM,RF & Optical Communications (RF&OC),Q1,2024-03-30,2024,378,disclosed,0000947871-25-000422
+STM,"""Analog products, MEMS and Sensors (AM&S)""",Q2,2024-06-29,2024,1336,disclosed,0000947871-25-000422
+STM,Power and discrete products (P&D),Q2,2024-06-29,2024,576,disclosed,0000947871-25-000422
+STM,Embedded Processing (EMP),Q2,2024-06-29,2024,906,disclosed,0000947871-25-000422
+STM,RF & Optical Communications (RF&OC),Q2,2024-06-29,2024,410,disclosed,0000947871-25-000422
+STM,"""Analog products, MEMS and Sensors (AM&S)""",Q3,2024-09-28,2024,1340,disclosed,0000947871-25-000422
+STM,Power and discrete products (P&D),Q3,2024-09-28,2024,652,disclosed,0000947871-25-000422
+STM,Embedded Processing (EMP),Q3,2024-09-28,2024,898,disclosed,0000947871-25-000422
+STM,RF & Optical Communications (RF&OC),Q3,2024-09-28,2024,357,disclosed,0000947871-25-000422
+STM,"""Analog products, MEMS and Sensors (AM&S)""",Q4,2024-12-31,2024,1348,disclosed,0000947871-25-000422
+STM,Power and discrete products (P&D),Q4,2024-12-31,2024,602,disclosed,0000947871-25-000422
+STM,Embedded Processing (EMP),Q4,2024-12-31,2024,1002,disclosed,0000947871-25-000422
+STM,RF & Optical Communications (RF&OC),Q4,2024-12-31,2024,366,disclosed,0000947871-25-000422
+STM,"""Analog products, MEMS and Sensors (AM&S)""",Q1,2025-03-29,2025,1069,disclosed,0000947871-25-000422
+STM,Power and discrete products (P&D),Q1,2025-03-29,2025,397,disclosed,0000947871-25-000422
+STM,Embedded Processing (EMP),Q1,2025-03-29,2025,742,disclosed,0000947871-25-000422
+STM,RF & Optical Communications (RF&OC),Q1,2025-03-29,2025,306,disclosed,0000947871-25-000422
+STM,"""Analog products, MEMS and Sensors (AM&S)""",Q2,2025-06-28,2025,1133,disclosed,0000947871-25-000683
+STM,Power and discrete products (P&D),Q2,2025-06-28,2025,447,disclosed,0000947871-25-000683
+STM,Embedded Processing (EMP),Q2,2025-06-28,2025,847,disclosed,0000947871-25-000683
+STM,RF & Optical Communications (RF&OC),Q2,2025-06-28,2025,336,disclosed,0000947871-25-000683
+STM,"""Analog products, MEMS and Sensors (AM&S)""",Q3,2025-09-27,2025,1434,disclosed,0000947871-25-000920
+STM,Power and discrete products (P&D),Q3,2025-09-27,2025,429,disclosed,0000947871-25-000920
+STM,Embedded Processing (EMP),Q3,2025-09-27,2025,976,disclosed,0000947871-25-000920
+STM,RF & Optical Communications (RF&OC),Q3,2025-09-27,2025,345,disclosed,0000947871-25-000920
+STM,"""Analog products, MEMS and Sensors (AM&S)""",Q4,2025-12-31,2025,1449,disclosed,0000932787-26-000003
+STM,Power and discrete products (P&D),Q4,2025-12-31,2025,412,disclosed,0000932787-26-000003
+STM,Embedded Processing (EMP),Q4,2025-12-31,2025,1015,disclosed,0000932787-26-000003
+STM,RF & Optical Communications (RF&OC),Q4,2025-12-31,2025,449,disclosed,0000932787-26-000003
+STM,"""Analog products, MEMS and Sensors (AM&S)""",Q1,2026-03-28,2026,1318,disclosed,0000932787-26-000022
+STM,Power and discrete products (P&D),Q1,2026-03-28,2026,389,disclosed,0000932787-26-000022
+STM,Embedded Processing (EMP),Q1,2026-03-28,2026,975,disclosed,0000932787-26-000022
+STM,RF & Optical Communications (RF&OC),Q1,2026-03-28,2026,409,disclosed,0000932787-26-000022

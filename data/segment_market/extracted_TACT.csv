@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+TACT,Food service technology,Q1,2026-03-31,2026,4.692,disclosed,0001140361-26-021058
+TACT,POS automation,Q1,2026-03-31,2026,0.620,disclosed,0001140361-26-021058
+TACT,Casino and gaming,Q1,2026-03-31,2026,8.339,disclosed,0001140361-26-021058
+TACT,TransAct Services Group,Q1,2026-03-31,2026,0.764,disclosed,0001140361-26-021058
+TACT,Food service technology,Q1,2025-03-31,2025,4.908,disclosed,0001140361-26-021058
+TACT,POS automation,Q1,2025-03-31,2025,0.618,disclosed,0001140361-26-021058
+TACT,Casino and gaming,Q1,2025-03-31,2025,6.719,disclosed,0001140361-26-021058
+TACT,TransAct Services Group,Q1,2025-03-31,2025,0.808,disclosed,0001140361-26-021058

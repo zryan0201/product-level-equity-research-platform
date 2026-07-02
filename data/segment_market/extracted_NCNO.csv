@@ -1,0 +1,21 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+NCNO,United States Subscriptions - non-mortgage,Q3,2024-10-31,2025,76.272,disclosed,0001902733-25-000131
+NCNO,United States Subscriptions - mortgage,Q3,2024-10-31,2025,20.639,disclosed,0001902733-25-000131
+NCNO,United States Professional services and other,Q3,2024-10-31,2025,12.280,disclosed,0001902733-25-000131
+NCNO,International Subscriptions,Q3,2024-10-31,2025,22.983,disclosed,0001902733-25-000131
+NCNO,International Professional services and other,Q3,2024-10-31,2025,6.623,disclosed,0001902733-25-000131
+NCNO,United States Subscriptions - non-mortgage,Q3,2025-10-31,2026,84.483,disclosed,0001902733-25-000131
+NCNO,United States Subscriptions - mortgage,Q3,2025-10-31,2026,21.060,disclosed,0001902733-25-000131
+NCNO,United States Professional services and other,Q3,2025-10-31,2026,13.061,disclosed,0001902733-25-000131
+NCNO,International Subscriptions,Q3,2025-10-31,2026,27.868,disclosed,0001902733-25-000131
+NCNO,International Professional services and other,Q3,2025-10-31,2026,5.691,disclosed,0001902733-25-000131
+NCNO,United States Subscriptions - non-mortgage,Q4,2025-01-31,2025,78.535,derived,0001902733-26-000022
+NCNO,United States Subscriptions - mortgage,Q4,2025-01-31,2025,18.304,derived,0001902733-26-000022
+NCNO,United States Professional services and other,Q4,2025-01-31,2025,11.236,derived,0001902733-26-000022
+NCNO,International Subscriptions,Q4,2025-01-31,2025,28.118,derived,0001902733-26-000022
+NCNO,International Professional services and other,Q4,2025-01-31,2025,5.177,derived,0001902733-26-000022
+NCNO,United States Subscriptions - non-mortgage,Q4,2026-01-31,2026,86.316,derived,0001902733-26-000022
+NCNO,United States Subscriptions - mortgage,Q4,2026-01-31,2026,18.715,derived,0001902733-26-000022
+NCNO,United States Professional services and other,Q4,2026-01-31,2026,11.769,derived,0001902733-26-000022
+NCNO,International Subscriptions,Q4,2026-01-31,2026,28.352,derived,0001902733-26-000022
+NCNO,International Professional services and other,Q4,2026-01-31,2026,4.514,derived,0001902733-26-000022

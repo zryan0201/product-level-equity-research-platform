@@ -1,0 +1,13 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+SNOW,Product,Q1,2024-04-30,2025,789.587,disclosed,0001640147-25-000110
+SNOW,Professional services and other,Q1,2024-04-30,2025,39.122,disclosed,0001640147-25-000110
+SNOW,Product,Q2,2024-07-31,2025,829.250,disclosed,0001640147-25-000187
+SNOW,Professional services and other,Q2,2024-07-31,2025,39.573,disclosed,0001640147-25-000187
+SNOW,Product,Q3,2024-10-31,2025,900.282,disclosed,0001640147-25-000211
+SNOW,Professional services and other,Q3,2024-10-31,2025,41.812,disclosed,0001640147-25-000211
+SNOW,Product,Q1,2025-04-30,2026,996.813,disclosed,0001640147-25-000110
+SNOW,Professional services and other,Q1,2025-04-30,2026,45.261,disclosed,0001640147-25-000110
+SNOW,Product,Q2,2025-07-31,2026,1090.496,disclosed,0001640147-25-000187
+SNOW,Professional services and other,Q2,2025-07-31,2026,54.473,disclosed,0001640147-25-000187
+SNOW,Product,Q3,2025-10-31,2026,1158.377,disclosed,0001640147-25-000211
+SNOW,Professional services and other,Q3,2025-10-31,2026,54.532,disclosed,0001640147-25-000211

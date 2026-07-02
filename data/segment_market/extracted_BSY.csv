@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+BSY,Subscriptions,Q1,2026-03-31,2026,392.484,disclosed,0001031308-26-000017
+BSY,Perpetual licenses,Q1,2026-03-31,2026,9.057,disclosed,0001031308-26-000017
+BSY,Services,Q1,2026-03-31,2026,22.640,disclosed,0001031308-26-000017
+BSY,Subscriptions,Q1,2025-03-31,2025,342.318,disclosed,0001031308-26-000017
+BSY,Perpetual licenses,Q1,2025-03-31,2025,10.792,disclosed,0001031308-26-000017
+BSY,Services,Q1,2025-03-31,2025,17.432,disclosed,0001031308-26-000017

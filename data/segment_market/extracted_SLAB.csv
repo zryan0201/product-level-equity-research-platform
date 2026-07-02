@@ -1,0 +1,13 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+SLAB,Industrial & Commercial,Q1,2024-03-30,2024,65.262,disclosed,0001038074-25-000008
+SLAB,Home & Life,Q1,2024-03-30,2024,41.113,disclosed,0001038074-25-000008
+SLAB,Industrial & Commercial,Q2,2024-06-29,2024,88.083,disclosed,0001038074-25-000014
+SLAB,Home & Life,Q2,2024-06-29,2024,57.284,disclosed,0001038074-25-000014
+SLAB,Industrial & Commercial,Q3,2024-09-28,2024,96.496,disclosed,0001038074-25-000023
+SLAB,Home & Life,Q3,2024-09-28,2024,69.899,disclosed,0001038074-25-000023
+SLAB,Industrial & Commercial,Q1,2025-04-05,2025,95.976,disclosed,0001038074-25-000008
+SLAB,Home & Life,Q1,2025-04-05,2025,81.738,disclosed,0001038074-25-000008
+SLAB,Industrial & Commercial,Q2,2025-07-05,2025,109.787,disclosed,0001038074-25-000014
+SLAB,Home & Life,Q2,2025-07-05,2025,83.058,disclosed,0001038074-25-000014
+SLAB,Industrial & Commercial,Q3,2025-10-04,2025,117.614,disclosed,0001038074-25-000023
+SLAB,Home & Life,Q3,2025-10-04,2025,88.385,disclosed,0001038074-25-000023

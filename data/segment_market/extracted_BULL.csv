@@ -1,0 +1,37 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+BULL,Equity and option order flow rebates,Q1,2024-03-31,2024,43.912,reported,0001213900-25-046933
+BULL,Interest related income,Q1,2024-03-31,2024,32.498,reported,0001213900-25-046933
+BULL,Handling charge income,Q1,2024-03-31,2024,9.705,reported,0001213900-25-046933
+BULL,Other revenues,Q1,2024-03-31,2024,2.821,reported,0001213900-25-046933
+BULL,Equity and option order flow rebates,Q2,2024-06-30,2024,43.317,reported,0001213900-25-081746
+BULL,Interest related income,Q2,2024-06-30,2024,31.899,reported,0001213900-25-081746
+BULL,Handling charge income,Q2,2024-06-30,2024,10.365,reported,0001213900-25-081746
+BULL,Other revenues,Q2,2024-06-30,2024,4.315,reported,0001213900-25-081746
+BULL,Equity and option order flow rebates,Q3,2024-09-30,2024,51.425,reported,0001213900-25-113140
+BULL,Interest related income,Q3,2024-09-30,2024,32.983,reported,0001213900-25-113140
+BULL,Handling charge income,Q3,2024-09-30,2024,13.731,reported,0001213900-25-113140
+BULL,Other revenues,Q3,2024-09-30,2024,3.000,reported,0001213900-25-113140
+BULL,Equity and option order flow rebates,Q4,2024-12-31,2024,58.415,reported,0001213900-26-023688
+BULL,Interest related income,Q4,2024-12-31,2024,33.072,reported,0001213900-26-023688
+BULL,Handling charge income,Q4,2024-12-31,2024,15.243,reported,0001213900-26-023688
+BULL,Other revenues,Q4,2024-12-31,2024,3.527,reported,0001213900-26-023688
+BULL,Equity and option order flow rebates,Q1,2025-03-31,2025,64.111,reported,0001213900-25-046933
+BULL,Interest related income,Q1,2025-03-31,2025,31.140,reported,0001213900-25-046933
+BULL,Handling charge income,Q1,2025-03-31,2025,17.547,reported,0001213900-25-046933
+BULL,Other revenues,Q1,2025-03-31,2025,4.571,reported,0001213900-25-046933
+BULL,Equity and option order flow rebates,Q2,2025-06-30,2025,68.689,reported,0001213900-25-081746
+BULL,Interest related income,Q2,2025-06-30,2025,36.287,reported,0001213900-25-081746
+BULL,Handling charge income,Q2,2025-06-30,2025,20.106,reported,0001213900-25-081746
+BULL,Other revenues,Q2,2025-06-30,2025,6.412,reported,0001213900-25-081746
+BULL,Equity and option order flow rebates,Q3,2025-09-30,2025,83.657,reported,0001213900-25-113140
+BULL,Interest related income,Q3,2025-09-30,2025,43.359,reported,0001213900-25-113140
+BULL,Handling charge income,Q3,2025-09-30,2025,23.336,reported,0001213900-25-113140
+BULL,Other revenues,Q3,2025-09-30,2025,6.583,reported,0001213900-25-113140
+BULL,Equity and option order flow rebates,Q4,2025-12-31,2025,87.669,reported,0001213900-26-023688
+BULL,Interest related income,Q4,2025-12-31,2025,43.470,reported,0001213900-26-023688
+BULL,Handling charge income,Q4,2025-12-31,2025,26.305,reported,0001213900-26-023688
+BULL,Other revenues,Q4,2025-12-31,2025,7.754,reported,0001213900-26-023688
+BULL,Equity and option order flow rebates,Q1,2026-03-31,2026,84.393,reported,0001213900-26-060085
+BULL,Interest related income,Q1,2026-03-31,2026,40.050,reported,0001213900-26-060085
+BULL,Handling charge income,Q1,2026-03-31,2026,26.413,reported,0001213900-26-060085
+BULL,Other revenues,Q1,2026-03-31,2026,9.072,reported,0001213900-26-060085

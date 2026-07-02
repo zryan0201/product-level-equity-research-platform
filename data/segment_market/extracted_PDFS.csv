@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+PDFS,Platform,Q1,2026-03-31,2026,50.936,disclosed,0001437749-26-015610
+PDFS,Volume-based,Q1,2026-03-31,2026,9.194,disclosed,0001437749-26-015610
+PDFS,Platform,Q1,2025-03-31,2025,37.321,disclosed,0001437749-26-015610
+PDFS,Volume-based,Q1,2025-03-31,2025,10.457,disclosed,0001437749-26-015610

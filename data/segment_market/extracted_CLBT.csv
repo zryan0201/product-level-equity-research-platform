@@ -1,0 +1,33 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+CLBT,Subscription services,Q2,2024-06-30,2024,65.738,disclosed,0001213900-25-076023
+CLBT,Term-license,Q2,2024-06-30,2024,19.630,disclosed,0001213900-25-076023
+CLBT,Other non-recurring,Q2,2024-06-30,2024,3.486,disclosed,0001213900-25-076023
+CLBT,Professional services,Q2,2024-06-30,2024,6.860,disclosed,0001213900-25-076023
+CLBT,Subscription services,Q3,2024-09-30,2024,69.339,disclosed,0001213900-25-109216
+CLBT,Term-license,Q3,2024-09-30,2024,24.038,disclosed,0001213900-25-109216
+CLBT,Other non-recurring,Q3,2024-09-30,2024,3.938,disclosed,0001213900-25-109216
+CLBT,Professional services,Q3,2024-09-30,2024,9.543,disclosed,0001213900-25-109216
+CLBT,Subscription services,Q4,2024-12-31,2024,73.848,disclosed,0001213900-26-014582
+CLBT,Term-license,Q4,2024-12-31,2024,21.220,disclosed,0001213900-26-014582
+CLBT,Other non-recurring,Q4,2024-12-31,2024,6.293,disclosed,0001213900-26-014582
+CLBT,Professional services,Q4,2024-12-31,2024,7.688,disclosed,0001213900-26-014582
+CLBT,Subscription services,Q1,2025-03-31,2025,76.688,disclosed,0001213900-26-056220
+CLBT,Term-license,Q1,2025-03-31,2025,19.141,disclosed,0001213900-26-056220
+CLBT,Other non-recurring,Q1,2025-03-31,2025,4.411,disclosed,0001213900-26-056220
+CLBT,Professional services,Q1,2025-03-31,2025,7.309,disclosed,0001213900-26-056220
+CLBT,Subscription services,Q2,2025-06-30,2025,80.814,disclosed,0001213900-25-076023
+CLBT,Term-license,Q2,2025-06-30,2025,22.147,disclosed,0001213900-25-076023
+CLBT,Other non-recurring,Q2,2025-06-30,2025,3.292,disclosed,0001213900-25-076023
+CLBT,Professional services,Q2,2025-06-30,2025,7.023,disclosed,0001213900-25-076023
+CLBT,Subscription services,Q3,2025-09-30,2025,84.195,disclosed,0001213900-25-109216
+CLBT,Term-license,Q3,2025-09-30,2025,28.531,disclosed,0001213900-25-109216
+CLBT,Other non-recurring,Q3,2025-09-30,2025,5.504,disclosed,0001213900-25-109216
+CLBT,Professional services,Q3,2025-09-30,2025,7.799,disclosed,0001213900-25-109216
+CLBT,Subscription services,Q4,2025-12-31,2025,89.068,disclosed,0001213900-26-014582
+CLBT,Term-license,Q4,2025-12-31,2025,26.426,disclosed,0001213900-26-014582
+CLBT,Other non-recurring,Q4,2025-12-31,2025,4.564,disclosed,0001213900-26-014582
+CLBT,Professional services,Q4,2025-12-31,2025,8.763,disclosed,0001213900-26-014582
+CLBT,Subscription services,Q1,2026-03-31,2026,96.549,disclosed,0001213900-26-056220
+CLBT,Term-license,Q1,2026-03-31,2026,21.304,disclosed,0001213900-26-056220
+CLBT,Other non-recurring,Q1,2026-03-31,2026,3.668,disclosed,0001213900-26-056220
+CLBT,Professional services,Q1,2026-03-31,2026,6.780,disclosed,0001213900-26-056220

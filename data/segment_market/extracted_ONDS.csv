@@ -1,0 +1,16 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+ONDS,Product revenue,Q1,2025-03-31,2025,3.224,disclosed,0001213900-25-043731
+ONDS,Service revenue,Q1,2025-03-31,2025,0.809,disclosed,0001213900-25-043731
+ONDS,Development revenue,Q1,2025-03-31,2025,0.215,disclosed,0001213900-25-043731
+ONDS,Product revenue,Q2,2025-06-30,2025,3.605,disclosed,0001213900-25-074655
+ONDS,Service revenue,Q2,2025-06-30,2025,2.496,disclosed,0001213900-25-074655
+ONDS,Development revenue,Q2,2025-06-30,2025,0.172,disclosed,0001213900-25-074655
+ONDS,Product revenue,Q3,2025-09-30,2025,5.444,disclosed,0001213900-25-109604
+ONDS,Service revenue,Q3,2025-09-30,2025,4.591,disclosed,0001213900-25-109604
+ONDS,Development revenue,Q3,2025-09-30,2025,0.063,disclosed,0001213900-25-109604
+ONDS,Product revenue,Q4,2025-12-31,2025,22.310,derived,0001213900-26-035981
+ONDS,Service revenue,Q4,2025-12-31,2025,2.345,derived,0001213900-26-035981
+ONDS,Development revenue,Q4,2025-12-31,2025,5.457,derived,0001213900-26-035981
+ONDS,Product revenue,Q1,2026-03-31,2026,38.368,disclosed,0001213900-26-057859
+ONDS,Service revenue,Q1,2026-03-31,2026,9.323,disclosed,0001213900-26-057859
+ONDS,Development revenue,Q1,2026-03-31,2026,2.431,disclosed,0001213900-26-057859

@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+NTGR,Enterprise,Q1,2025-03-30,2025,79.191,disclosed,0001193125-26-201463
+NTGR,Consumer,Q1,2025-03-30,2025,82.869,disclosed,0001193125-26-201463
+NTGR,Enterprise,Q1,2026-03-29,2026,83.802,disclosed,0001193125-26-201463
+NTGR,Consumer,Q1,2026-03-29,2026,75.017,disclosed,0001193125-26-201463

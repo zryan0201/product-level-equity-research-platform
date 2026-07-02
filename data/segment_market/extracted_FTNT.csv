@@ -1,0 +1,22 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+FTNT,Product,Q3,2023-09-30,2023,465.9,disclosed,0001262039-24-000043
+FTNT,Security subscription,Q3,2023-09-30,2023,494.6,disclosed,0001262039-24-000043
+FTNT,Technical support and other,Q3,2023-09-30,2023,374.1,disclosed,0001262039-24-000043
+FTNT,Product,Q1,2024-03-31,2024,408.9,disclosed,0001262039-25-000017
+FTNT,Security subscription,Q1,2024-03-31,2024,536.9,disclosed,0001262039-25-000017
+FTNT,Technical support and other,Q1,2024-03-31,2024,407.5,disclosed,0001262039-25-000017
+FTNT,Product,Q2,2024-06-30,2024,451.9,disclosed,0001262039-25-000028
+FTNT,Security subscription,Q2,2024-06-30,2024,558.7,disclosed,0001262039-25-000028
+FTNT,Technical support and other,Q2,2024-06-30,2024,423.7,disclosed,0001262039-25-000028
+FTNT,Product,Q3,2024-09-30,2024,473.9,disclosed,0001262039-24-000043
+FTNT,Security subscription,Q3,2024-09-30,2024,595.8,disclosed,0001262039-24-000043
+FTNT,Technical support and other,Q3,2024-09-30,2024,438.4,disclosed,0001262039-24-000043
+FTNT,Product,Q1,2025-03-31,2025,459.1,disclosed,0001262039-25-000017
+FTNT,Security subscription,Q1,2025-03-31,2025,623.1,disclosed,0001262039-25-000017
+FTNT,Technical support and other,Q1,2025-03-31,2025,457.5,disclosed,0001262039-25-000017
+FTNT,Product,Q2,2025-06-30,2025,508.9,disclosed,0001262039-25-000028
+FTNT,Security subscription,Q2,2025-06-30,2025,644.4,disclosed,0001262039-25-000028
+FTNT,Technical support and other,Q2,2025-06-30,2025,476.7,disclosed,0001262039-25-000028
+FTNT,Product,Q3,2025-09-30,2025,559.3,disclosed,0001262039-25-000039
+FTNT,Security subscription,Q3,2025-09-30,2025,672.0,disclosed,0001262039-25-000039
+FTNT,Technical support and other,Q3,2025-09-30,2025,493.6,disclosed,0001262039-25-000039

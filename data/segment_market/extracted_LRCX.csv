@@ -1,0 +1,15 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+LRCX,Systems revenue,FY24Q1,2023-09-24,2024,2056.655,disclosed,0000707549-24-000128
+LRCX,Customer support-related revenue and other,FY24Q1,2023-09-24,2024,1425.407,disclosed,0000707549-24-000128
+LRCX,Systems revenue,FY24Q2,2023-12-24,2024,2299.286,disclosed,0000707549-25-000014
+LRCX,Customer support-related revenue and other,FY24Q2,2023-12-24,2024,1458.973,disclosed,0000707549-25-000014
+LRCX,Systems revenue,FY24Q3,2024-03-31,2024,2395.817,disclosed,0000707549-25-000054
+LRCX,Customer support-related revenue and other,FY24Q3,2024-03-31,2024,1397.741,disclosed,0000707549-25-000054
+LRCX,Systems revenue,FY24Q4,2024-06-30,2024,2169.885,disclosed,0000707549-24-000128
+LRCX,Customer support-related revenue and other,FY24Q4,2024-06-30,2024,1701.622,disclosed,0000707549-24-000128
+LRCX,Systems revenue,FY25Q1,2024-09-29,2025,2392.730,disclosed,0000707549-24-000128
+LRCX,Customer support-related revenue and other,FY25Q1,2024-09-29,2025,1775.246,disclosed,0000707549-24-000128
+LRCX,Systems revenue,FY25Q2,2024-12-29,2025,2625.649,disclosed,0000707549-25-000014
+LRCX,Customer support-related revenue and other,FY25Q2,2024-12-29,2025,1750.398,disclosed,0000707549-25-000014
+LRCX,Systems revenue,FY25Q3,2025-03-30,2025,3035.276,disclosed,0000707549-25-000054
+LRCX,Customer support-related revenue and other,FY25Q3,2025-03-30,2025,1684.899,disclosed,0000707549-25-000054

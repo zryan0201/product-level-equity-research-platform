@@ -1,0 +1,13 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+SMTC,Signal Integrity,Q3,2025-10-26,2026,81.614,disclosed,0000088941-25-000166
+SMTC,Analog Mixed Signal and Wireless,Q3,2025-10-26,2026,97.037,disclosed,0000088941-25-000166
+SMTC,IoT Systems and Connectivity,Q3,2025-10-26,2026,88.320,disclosed,0000088941-25-000166
+SMTC,Signal Integrity,Q3,2024-10-27,2025,71.509,disclosed,0000088941-25-000166
+SMTC,Analog Mixed Signal and Wireless,Q3,2024-10-27,2025,82.829,disclosed,0000088941-25-000166
+SMTC,IoT Systems and Connectivity,Q3,2024-10-27,2025,82.487,disclosed,0000088941-25-000166
+SMTC,Signal Integrity,Q4,2026-01-25,2026,90.715,derived,0000088941-26-000005
+SMTC,Analog Mixed Signal and Wireless,Q4,2026-01-25,2026,93.742,derived,0000088941-26-000005
+SMTC,IoT Systems and Connectivity,Q4,2026-01-25,2026,89.898,derived,0000088941-26-000005
+SMTC,Signal Integrity,Q4,2025-01-26,2025,72.505,derived,0000088941-26-000005
+SMTC,Analog Mixed Signal and Wireless,Q4,2025-01-26,2025,85.415,derived,0000088941-26-000005
+SMTC,IoT Systems and Connectivity,Q4,2025-01-26,2025,93.082,derived,0000088941-26-000005

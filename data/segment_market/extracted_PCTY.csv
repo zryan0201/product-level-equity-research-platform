@@ -1,0 +1,15 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+PCTY,Recurring and other revenue,Q1,2024-09-30,2025,333.105,disclosed,0001591698-24-000277
+PCTY,Interest income on funds held for clients,Q1,2024-09-30,2025,29.851,disclosed,0001591698-24-000277
+PCTY,Recurring and other revenue,Q2,2024-12-31,2025,347.714,disclosed,0001591698-25-000010
+PCTY,Interest income on funds held for clients,Q2,2024-12-31,2025,29.266,disclosed,0001591698-25-000010
+PCTY,Recurring and other revenue,Q3,2025-03-31,2025,421.096,disclosed,0001591698-25-000051
+PCTY,Interest income on funds held for clients,Q3,2025-03-31,2025,33.452,disclosed,0001591698-25-000051
+PCTY,Recurring and other revenue,Q4,2025-06-30,2025,369.886,derived,0001591698-25-000087
+PCTY,Interest income on funds held for clients,Q4,2025-06-30,2025,30.851,derived,0001591698-25-000087
+PCTY,Recurring and other revenue,Q1,2025-09-30,2026,378.858,disclosed,0001591698-25-000113
+PCTY,Interest income on funds held for clients,Q1,2025-09-30,2026,29.314,disclosed,0001591698-25-000113
+PCTY,Recurring and other revenue,Q2,2025-12-31,2026,386.980,disclosed,0001591698-26-000007
+PCTY,Interest income on funds held for clients,Q2,2025-12-31,2026,29.154,disclosed,0001591698-26-000007
+PCTY,Recurring and other revenue,Q3,2026-03-31,2026,469.930,disclosed,0001591698-26-000037
+PCTY,Interest income on funds held for clients,Q3,2026-03-31,2026,32.356,disclosed,0001591698-26-000037

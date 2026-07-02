@@ -1,0 +1,33 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+ORCL,Cloud services and license support,Q1,2023-08-31,2024,9547,disclosed,0000950170-24-104905
+ORCL,Cloud license and on-premise license,Q1,2023-08-31,2024,809,disclosed,0000950170-24-104905
+ORCL,Hardware,Q1,2023-08-31,2024,714,disclosed,0000950170-24-104905
+ORCL,Services,Q1,2023-08-31,2024,1383,disclosed,0000950170-24-104905
+ORCL,Cloud services and license support,Q2,2023-11-30,2024,9639,disclosed,0000950170-24-134973
+ORCL,Cloud license and on-premise license,Q2,2023-11-30,2024,1178,disclosed,0000950170-24-134973
+ORCL,Hardware,Q2,2023-11-30,2024,756,disclosed,0000950170-24-134973
+ORCL,Services,Q2,2023-11-30,2024,1368,disclosed,0000950170-24-134973
+ORCL,Cloud services and license support,Q3,2024-02-29,2024,9963,disclosed,0000950170-25-037143
+ORCL,Cloud license and on-premise license,Q3,2024-02-29,2024,1256,disclosed,0000950170-25-037143
+ORCL,Hardware,Q3,2024-02-29,2024,754,disclosed,0000950170-25-037143
+ORCL,Services,Q3,2024-02-29,2024,1307,disclosed,0000950170-25-037143
+ORCL,Cloud services and license support,Q4,2024-05-31,2024,10234,derived,0000950170-24-075605
+ORCL,Cloud license and on-premise license,Q4,2024-05-31,2024,1838,derived,0000950170-24-075605
+ORCL,Hardware,Q4,2024-05-31,2024,842,derived,0000950170-24-075605
+ORCL,Services,Q4,2024-05-31,2024,1373,derived,0000950170-24-075605
+ORCL,Cloud services and license support,Q1,2024-08-31,2025,10519,disclosed,0000950170-24-104905
+ORCL,Cloud license and on-premise license,Q1,2024-08-31,2025,870,disclosed,0000950170-24-104905
+ORCL,Hardware,Q1,2024-08-31,2025,655,disclosed,0000950170-24-104905
+ORCL,Services,Q1,2024-08-31,2025,1263,disclosed,0000950170-24-104905
+ORCL,Cloud services and license support,Q2,2024-11-30,2025,10806,disclosed,0000950170-24-134973
+ORCL,Cloud license and on-premise license,Q2,2024-11-30,2025,1195,disclosed,0000950170-24-134973
+ORCL,Hardware,Q2,2024-11-30,2025,728,disclosed,0000950170-24-134973
+ORCL,Services,Q2,2024-11-30,2025,1330,disclosed,0000950170-24-134973
+ORCL,Cloud services and license support,Q3,2025-02-28,2025,11007,disclosed,0000950170-25-037143
+ORCL,Cloud license and on-premise license,Q3,2025-02-28,2025,1129,disclosed,0000950170-25-037143
+ORCL,Hardware,Q3,2025-02-28,2025,703,disclosed,0000950170-25-037143
+ORCL,Services,Q3,2025-02-28,2025,1291,disclosed,0000950170-25-037143
+ORCL,Cloud services and license support,Q4,2025-05-31,2025,11698,disclosed,0000950170-25-084831
+ORCL,Cloud license and on-premise license,Q4,2025-05-31,2025,2007,disclosed,0000950170-25-084831
+ORCL,Hardware,Q4,2025-05-31,2025,850,disclosed,0000950170-25-084831
+ORCL,Services,Q4,2025-05-31,2025,1348,disclosed,0000950170-25-084831

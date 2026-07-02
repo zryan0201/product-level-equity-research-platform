@@ -1,0 +1,41 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+TYL,Subscriptions,Q1,2024-03-31,2024,313.243,disclosed,0000860731-25-000027
+TYL,Maintenance,Q1,2024-03-31,2024,117.218,disclosed,0000860731-25-000027
+TYL,Professional services,Q1,2024-03-31,2024,64.806,disclosed,0000860731-25-000027
+TYL,Software licenses and royalties,Q1,2024-03-31,2024,8.734,disclosed,0000860731-25-000027
+TYL,Hardware and other,Q1,2024-03-31,2024,8.358,disclosed,0000860731-25-000027
+TYL,Subscriptions,Q2,2024-06-30,2024,333.682,disclosed,0000860731-25-000036
+TYL,Maintenance,Q2,2024-06-30,2024,115.309,disclosed,0000860731-25-000036
+TYL,Professional services,Q2,2024-06-30,2024,71.928,disclosed,0000860731-25-000036
+TYL,Software licenses and royalties,Q2,2024-06-30,2024,5.329,disclosed,0000860731-25-000036
+TYL,Hardware and other,Q2,2024-06-30,2024,14.728,disclosed,0000860731-25-000036
+TYL,Subscriptions,Q3,2024-09-30,2024,347.170,disclosed,0000860731-25-000046
+TYL,Maintenance,Q3,2024-09-30,2024,115.587,disclosed,0000860731-25-000046
+TYL,Professional services,Q3,2024-09-30,2024,64.462,disclosed,0000860731-25-000046
+TYL,Software licenses and royalties,Q3,2024-09-30,2024,6.188,disclosed,0000860731-25-000046
+TYL,Hardware and other,Q3,2024-09-30,2024,9.930,disclosed,0000860731-25-000046
+TYL,Subscriptions,Q4,2024-12-31,2024,348.836,disclosed,0000860731-26-000013
+TYL,Maintenance,Q4,2024-12-31,2024,115.018,disclosed,0000860731-26-000013
+TYL,Professional services,Q4,2024-12-31,2024,62.795,disclosed,0000860731-26-000013
+TYL,Software licenses and royalties,Q4,2024-12-31,2024,6.106,disclosed,0000860731-26-000013
+TYL,Hardware and other,Q4,2024-12-31,2024,8.376,disclosed,0000860731-26-000013
+TYL,Subscriptions,Q1,2025-03-31,2025,374.989,disclosed,0000860731-25-000027
+TYL,Maintenance,Q1,2025-03-31,2025,112.801,disclosed,0000860731-25-000027
+TYL,Professional services,Q1,2025-03-31,2025,64.050,disclosed,0000860731-25-000027
+TYL,Software licenses and royalties,Q1,2025-03-31,2025,6.994,disclosed,0000860731-25-000027
+TYL,Hardware and other,Q1,2025-03-31,2025,6.331,disclosed,0000860731-25-000027
+TYL,Subscriptions,Q2,2025-06-30,2025,405.075,disclosed,0000860731-25-000036
+TYL,Maintenance,Q2,2025-06-30,2025,112.123,disclosed,0000860731-25-000036
+TYL,Professional services,Q2,2025-06-30,2025,58.612,disclosed,0000860731-25-000036
+TYL,Software licenses and royalties,Q2,2025-06-30,2025,3.663,disclosed,0000860731-25-000036
+TYL,Hardware and other,Q2,2025-06-30,2025,16.644,disclosed,0000860731-25-000036
+TYL,Subscriptions,Q3,2025-09-30,2025,401.094,disclosed,0000860731-25-000046
+TYL,Maintenance,Q3,2025-09-30,2025,111.312,disclosed,0000860731-25-000046
+TYL,Professional services,Q3,2025-09-30,2025,64.728,disclosed,0000860731-25-000046
+TYL,Software licenses and royalties,Q3,2025-09-30,2025,5.100,disclosed,0000860731-25-000046
+TYL,Hardware and other,Q3,2025-09-30,2025,13.645,disclosed,0000860731-25-000046
+TYL,Subscriptions,Q4,2025-12-31,2025,405.045,disclosed,0000860731-26-000013
+TYL,Maintenance,Q4,2025-12-31,2025,109.378,disclosed,0000860731-26-000013
+TYL,Professional services,Q4,2025-12-31,2025,55.310,disclosed,0000860731-26-000013
+TYL,Software licenses and royalties,Q4,2025-12-31,2025,-2.941,disclosed,0000860731-26-000013
+TYL,Hardware and other,Q4,2025-12-31,2025,8.387,disclosed,0000860731-26-000013

@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+BRZE,Subscription,Q3,2025-10-31,FY2026,181.663,disclosed,0001676238-25-000147
+BRZE,Professional services and other,Q3,2025-10-31,FY2026,9.179,disclosed,0001676238-25-000147
+BRZE,Subscription,Q3,2024-10-31,FY2025,146.256,disclosed,0001676238-25-000147
+BRZE,Professional services and other,Q3,2024-10-31,FY2025,5.796,disclosed,0001676238-25-000147
+BRZE,Subscription,Q4,2026-01-31,FY2026,193.496,derived,0001676238-26-000013
+BRZE,Professional services and other,Q4,2026-01-31,FY2026,11.674,derived,0001676238-26-000013

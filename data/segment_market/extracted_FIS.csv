@@ -1,0 +1,25 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+FIS,Banking Solutions,Q1,2024-03-31,2024,1685.0,disclosed,0001136893-25-000056
+FIS,Capital Market Solutions,Q1,2024-03-31,2024,706.0,disclosed,0001136893-25-000056
+FIS,Corporate and Other,Q1,2024-03-31,2024,77.0,disclosed,0001136893-25-000056
+FIS,Banking Solutions,Q2,2024-06-30,2024,1710.0,disclosed,0001136893-24-000113
+FIS,Capital Market Solutions,Q2,2024-06-30,2024,722.0,disclosed,0001136893-24-000113
+FIS,Corporate and Other,Q2,2024-06-30,2024,57.0,disclosed,0001136893-24-000113
+FIS,Banking Solutions,Q3,2024-09-30,2024,1779.0,disclosed,0001136893-24-000139
+FIS,Capital Market Solutions,Q3,2024-09-30,2024,730.0,disclosed,0001136893-24-000139
+FIS,Corporate and Other,Q3,2024-09-30,2024,61.0,disclosed,0001136893-24-000139
+FIS,Banking Solutions,Q4,2024-12-31,2024,1718.0,derived,0001136893-25-000014
+FIS,Capital Market Solutions,Q4,2024-12-31,2024,821.0,derived,0001136893-25-000014
+FIS,Corporate and Other,Q4,2024-12-31,2024,60.0,derived,0001136893-25-000014
+FIS,Banking Solutions,Q1,2025-03-31,2025,1718.0,disclosed,0001136893-25-000056
+FIS,Capital Market Solutions,Q1,2025-03-31,2025,764.0,disclosed,0001136893-25-000056
+FIS,Corporate and Other,Q1,2025-03-31,2025,50.0,disclosed,0001136893-25-000056
+FIS,Banking Solutions,Q2,2025-06-30,2025,1808.0,disclosed,0001136893-25-000117
+FIS,Capital Market Solutions,Q2,2025-06-30,2025,765.0,disclosed,0001136893-25-000117
+FIS,Corporate and Other,Q2,2025-06-30,2025,43.0,disclosed,0001136893-25-000117
+FIS,Banking Solutions,Q3,2025-09-30,2025,1894.0,disclosed,0001136893-25-000128
+FIS,Capital Market Solutions,Q3,2025-09-30,2025,783.0,disclosed,0001136893-25-000128
+FIS,Corporate and Other,Q3,2025-09-30,2025,40.0,disclosed,0001136893-25-000128
+FIS,Banking Solutions,Q4,2025-12-31,2025,1865.0,derived,0001136893-26-000013
+FIS,Capital Market Solutions,Q4,2025-12-31,2025,883.0,derived,0001136893-26-000013
+FIS,Corporate and Other,Q4,2025-12-31,2025,64.0,derived,0001136893-26-000013

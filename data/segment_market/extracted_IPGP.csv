@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+IPGP,Materials processing,Q1,2024-03-31,2024,226.365,disclosed,0001119282-25-000069
+IPGP,Other applications,Q1,2024-03-31,2024,25.644,disclosed,0001119282-25-000069
+IPGP,Materials processing,Q2,2024-06-30,2024,225.773,disclosed,0001119282-25-000132
+IPGP,Other applications,Q2,2024-06-30,2024,31.872,disclosed,0001119282-25-000132
+IPGP,Materials processing,Q3,2024-09-30,2024,207.063,disclosed,0001119282-25-000168
+IPGP,Other applications,Q3,2024-09-30,2024,26.080,disclosed,0001119282-25-000168
+IPGP,Materials processing,Q4,2024-12-31,2024,198.135,derived,0001119282-25-000023
+IPGP,Other applications,Q4,2024-12-31,2024,36.202,derived,0001119282-25-000023
+IPGP,Materials processing,Q1,2025-03-31,2025,195.718,disclosed,0001119282-25-000069
+IPGP,Other applications,Q1,2025-03-31,2025,32.075,disclosed,0001119282-25-000069
+IPGP,Materials processing,Q2,2025-06-30,2025,212.252,disclosed,0001119282-25-000132
+IPGP,Other applications,Q2,2025-06-30,2025,38.469,disclosed,0001119282-25-000132
+IPGP,Materials processing,Q3,2025-09-30,2025,219.427,disclosed,0001119282-25-000168
+IPGP,Other applications,Q3,2025-09-30,2025,31.365,disclosed,0001119282-25-000168
+IPGP,Materials processing,Q4,2025-12-31,2025,232.794,derived,0001119282-26-000040
+IPGP,Other applications,Q4,2025-12-31,2025,41.677,derived,0001119282-26-000040

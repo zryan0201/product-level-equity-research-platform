@@ -1,0 +1,15 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+CRDO,Product sales,Q3,2024-01-27,2024,39.975,disclosed,0001628280-25-011738
+CRDO,Product engineering services,Q3,2024-01-27,2024,11.830,disclosed,0001628280-25-011738
+CRDO,IP license,Q3,2024-01-27,2024,1.253,disclosed,0001628280-25-011738
+CRDO,Product sales,Q1,2024-08-03,2025,57.325,disclosed,0001807794-25-000021
+CRDO,IP license,Q1,2024-08-03,2025,2.389,disclosed,0001807794-25-000021
+CRDO,Product sales,Q2,2024-11-02,2025,69.075,disclosed,0001628280-25-054549
+CRDO,IP license,Q2,2024-11-02,2025,2.959,disclosed,0001628280-25-054549
+CRDO,Product sales,Q3,2025-02-01,2025,129.371,disclosed,0001628280-25-011738
+CRDO,Product engineering services,Q3,2025-02-01,2025,2.667,disclosed,0001628280-25-011738
+CRDO,IP license,Q3,2025-02-01,2025,2.964,disclosed,0001628280-25-011738
+CRDO,Product sales,Q1,2025-08-02,2026,217.059,disclosed,0001807794-25-000021
+CRDO,IP license,Q1,2025-08-02,2026,6.015,disclosed,0001807794-25-000021
+CRDO,Product sales,Q2,2025-11-01,2026,261.293,disclosed,0001628280-25-054549
+CRDO,IP license,Q2,2025-11-01,2026,6.734,disclosed,0001628280-25-054549

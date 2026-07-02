@@ -1,0 +1,21 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+GCT,Platform commission,Q1,2025-03-31,2025,4.335,disclosed,0001857816-26-000055
+GCT,Ocean transportation service,Q1,2025-03-31,2025,11.358,disclosed,0001857816-26-000055
+GCT,Drayage service,Q1,2025-03-31,2025,2.772,disclosed,0001857816-26-000055
+GCT,Warehousing service,Q1,2025-03-31,2025,14.078,disclosed,0001857816-26-000055
+GCT,Packaging service,Q1,2025-03-31,2025,7.250,disclosed,0001857816-26-000055
+GCT,Last-mile delivery service,Q1,2025-03-31,2025,49.244,disclosed,0001857816-26-000055
+GCT,Service - Others,Q1,2025-03-31,2025,5.031,disclosed,0001857816-26-000055
+GCT,Off-platform ecommerce,Q1,2025-03-31,2025,96.350,disclosed,0001857816-26-000055
+GCT,GigaCloud 1P,Q1,2025-03-31,2025,81.385,disclosed,0001857816-26-000055
+GCT,Product - Others,Q1,2025-03-31,2025,0.103,disclosed,0001857816-26-000055
+GCT,Platform commission,Q1,2026-03-31,2026,5.505,disclosed,0001857816-26-000055
+GCT,Ocean transportation service,Q1,2026-03-31,2026,7.849,disclosed,0001857816-26-000055
+GCT,Drayage service,Q1,2026-03-31,2026,3.150,disclosed,0001857816-26-000055
+GCT,Warehousing service,Q1,2026-03-31,2026,16.067,disclosed,0001857816-26-000055
+GCT,Packaging service,Q1,2026-03-31,2026,9.526,disclosed,0001857816-26-000055
+GCT,Last-mile delivery service,Q1,2026-03-31,2026,68.993,disclosed,0001857816-26-000055
+GCT,Service - Others,Q1,2026-03-31,2026,5.450,disclosed,0001857816-26-000055
+GCT,Off-platform ecommerce,Q1,2026-03-31,2026,152.864,disclosed,0001857816-26-000055
+GCT,GigaCloud 1P,Q1,2026-03-31,2026,90.013,disclosed,0001857816-26-000055
+GCT,Product - Others,Q1,2026-03-31,2026,0.071,disclosed,0001857816-26-000055

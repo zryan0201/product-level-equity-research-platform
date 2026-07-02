@@ -1,0 +1,21 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+ASYS,Thermal Processing Solutions,Q1,2023-12-31,2024,17.527,disclosed,0000950170-25-014465
+ASYS,Semiconductor Fabrication Solutions,Q1,2023-12-31,2024,7.393,disclosed,0000950170-25-014465
+ASYS,Thermal Processing Solutions,Q2,2024-03-31,2024,17.441,disclosed,0000950170-25-069135
+ASYS,Semiconductor Fabrication Solutions,Q2,2024-03-31,2024,7.992,disclosed,0000950170-25-069135
+ASYS,Thermal Processing Solutions,Q3,2024-06-30,2024,18.038,disclosed,0000950170-25-104002
+ASYS,Semiconductor Fabrication Solutions,Q3,2024-06-30,2024,8.711,disclosed,0000950170-25-104002
+ASYS,Thermal Processing Solutions,Q4,2024-09-30,2024,16.155,derived,0000950170-24-135825
+ASYS,Semiconductor Fabrication Solutions,Q4,2024-09-30,2024,7.957,derived,0000950170-24-135825
+ASYS,Thermal Processing Solutions,Q1,2024-12-31,2025,18.684,disclosed,0000950170-25-014465
+ASYS,Semiconductor Fabrication Solutions,Q1,2024-12-31,2025,5.701,disclosed,0000950170-25-014465
+ASYS,Thermal Processing Solutions,Q2,2025-03-31,2025,10.575,disclosed,0000950170-25-069135
+ASYS,Semiconductor Fabrication Solutions,Q2,2025-03-31,2025,5.005,disclosed,0000950170-25-069135
+ASYS,Thermal Processing Solutions,Q3,2025-06-30,2025,14.208,disclosed,0000950170-25-104002
+ASYS,Semiconductor Fabrication Solutions,Q3,2025-06-30,2025,5.349,disclosed,0000950170-25-104002
+ASYS,Thermal Processing Solutions,Q4,2025-09-30,2025,14.590,derived,0001193125-25-314147
+ASYS,Semiconductor Fabrication Solutions,Q4,2025-09-30,2025,5.252,derived,0001193125-25-314147
+ASYS,Thermal Processing Solutions,Q1,2025-12-31,2026,13.980,disclosed,0001193125-26-039360
+ASYS,Semiconductor Fabrication Solutions,Q1,2025-12-31,2026,4.993,disclosed,0001193125-26-039360
+ASYS,Thermal Processing Solutions,Q2,2026-03-31,2026,14.735,disclosed,0001193125-26-211854
+ASYS,Semiconductor Fabrication Solutions,Q2,2026-03-31,2026,5.733,disclosed,0001193125-26-211854

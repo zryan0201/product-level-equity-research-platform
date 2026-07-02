@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+KN,Precision Devices,Q2 FY2024,2024-06-30,2024,74.1,disclosed,0001587523-25-000066
+KN,MedTech & Specialty Audio,Q2 FY2024,2024-06-30,2024,61.1,disclosed,0001587523-25-000066
+KN,Precision Devices,Q3 FY2024,2024-09-30,2024,78.8,disclosed,0001587523-25-000079
+KN,MedTech & Specialty Audio,Q3 FY2024,2024-09-30,2024,63.7,disclosed,0001587523-25-000079
+KN,Precision Devices,Q4 FY2024,2024-12-31,2024,72.8,derived,0001587523-25-000010
+KN,MedTech & Specialty Audio,Q4 FY2024,2024-12-31,2024,69.7,derived,0001587523-25-000010
+KN,Precision Devices,Q1 FY2025,2025-03-31,2025,72.5,disclosed,0001587523-26-000018
+KN,MedTech & Specialty Audio,Q1 FY2025,2025-03-31,2025,59.7,disclosed,0001587523-26-000018
+KN,Precision Devices,Q2 FY2025,2025-06-30,2025,78.5,disclosed,0001587523-25-000066
+KN,MedTech & Specialty Audio,Q2 FY2025,2025-06-30,2025,67.4,disclosed,0001587523-25-000066
+KN,Precision Devices,Q3 FY2025,2025-09-30,2025,88.2,disclosed,0001587523-25-000079
+KN,MedTech & Specialty Audio,Q3 FY2025,2025-09-30,2025,64.7,disclosed,0001587523-25-000079
+KN,Precision Devices,Q4 FY2025,2025-12-31,2025,89.7,derived,0001587523-26-000005
+KN,MedTech & Specialty Audio,Q4 FY2025,2025-12-31,2025,72.5,derived,0001587523-26-000005
+KN,Precision Devices,Q1 FY2026,2026-03-31,2026,85.1,disclosed,0001587523-26-000018
+KN,MedTech & Specialty Audio,Q1 FY2026,2026-03-31,2026,68.0,disclosed,0001587523-26-000018

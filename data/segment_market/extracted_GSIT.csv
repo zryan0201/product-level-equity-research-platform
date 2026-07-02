@@ -1,0 +1,10 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+GSIT,Contract manufacturers,Q3,2025-12-31,2026,0.329,disclosed,0001104659-26-011501
+GSIT,Distribution,Q3,2025-12-31,2026,5.617,disclosed,0001104659-26-011501
+GSIT,OEMs,Q3,2025-12-31,2026,0.130,disclosed,0001104659-26-011501
+GSIT,Contract manufacturers,Q3,2024-12-31,2025,0.333,disclosed,0001104659-26-011501
+GSIT,Distribution,Q3,2024-12-31,2025,5.055,disclosed,0001104659-26-011501
+GSIT,OEMs,Q3,2024-12-31,2025,0.026,disclosed,0001104659-26-011501
+GSIT,Contract manufacturers,Q4,2025-03-31,2025,0.211,derived,0001558370-25-008723
+GSIT,Distribution,Q4,2025-03-31,2025,5.648,derived,0001558370-25-008723
+GSIT,OEMs,Q4,2025-03-31,2025,0.024,derived,0001558370-25-008723

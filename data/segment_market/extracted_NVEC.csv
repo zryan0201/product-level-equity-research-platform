@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+NVEC,Product sales,Q4,2024-03-31,2024,7.034840,derived,0001376474-24-000214
+NVEC,Contract research and development,Q4,2024-03-31,2024,0.048389,derived,0001376474-24-000214
+NVEC,Product sales,Q1,2024-06-30,2025,6.615859,disclosed,0001376474-25-000658
+NVEC,Contract research and development,Q1,2024-06-30,2025,0.167385,disclosed,0001376474-25-000658
+NVEC,Product sales,Q2,2024-09-30,2025,6.104433,disclosed,0001376474-25-000857
+NVEC,Contract research and development,Q2,2024-09-30,2025,0.654257,disclosed,0001376474-25-000857
+NVEC,Product sales,Q3,2024-12-31,2025,4.960488,disclosed,0001376474-26-000059
+NVEC,Contract research and development,Q3,2024-12-31,2025,0.102557,disclosed,0001376474-26-000059
+NVEC,Product sales,Q4,2025-03-31,2025,6.951322,derived,0001376474-25-000437
+NVEC,Contract research and development,Q4,2025-03-31,2025,0.318393,derived,0001376474-25-000437
+NVEC,Product sales,Q1,2025-06-30,2026,5.908570,disclosed,0001376474-25-000658
+NVEC,Contract research and development,Q1,2025-06-30,2026,0.196074,disclosed,0001376474-25-000658
+NVEC,Product sales,Q2,2025-09-30,2026,6.138772,disclosed,0001376474-25-000857
+NVEC,Contract research and development,Q2,2025-09-30,2026,0.208220,disclosed,0001376474-25-000857
+NVEC,Product sales,Q3,2025-12-31,2026,5.778674,disclosed,0001376474-26-000059
+NVEC,Contract research and development,Q3,2025-12-31,2026,0.446102,disclosed,0001376474-26-000059

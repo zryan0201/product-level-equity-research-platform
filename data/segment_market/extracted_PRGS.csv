@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+PRGS,Software licenses,Q1,2026-02-28,2026,67.581,disclosed,0000876167-26-000051
+PRGS,Maintenance,Q1,2026-02-28,2026,100.339,disclosed,0000876167-26-000051
+PRGS,SaaS,Q1,2026-02-28,2026,70.461,disclosed,0000876167-26-000051
+PRGS,Professional services,Q1,2026-02-28,2026,9.418,disclosed,0000876167-26-000051
+PRGS,Software licenses,Q1,2025-02-28,2025,58.445,disclosed,0000876167-26-000051
+PRGS,Maintenance,Q1,2025-02-28,2025,99.535,disclosed,0000876167-26-000051
+PRGS,SaaS,Q1,2025-02-28,2025,69.410,disclosed,0000876167-26-000051
+PRGS,Professional services,Q1,2025-02-28,2025,10.625,disclosed,0000876167-26-000051

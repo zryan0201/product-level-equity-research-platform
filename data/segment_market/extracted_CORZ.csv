@@ -1,0 +1,22 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+CORZ,Digital asset self-mining,Q2,2023-06-30,2023,97.082,disclosed,0001628280-24-035714
+CORZ,Digital asset hosted mining,Q2,2023-06-30,2023,29.830,disclosed,0001628280-24-035714
+CORZ,Digital asset self-mining,Q3,2023-09-30,2023,83.056,disclosed,0001628280-24-045811
+CORZ,Digital asset hosted mining,Q3,2023-09-30,2023,29.848,disclosed,0001628280-24-045811
+CORZ,Digital asset self-mining,Q1,2024-03-31,2024,149.959,disclosed,0001628280-25-023242
+CORZ,Digital asset hosted mining,Q1,2024-03-31,2024,29.332,disclosed,0001628280-25-023242
+CORZ,Digital asset self-mining,Q2,2024-06-30,2024,110.743,disclosed,0001628280-24-035714
+CORZ,Digital asset hosted mining,Q2,2024-06-30,2024,24.840,disclosed,0001628280-24-035714
+CORZ,HPC hosting,Q2,2024-06-30,2024,5.519,disclosed,0001628280-24-035714
+CORZ,Digital asset self-mining,Q3,2024-09-30,2024,68.138,disclosed,0001628280-24-045811
+CORZ,Digital asset hosted mining,Q3,2024-09-30,2024,16.878,disclosed,0001628280-24-045811
+CORZ,HPC hosting,Q3,2024-09-30,2024,10.338,disclosed,0001628280-24-045811
+CORZ,Digital asset self-mining,Q1,2025-03-31,2025,67.179,disclosed,0001628280-25-023242
+CORZ,Digital asset hosted mining,Q1,2025-03-31,2025,3.773,disclosed,0001628280-25-023242
+CORZ,Colocation,Q1,2025-03-31,2025,8.573,disclosed,0001628280-25-023242
+CORZ,Digital asset self-mining,Q2,2025-06-30,2025,62.424,disclosed,0001628280-25-039284
+CORZ,Digital asset hosted mining,Q2,2025-06-30,2025,5.644,disclosed,0001628280-25-039284
+CORZ,Colocation,Q2,2025-06-30,2025,10.560,disclosed,0001628280-25-039284
+CORZ,Digital asset self-mining,Q3,2025-09-30,2025,57.438,disclosed,0001628280-25-046272
+CORZ,Digital asset hosted mining,Q3,2025-09-30,2025,8.714,disclosed,0001628280-25-046272
+CORZ,Colocation,Q3,2025-09-30,2025,14.951,disclosed,0001628280-25-046272

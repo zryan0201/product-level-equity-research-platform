@@ -1,0 +1,31 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+ADSK,Architecture Engineering Construction and Operations,Q1,2025-04-30,2026,809,disclosed,0000769397-25-000071
+ADSK,AutoCAD and AutoCAD LT,Q1,2025-04-30,2026,411,disclosed,0000769397-25-000071
+ADSK,Manufacturing,Q1,2025-04-30,2026,309,disclosed,0000769397-25-000071
+ADSK,Media and Entertainment,Q1,2025-04-30,2026,76,disclosed,0000769397-25-000071
+ADSK,Other,Q1,2025-04-30,2026,28,disclosed,0000769397-25-000071
+ADSK,Architecture Engineering Construction and Operations,Q2,2025-07-31,2026,878,disclosed,0000769397-25-000117
+ADSK,AutoCAD and AutoCAD LT,Q2,2025-07-31,2026,440,disclosed,0000769397-25-000117
+ADSK,Manufacturing,Q2,2025-07-31,2026,334,disclosed,0000769397-25-000117
+ADSK,Media and Entertainment,Q2,2025-07-31,2026,80,disclosed,0000769397-25-000117
+ADSK,Other,Q2,2025-07-31,2026,31,disclosed,0000769397-25-000117
+ADSK,Architecture Engineering Construction and Operations,Q3,2025-10-31,2026,921,disclosed,0000769397-25-000129
+ADSK,AutoCAD and AutoCAD LT,Q3,2025-10-31,2026,458,disclosed,0000769397-25-000129
+ADSK,Manufacturing,Q3,2025-10-31,2026,355,disclosed,0000769397-25-000129
+ADSK,Media and Entertainment,Q3,2025-10-31,2026,86,disclosed,0000769397-25-000129
+ADSK,Other,Q3,2025-10-31,2026,33,disclosed,0000769397-25-000129
+ADSK,Architecture Engineering Construction and Operations,Q1,2024-04-30,2025,674,disclosed,0000769397-25-000071
+ADSK,AutoCAD and AutoCAD LT,Q1,2024-04-30,2025,376,disclosed,0000769397-25-000071
+ADSK,Manufacturing,Q1,2024-04-30,2025,268,disclosed,0000769397-25-000071
+ADSK,Media and Entertainment,Q1,2024-04-30,2025,71,disclosed,0000769397-25-000071
+ADSK,Other,Q1,2024-04-30,2025,28,disclosed,0000769397-25-000071
+ADSK,Architecture Engineering Construction and Operations,Q2,2024-07-31,2025,713,disclosed,0000769397-25-000117
+ADSK,AutoCAD and AutoCAD LT,Q2,2024-07-31,2025,389,disclosed,0000769397-25-000117
+ADSK,Manufacturing,Q2,2024-07-31,2025,296,disclosed,0000769397-25-000117
+ADSK,Media and Entertainment,Q2,2024-07-31,2025,77,disclosed,0000769397-25-000117
+ADSK,Other,Q2,2024-07-31,2025,30,disclosed,0000769397-25-000117
+ADSK,Architecture Engineering Construction and Operations,Q3,2024-10-31,2025,751,disclosed,0000769397-25-000129
+ADSK,AutoCAD and AutoCAD LT,Q3,2024-10-31,2025,398,disclosed,0000769397-25-000129
+ADSK,Manufacturing,Q3,2024-10-31,2025,307,disclosed,0000769397-25-000129
+ADSK,Media and Entertainment,Q3,2024-10-31,2025,83,disclosed,0000769397-25-000129
+ADSK,Other,Q3,2024-10-31,2025,31,disclosed,0000769397-25-000129

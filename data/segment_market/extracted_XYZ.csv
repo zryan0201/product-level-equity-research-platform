@@ -1,0 +1,25 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+XYZ,Transaction-based revenue,Q1,2024-03-31,2024,1511.209,disclosed,0001628280-25-021538
+XYZ,Subscription and services-based revenue,Q1,2024-03-31,2024,1682.294,disclosed,0001628280-25-021538
+XYZ,Hardware revenue,Q1,2024-03-31,2024,32.501,disclosed,0001628280-25-021538
+XYZ,Bitcoin revenue,Q1,2024-03-31,2024,2731.124,disclosed,0001628280-25-021538
+XYZ,Transaction-based revenue,Q2,2024-06-30,2024,1712.967,disclosed,0001628280-25-038920
+XYZ,Subscription and services-based revenue,Q2,2024-06-30,2024,1787.893,disclosed,0001628280-25-038920
+XYZ,Hardware revenue,Q2,2024-06-30,2024,42.960,disclosed,0001628280-25-038920
+XYZ,Bitcoin revenue,Q2,2024-06-30,2024,2611.743,disclosed,0001628280-25-038920
+XYZ,Transaction-based revenue,Q3,2024-09-30,2024,1712.421,disclosed,0001628280-25-050234
+XYZ,Subscription and services-based revenue,Q3,2024-09-30,2024,1797.933,disclosed,0001628280-25-050234
+XYZ,Hardware revenue,Q3,2024-09-30,2024,36.839,disclosed,0001628280-25-050234
+XYZ,Bitcoin revenue,Q3,2024-09-30,2024,2428.608,disclosed,0001628280-25-050234
+XYZ,Transaction-based revenue,Q1,2025-03-31,2025,1550.731,disclosed,0001628280-25-021538
+XYZ,Subscription and services-based revenue,Q1,2025-03-31,2025,1890.973,disclosed,0001628280-25-021538
+XYZ,Hardware revenue,Q1,2025-03-31,2025,28.690,disclosed,0001628280-25-021538
+XYZ,Bitcoin revenue,Q1,2025-03-31,2025,2301.402,disclosed,0001628280-25-021538
+XYZ,Transaction-based revenue,Q2,2025-06-30,2025,1817.398,disclosed,0001628280-25-038920
+XYZ,Subscription and services-based revenue,Q2,2025-06-30,2025,2052.604,disclosed,0001628280-25-038920
+XYZ,Hardware revenue,Q2,2025-06-30,2025,40.423,disclosed,0001628280-25-038920
+XYZ,Bitcoin revenue,Q2,2025-06-30,2025,2144.032,disclosed,0001628280-25-038920
+XYZ,Transaction-based revenue,Q3,2025-09-30,2025,1873.477,disclosed,0001628280-25-050234
+XYZ,Subscription and services-based revenue,Q3,2025-09-30,2025,2204.889,disclosed,0001628280-25-050234
+XYZ,Hardware revenue,Q3,2025-09-30,2025,70.192,disclosed,0001628280-25-050234
+XYZ,Bitcoin revenue,Q3,2025-09-30,2025,1966.394,disclosed,0001628280-25-050234

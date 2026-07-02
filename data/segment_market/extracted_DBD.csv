@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+DBD,Banking,Q1,2026-03-31,2026,624.2,disclosed,0000028823-26-000021
+DBD,Retail,Q1,2026-03-31,2026,267.6,disclosed,0000028823-26-000021
+DBD,Banking,Q1,2025-03-31,2025,629.5,disclosed,0000028823-26-000021
+DBD,Retail,Q1,2025-03-31,2025,211.6,disclosed,0000028823-26-000021

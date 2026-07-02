@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+EGHT,United States,Q3,2025-12-31,2026,112.450,disclosed,0001023731-26-000010
+EGHT,United Kingdom,Q3,2025-12-31,2026,32.079,disclosed,0001023731-26-000010
+EGHT,Other International,Q3,2025-12-31,2026,40.521,disclosed,0001023731-26-000010
+EGHT,United States,Q3,2024-12-31,2025,117.037,disclosed,0001023731-26-000010
+EGHT,United Kingdom,Q3,2024-12-31,2025,31.862,disclosed,0001023731-26-000010
+EGHT,Other International,Q3,2024-12-31,2025,29.983,disclosed,0001023731-26-000010

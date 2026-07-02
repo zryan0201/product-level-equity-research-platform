@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+GTM,Subscription,Q1,2026-03-31,2026,303.5,disclosed,0001794515-26-000038
+GTM,Usage-based,Q1,2026-03-31,2026,5.4,disclosed,0001794515-26-000038
+GTM,Other,Q1,2026-03-31,2026,1.3,disclosed,0001794515-26-000038
+GTM,Subscription,Q1,2025-03-31,2025,301.9,disclosed,0001794515-26-000038
+GTM,Usage-based,Q1,2025-03-31,2025,3.2,disclosed,0001794515-26-000038
+GTM,Other,Q1,2025-03-31,2025,0.6,disclosed,0001794515-26-000038

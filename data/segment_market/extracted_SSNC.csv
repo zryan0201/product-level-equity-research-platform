@@ -1,0 +1,13 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+SSNC,Software-enabled services,Q1,2024-03-31,2024,1187.700,disclosed,0000950170-25-061161
+SSNC,License maintenance and related,Q1,2024-03-31,2024,247.300,disclosed,0000950170-25-061161
+SSNC,Software-enabled services,Q2,2024-06-30,2024,1192.400,disclosed,0000950170-25-100229
+SSNC,License maintenance and related,Q2,2024-06-30,2024,259.100,disclosed,0000950170-25-100229
+SSNC,Software-enabled services,Q3,2024-09-30,2024,1206.200,disclosed,0001193125-25-258517
+SSNC,License maintenance and related,Q3,2024-09-30,2024,259.600,disclosed,0001193125-25-258517
+SSNC,Software-enabled services,Q1,2025-03-31,2025,1269.900,disclosed,0000950170-25-061161
+SSNC,License maintenance and related,Q1,2025-03-31,2025,244.000,disclosed,0000950170-25-061161
+SSNC,Software-enabled services,Q2,2025-06-30,2025,1267.700,disclosed,0000950170-25-100229
+SSNC,License maintenance and related,Q2,2025-06-30,2025,269.100,disclosed,0000950170-25-100229
+SSNC,Software-enabled services,Q3,2025-09-30,2025,1309.400,disclosed,0001193125-25-258517
+SSNC,License maintenance and related,Q3,2025-09-30,2025,258.600,disclosed,0001193125-25-258517

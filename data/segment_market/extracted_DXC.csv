@@ -1,0 +1,25 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+DXC,Consulting & Engineering Services (CES),Q1,2024-06-30,2025,1281,disclosed,0001688568-25-000072
+DXC,Global Infrastructure Services (GIS),Q1,2024-06-30,2025,1658,disclosed,0001688568-25-000072
+DXC,Insurance Software & BPS,Q1,2024-06-30,2025,297,disclosed,0001688568-25-000072
+DXC,Consulting & Engineering Services (CES),Q2,2024-09-30,2025,1279,disclosed,0001688568-25-000098
+DXC,Global Infrastructure Services (GIS),Q2,2024-09-30,2025,1656,disclosed,0001688568-25-000098
+DXC,Insurance Software & BPS,Q2,2024-09-30,2025,306,disclosed,0001688568-25-000098
+DXC,Consulting & Engineering Services (CES),Q3,2024-12-31,2025,1267,disclosed,0001688568-26-000005
+DXC,Global Infrastructure Services (GIS),Q3,2024-12-31,2025,1651,disclosed,0001688568-26-000005
+DXC,Insurance Software & BPS,Q3,2024-12-31,2025,307,disclosed,0001688568-26-000005
+DXC,Consulting & Engineering Services (CES),Q4,2025-03-31,2025,1235,derived,0001688568-26-000022
+DXC,Global Infrastructure Services (GIS),Q4,2025-03-31,2025,1631,derived,0001688568-26-000022
+DXC,Insurance Software & BPS,Q4,2025-03-31,2025,303,derived,0001688568-26-000022
+DXC,Consulting & Engineering Services (CES),Q1,2025-06-30,2026,1246,disclosed,0001688568-25-000072
+DXC,Global Infrastructure Services (GIS),Q1,2025-06-30,2026,1600,disclosed,0001688568-25-000072
+DXC,Insurance Software & BPS,Q1,2025-06-30,2026,313,disclosed,0001688568-25-000072
+DXC,Consulting & Engineering Services (CES),Q2,2025-09-30,2026,1255,disclosed,0001688568-25-000098
+DXC,Global Infrastructure Services (GIS),Q2,2025-09-30,2026,1586,disclosed,0001688568-25-000098
+DXC,Insurance Software & BPS,Q2,2025-09-30,2026,320,disclosed,0001688568-25-000098
+DXC,Consulting & Engineering Services (CES),Q3,2025-12-31,2026,1266,disclosed,0001688568-26-000005
+DXC,Global Infrastructure Services (GIS),Q3,2025-12-31,2026,1607,disclosed,0001688568-26-000005
+DXC,Insurance Software & BPS,Q3,2025-12-31,2026,321,disclosed,0001688568-26-000005
+DXC,Consulting & Engineering Services (CES),Q4,2026-03-31,2026,1256,derived,0001688568-26-000022
+DXC,Global Infrastructure Services (GIS),Q4,2026-03-31,2026,1549,derived,0001688568-26-000022
+DXC,Insurance Software & BPS,Q4,2026-03-31,2026,325,derived,0001688568-26-000022

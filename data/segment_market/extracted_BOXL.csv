@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+BOXL,Product revenue,Q1,2025-03-31,2025,21.643,disclosed,0001628280-26-035695
+BOXL,Service revenue,Q1,2025-03-31,2025,0.780,disclosed,0001628280-26-035695
+BOXL,Product revenue,Q1,2026-03-31,2026,20.559,disclosed,0001628280-26-035695
+BOXL,Service revenue,Q1,2026-03-31,2026,1.883,disclosed,0001628280-26-035695

@@ -1,0 +1,36 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+GFS,Smart Mobile Devices,Q1,2024-03-31,2024,680,disclosed,0001709048-25-000042
+GFS,Communications Infrastructure & Datacenter,Q1,2024-03-31,2024,120,disclosed,0001709048-25-000042
+GFS,Home and Industrial IoT,Q1,2024-03-31,2024,309,disclosed,0001709048-25-000042
+GFS,Automotive,Q1,2024-03-31,2024,266,disclosed,0001709048-25-000042
+GFS,Non wafer revenue and other,Q1,2024-03-31,2024,174,disclosed,0001709048-25-000042
+GFS,Smart Mobile Devices,Q2,2024-06-30,2024,762,disclosed,0001709048-25-000057
+GFS,Communications Infrastructure & Datacenter,Q2,2024-06-30,2024,154,disclosed,0001709048-25-000057
+GFS,Home and Industrial IoT,Q2,2024-06-30,2024,295,disclosed,0001709048-25-000057
+GFS,Automotive,Q2,2024-06-30,2024,270,disclosed,0001709048-25-000057
+GFS,Non wafer revenue and other,Q2,2024-06-30,2024,151,disclosed,0001709048-25-000057
+GFS,Smart Mobile Devices,Q3,2024-09-30,2024,868,disclosed,0001709048-25-000071
+GFS,Communications Infrastructure & Datacenter,Q3,2024-09-30,2024,133,disclosed,0001709048-25-000071
+GFS,Home and Industrial IoT,Q3,2024-09-30,2024,308,disclosed,0001709048-25-000071
+GFS,Automotive,Q3,2024-09-30,2024,256,disclosed,0001709048-25-000071
+GFS,Non wafer revenue and other,Q3,2024-09-30,2024,174,disclosed,0001709048-25-000071
+GFS,Smart Mobile Devices,Q1,2025-03-31,2025,586,disclosed,0001709048-25-000042
+GFS,Communications Infrastructure & Datacenter,Q1,2025-03-31,2025,174,disclosed,0001709048-25-000042
+GFS,Home and Industrial IoT,Q1,2025-03-31,2025,328,disclosed,0001709048-25-000042
+GFS,Automotive,Q1,2025-03-31,2025,309,disclosed,0001709048-25-000042
+GFS,Non wafer revenue and other,Q1,2025-03-31,2025,188,disclosed,0001709048-25-000042
+GFS,Smart Mobile Devices,Q2,2025-06-30,2025,683,disclosed,0001709048-25-000057
+GFS,Communications Infrastructure & Datacenter,Q2,2025-06-30,2025,171,disclosed,0001709048-25-000057
+GFS,Home and Industrial IoT,Q2,2025-06-30,2025,300,disclosed,0001709048-25-000057
+GFS,Automotive,Q2,2025-06-30,2025,368,disclosed,0001709048-25-000057
+GFS,Non wafer revenue and other,Q2,2025-06-30,2025,166,disclosed,0001709048-25-000057
+GFS,Smart Mobile Devices,Q3,2025-09-30,2025,752,disclosed,0001709048-25-000071
+GFS,Communications Infrastructure & Datacenter,Q3,2025-09-30,2025,175,disclosed,0001709048-25-000071
+GFS,Home and Industrial IoT,Q3,2025-09-30,2025,258,disclosed,0001709048-25-000071
+GFS,Automotive,Q3,2025-09-30,2025,306,disclosed,0001709048-25-000071
+GFS,Non wafer revenue and other,Q3,2025-09-30,2025,197,disclosed,0001709048-25-000071
+GFS,Smart Mobile Devices,Q1,2026-03-31,2026,558,disclosed,0001709048-26-000112
+GFS,Communications Infrastructure & Datacenter,Q1,2026-03-31,2026,230,disclosed,0001709048-26-000112
+GFS,Home and Industrial IoT,Q1,2026-03-31,2026,255,disclosed,0001709048-26-000112
+GFS,Automotive,Q1,2026-03-31,2026,382,disclosed,0001709048-26-000112
+GFS,Technology Services,Q1,2026-03-31,2026,209,disclosed,0001709048-26-000112

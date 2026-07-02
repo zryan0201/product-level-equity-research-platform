@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+VYX,Retail,Q1,2026-03-31,2026,427,disclosed,0000070866-26-000017
+VYX,Restaurants,Q1,2026-03-31,2026,179,disclosed,0000070866-26-000017
+VYX,Retail,Q1,2025-03-31,2025,420,disclosed,0000070866-26-000017
+VYX,Restaurants,Q1,2025-03-31,2025,191,disclosed,0000070866-26-000017

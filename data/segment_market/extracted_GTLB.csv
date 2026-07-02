@@ -1,0 +1,33 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+GTLB,Subscription—self-managed,Q1,2024-04-30,2025,103.673,disclosed,0001628280-24-026458
+GTLB,SaaS,Q1,2024-04-30,2025,47.506,disclosed,0001628280-24-026458
+GTLB,License—self-managed,Q1,2024-04-30,2025,14.837,disclosed,0001628280-24-026458
+GTLB,Professional services and other,Q1,2024-04-30,2025,3.171,disclosed,0001628280-24-026458
+GTLB,Subscription—self-managed,Q2,2024-07-31,2025,111.546,disclosed,0001628280-24-039196
+GTLB,SaaS,Q2,2024-07-31,2025,51.635,disclosed,0001628280-24-039196
+GTLB,License—self-managed,Q2,2024-07-31,2025,15.802,disclosed,0001628280-24-039196
+GTLB,Professional services and other,Q2,2024-07-31,2025,3.601,disclosed,0001628280-24-039196
+GTLB,Subscription—self-managed,Q3,2024-10-31,2025,118.525,disclosed,0001628280-24-050129
+GTLB,SaaS,Q3,2024-10-31,2025,56.732,disclosed,0001628280-24-050129
+GTLB,License—self-managed,Q3,2024-10-31,2025,16.655,disclosed,0001628280-24-050129
+GTLB,Professional services and other,Q3,2024-10-31,2025,4.135,disclosed,0001628280-24-050129
+GTLB,Subscription—self-managed,Q4,2025-01-31,2025,125.139,derived,0001628280-25-014344
+GTLB,SaaS,Q4,2025-01-31,2025,60.423,derived,0001628280-25-014344
+GTLB,License—self-managed,Q4,2025-01-31,2025,21.072,derived,0001628280-25-014344
+GTLB,Professional services and other,Q4,2025-01-31,2025,4.797,derived,0001628280-25-014344
+GTLB,Subscription—self-managed,Q1,2025-04-30,2026,130.296,disclosed,0001628280-25-030546
+GTLB,SaaS,Q1,2025-04-30,2026,64.185,disclosed,0001628280-25-030546
+GTLB,License—self-managed,Q1,2025-04-30,2026,15.028,disclosed,0001628280-25-030546
+GTLB,Professional services and other,Q1,2025-04-30,2026,5.0,disclosed,0001628280-25-030546
+GTLB,Subscription—self-managed,Q2,2025-07-31,2026,140.654,disclosed,0001653482-25-000010
+GTLB,SaaS,Q2,2025-07-31,2026,72.03,disclosed,0001653482-25-000010
+GTLB,License—self-managed,Q2,2025-07-31,2026,18.143,disclosed,0001653482-25-000010
+GTLB,Professional services and other,Q2,2025-07-31,2026,5.133,disclosed,0001653482-25-000010
+GTLB,Subscription—self-managed,Q3,2025-10-31,2026,146.379,disclosed,0001628280-25-054840
+GTLB,SaaS,Q3,2025-10-31,2026,76.883,disclosed,0001628280-25-054840
+GTLB,License—self-managed,Q3,2025-10-31,2026,15.525,disclosed,0001628280-25-054840
+GTLB,Professional services and other,Q3,2025-10-31,2026,5.566,disclosed,0001628280-25-054840
+GTLB,Subscription—self-managed,Q4,2026-01-31,2026,151.13,derived,0001628280-26-018731
+GTLB,SaaS,Q4,2026-01-31,2026,83.147,derived,0001628280-26-018731
+GTLB,License—self-managed,Q4,2026-01-31,2026,20.174,derived,0001628280-26-018731
+GTLB,Professional services and other,Q4,2026-01-31,2026,5.951,derived,0001628280-26-018731

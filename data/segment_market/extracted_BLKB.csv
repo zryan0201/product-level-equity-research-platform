@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+BLKB,Contractual recurring,Q1,2025-03-31,2025,175.465,disclosed,0001280058-26-000016
+BLKB,Transactional recurring,Q1,2025-03-31,2025,87.860,disclosed,0001280058-26-000016
+BLKB,One-time services and other,Q1,2025-03-31,2025,6.611,disclosed,0001280058-26-000016
+BLKB,Contractual recurring,Q1,2026-03-31,2026,182.314,disclosed,0001280058-26-000016
+BLKB,Transactional recurring,Q1,2026-03-31,2026,94.171,disclosed,0001280058-26-000016
+BLKB,One-time services and other,Q1,2026-03-31,2026,4.655,disclosed,0001280058-26-000016

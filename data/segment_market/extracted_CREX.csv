@@ -1,0 +1,10 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+CREX,Hardware,Q1,2026-03-31,2026,4.557,disclosed,0001437749-26-017219
+CREX,Managed Services,Q1,2026-03-31,2026,5.106,disclosed,0001437749-26-017219
+CREX,Digital Media Advertising,Q1,2026-03-31,2026,3.017,disclosed,0001437749-26-017219
+CREX,Installation Services,Q1,2026-03-31,2026,2.319,disclosed,0001437749-26-017219
+CREX,Other Services,Q1,2026-03-31,2026,1.349,disclosed,0001437749-26-017219
+CREX,Hardware,Q1,2025-03-31,2025,3.394,disclosed,0001437749-26-017219
+CREX,Managed Services,Q1,2025-03-31,2025,4.247,disclosed,0001437749-26-017219
+CREX,Installation Services,Q1,2025-03-31,2025,1.595,disclosed,0001437749-26-017219
+CREX,Other Services,Q1,2025-03-31,2025,0.498,disclosed,0001437749-26-017219

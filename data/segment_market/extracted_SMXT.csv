@@ -1,0 +1,19 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+SMXT,Industrial EPC sales,Q3,2024-09-30,2024,0.0,disclosed,0001640334-25-002119
+SMXT,Solar energy systems,Q3,2024-09-30,2024,4.8983,disclosed,0001640334-25-002119
+SMXT,Battery only sales,Q3,2024-09-30,2024,0.2079,disclosed,0001640334-25-002119
+SMXT,LED operations,Q3,2024-09-30,2024,1.1079,disclosed,0001640334-25-002119
+SMXT,Finance revenue,Q3,2024-09-30,2024,0.0861,disclosed,0001640334-25-002119
+SMXT,Other non-core revenue,Q3,2024-09-30,2024,0.0314,disclosed,0001640334-25-002119
+SMXT,Industrial EPC sales,Q3,2025-09-30,2025,24.0508,disclosed,0001640334-25-002119
+SMXT,Solar energy systems,Q3,2025-09-30,2025,4.7835,disclosed,0001640334-25-002119
+SMXT,Battery only sales,Q3,2025-09-30,2025,0.1261,disclosed,0001640334-25-002119
+SMXT,LED operations,Q3,2025-09-30,2025,1.552,disclosed,0001640334-25-002119
+SMXT,Finance revenue,Q3,2025-09-30,2025,0.0654,disclosed,0001640334-25-002119
+SMXT,Other non-core revenue,Q3,2025-09-30,2025,0.0248,disclosed,0001640334-25-002119
+SMXT,Industrial EPC sales,Q4,2025-12-31,2025,36.1215,derived,0001640334-26-000651
+SMXT,Solar energy systems,Q4,2025-12-31,2025,6.2205,derived,0001640334-26-000651
+SMXT,Battery only sales,Q4,2025-12-31,2025,0.476,derived,0001640334-26-000651
+SMXT,LED operations,Q4,2025-12-31,2025,3.6693,derived,0001640334-26-000651
+SMXT,Finance revenue,Q4,2025-12-31,2025,0.0594,derived,0001640334-26-000651
+SMXT,Other non-core revenue,Q4,2025-12-31,2025,0.0228,derived,0001640334-26-000651

@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+RMBS,Product revenue,Q1,2026-03-31,2026,88.002,disclosed,0001193125-26-186931
+RMBS,Royalties,Q1,2026-03-31,2026,69.642,disclosed,0001193125-26-186931
+RMBS,Contract and other revenue,Q1,2026-03-31,2026,22.545,disclosed,0001193125-26-186931
+RMBS,Product revenue,Q1,2025-03-31,2025,76.309,disclosed,0001193125-26-186931
+RMBS,Royalties,Q1,2025-03-31,2025,73.975,disclosed,0001193125-26-186931
+RMBS,Contract and other revenue,Q1,2025-03-31,2025,16.380,disclosed,0001193125-26-186931

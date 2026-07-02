@@ -1,0 +1,31 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+TTMI,Aerospace and Defense,Q1,2024-04-01,2024,264.776,disclosed,0000950170-25-063937
+TTMI,Automotive,Q1,2024-04-01,2024,73.617,disclosed,0000950170-25-063937
+TTMI,Data Center Computing,Q1,2024-04-01,2024,119.436,disclosed,0000950170-25-063937
+TTMI,Medical/Industrial/Instrumentation,Q1,2024-04-01,2024,79.527,disclosed,0000950170-25-063937
+TTMI,Networking,Q1,2024-04-01,2024,32.757,disclosed,0000950170-25-063937
+TTMI,Aerospace and Defense,Q2,2024-07-01,2024,273.038,disclosed,0000950170-25-102042
+TTMI,Automotive,Q2,2024-07-01,2024,82.635,disclosed,0000950170-25-102042
+TTMI,Data Center Computing,Q2,2024-07-01,2024,124.019,disclosed,0000950170-25-102042
+TTMI,Medical/Industrial/Instrumentation,Q2,2024-07-01,2024,87.071,disclosed,0000950170-25-102042
+TTMI,Networking,Q2,2024-07-01,2024,38.374,disclosed,0000950170-25-102042
+TTMI,Aerospace and Defense,Q3,2024-09-30,2024,277.604,disclosed,0001193125-25-260708
+TTMI,Automotive,Q3,2024-09-30,2024,86.773,disclosed,0001193125-25-260708
+TTMI,Data Center Computing,Q3,2024-09-30,2024,121.968,disclosed,0001193125-25-260708
+TTMI,Medical/Industrial/Instrumentation,Q3,2024-09-30,2024,88.547,disclosed,0001193125-25-260708
+TTMI,Networking,Q3,2024-09-30,2024,41.646,disclosed,0001193125-25-260708
+TTMI,Aerospace and Defense,Q1,2025-03-31,2025,305.689,disclosed,0000950170-25-063937
+TTMI,Automotive,Q1,2025-03-31,2025,71.678,disclosed,0000950170-25-063937
+TTMI,Data Center Computing,Q1,2025-03-31,2025,137.903,disclosed,0000950170-25-063937
+TTMI,Medical/Industrial/Instrumentation,Q1,2025-03-31,2025,83.202,disclosed,0000950170-25-063937
+TTMI,Networking,Q1,2025-03-31,2025,50.196,disclosed,0000950170-25-063937
+TTMI,Aerospace and Defense,Q2,2025-06-30,2025,325.092,disclosed,0000950170-25-102042
+TTMI,Automotive,Q2,2025-06-30,2025,81.424,disclosed,0000950170-25-102042
+TTMI,Data Center Computing,Q2,2025-06-30,2025,148.501,disclosed,0000950170-25-102042
+TTMI,Medical/Industrial/Instrumentation,Q2,2025-06-30,2025,111.580,disclosed,0000950170-25-102042
+TTMI,Networking,Q2,2025-06-30,2025,64.024,disclosed,0000950170-25-102042
+TTMI,Aerospace and Defense,Q3,2025-09-29,2025,333.556,disclosed,0001193125-25-260708
+TTMI,Automotive,Q3,2025-09-29,2025,79.355,disclosed,0001193125-25-260708
+TTMI,Data Center Computing,Q3,2025-09-29,2025,175.335,disclosed,0001193125-25-260708
+TTMI,Medical/Industrial/Instrumentation,Q3,2025-09-29,2025,108.417,disclosed,0001193125-25-260708
+TTMI,Networking,Q3,2025-09-29,2025,56.073,disclosed,0001193125-25-260708

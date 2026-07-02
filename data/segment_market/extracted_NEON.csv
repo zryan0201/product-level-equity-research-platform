@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+NEON,License fees,Q3,2024-09-30,2024,0.731,disclosed,0001437749-25-033478
+NEON,Non-recurring engineering,Q3,2024-09-30,2024,0.107,disclosed,0001437749-25-033478
+NEON,License fees,Q4,2024-12-31,2024,0.569,derived,0001437749-26-008759
+NEON,Non-recurring engineering,Q4,2024-12-31,2024,0.086,derived,0001437749-26-008759
+NEON,License fees,Q3,2025-09-30,2025,0.406,disclosed,0001437749-25-033478
+NEON,Non-recurring engineering,Q3,2025-09-30,2025,0.024,disclosed,0001437749-25-033478
+NEON,License fees,Q4,2025-12-31,2025,0.515,derived,0001437749-26-008759
+NEON,Non-recurring engineering,Q4,2025-12-31,2025,0.005,derived,0001437749-26-008759

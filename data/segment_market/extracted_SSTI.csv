@@ -1,0 +1,13 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+SSTI,Subscription maintenance and support,Q3,2024-09-30,2024,25.6,disclosed,0001193125-25-280214
+SSTI,Professional software development,Q3,2024-09-30,2024,0.7,disclosed,0001193125-25-280214
+SSTI,Subscription maintenance and support,Q1,2025-03-31,2025,28.0,disclosed,0001351636-26-000006
+SSTI,Professional software development,Q1,2025-03-31,2025,0.3,disclosed,0001351636-26-000006
+SSTI,Subscription maintenance and support,Q2,2025-06-30,2025,25.6,derived,0001193125-25-280214
+SSTI,Professional software development,Q2,2025-06-30,2025,0.3,derived,0001193125-25-280214
+SSTI,Subscription maintenance and support,Q3,2025-09-30,2025,24.9,disclosed,0001193125-25-280214
+SSTI,Professional software development,Q3,2025-09-30,2025,0.2,disclosed,0001193125-25-280214
+SSTI,Subscription maintenance and support,Q4,2025-12-31,2025,24.6,derived,0001193125-26-132104
+SSTI,Professional software development,Q4,2025-12-31,2025,0.2,derived,0001193125-26-132104
+SSTI,Subscription maintenance and support,Q1,2026-03-31,2026,24.0,disclosed,0001351636-26-000006
+SSTI,Professional software development,Q1,2026-03-31,2026,0.2,disclosed,0001351636-26-000006

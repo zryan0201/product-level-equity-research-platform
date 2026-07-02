@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+WOLF,Power Products,Q1,2024-09-29,2025,97.1,derived,0000895419-26-000016
+WOLF,Materials Products,Q1,2024-09-29,2025,97.6,derived,0000895419-26-000016
+WOLF,Power Products,Q2,2024-12-29,2025,90.8,disclosed,0000895419-26-000016
+WOLF,Materials Products,Q2,2024-12-29,2025,89.7,disclosed,0000895419-26-000016
+WOLF,Power Products,Q1,2025-09-29,2026,131.8,disclosed,0000895419-26-000016
+WOLF,Materials Products,Q1,2025-09-29,2026,65.0,disclosed,0000895419-26-000016
+WOLF,Power Products,Q2,2025-12-28,2026,118.3,disclosed,0000895419-26-000016
+WOLF,Materials Products,Q2,2025-12-28,2026,50.2,disclosed,0000895419-26-000016

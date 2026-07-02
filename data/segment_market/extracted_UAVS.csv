@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+UAVS,Drones,Q1,2026-03-31,2026,0.641527,disclosed,0001437749-26-017229
+UAVS,Sensors,Q1,2026-03-31,2026,0.759680,disclosed,0001437749-26-017229
+UAVS,Drones,Q1,2025-03-31,2025,2.233409,disclosed,0001437749-26-017229
+UAVS,Sensors,Q1,2025-03-31,2025,1.416001,disclosed,0001437749-26-017229

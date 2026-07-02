@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+GRND,App-based revenue,Q1,2026-03-31,2026,106.656,disclosed,0001820144-26-000011
+GRND,Advertising revenue,Q1,2026-03-31,2026,23.285,disclosed,0001820144-26-000011
+GRND,App-based revenue,Q1,2025-03-31,2025,80.082,disclosed,0001820144-26-000011
+GRND,Advertising revenue,Q1,2025-03-31,2025,13.856,disclosed,0001820144-26-000011

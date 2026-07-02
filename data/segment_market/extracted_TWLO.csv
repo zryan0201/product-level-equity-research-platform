@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+TWLO,Communications,Q1,2024-03-31,2024,972.005,disclosed,0001447669-25-000073
+TWLO,Segment,Q1,2024-03-31,2024,75.045,disclosed,0001447669-25-000073
+TWLO,Communications,Q1,2025-03-31,2025,1096.806,disclosed,0001447669-25-000073
+TWLO,Segment,Q1,2025-03-31,2025,75.657,disclosed,0001447669-25-000073
+TWLO,Communications,Q2,2024-06-30,2024,1007.302,disclosed,0001447669-25-000122
+TWLO,Segment,Q2,2024-06-30,2024,75.200,disclosed,0001447669-25-000122
+TWLO,Communications,Q2,2025-06-30,2025,1152.955,disclosed,0001447669-25-000122
+TWLO,Segment,Q2,2025-06-30,2025,75.470,disclosed,0001447669-25-000122

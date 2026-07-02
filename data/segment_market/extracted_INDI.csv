@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+INDI,Product,Q3,2024-09-30,2024,51.285,disclosed,0001193125-25-272468
+INDI,Contract,Q3,2024-09-30,2024,2.680,disclosed,0001193125-25-272468
+INDI,Product,Q4,2024-12-31,2024,53.826,derived,0001193125-26-082535
+INDI,Contract,Q4,2024-12-31,2024,4.183,derived,0001193125-26-082535
+INDI,Product,Q3,2025-09-30,2025,51.073,disclosed,0001193125-25-272468
+INDI,Contract,Q3,2025-09-30,2025,2.603,disclosed,0001193125-25-272468
+INDI,Product,Q4,2025-12-31,2025,55.748,derived,0001193125-26-082535
+INDI,Contract,Q4,2025-12-31,2025,2.259,derived,0001193125-26-082535

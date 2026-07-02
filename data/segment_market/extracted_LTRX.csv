@@ -1,0 +1,10 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+LTRX,Embedded IoT Solutions,Q3,2026-03-31,2026,14.616,disclosed,0001683168-26-003564
+LTRX,IoT System Solutions,Q3,2026-03-31,2026,13.229,disclosed,0001683168-26-003564
+LTRX,Software & Services,Q3,2026-03-31,2026,2.332,disclosed,0001683168-26-003564
+LTRX,Embedded IoT Solutions,Q3,2025-03-31,2025,11.99,disclosed,0001683168-26-003564
+LTRX,IoT System Solutions,Q3,2025-03-31,2025,14.73,disclosed,0001683168-26-003564
+LTRX,Software & Services,Q3,2025-03-31,2025,1.78,disclosed,0001683168-26-003564
+LTRX,Embedded IoT Solutions,Q4,2025-06-30,2025,10.219,derived,0001683168-25-006532
+LTRX,IoT System Solutions,Q4,2025-06-30,2025,16.654,derived,0001683168-25-006532
+LTRX,Software & Services,Q4,2025-06-30,2025,1.966,derived,0001683168-25-006532

@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+GPRO,Hardware,Q1,2026-03-31,2026,72.150,disclosed,0001500435-26-000018
+GPRO,Subscription and services,Q1,2026-03-31,2026,26.915,disclosed,0001500435-26-000018
+GPRO,Hardware,Q1,2025-03-31,2025,107.419,disclosed,0001500435-26-000018
+GPRO,Subscription and services,Q1,2025-03-31,2025,26.889,disclosed,0001500435-26-000018

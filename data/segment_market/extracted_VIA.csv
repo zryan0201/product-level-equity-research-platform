@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+VIA,Government,Q1,2026-03-31,2026,118.540,disclosed,0001603015-26-000014
+VIA,Commercial,Q1,2026-03-31,2026,8.894,disclosed,0001603015-26-000014
+VIA,Government,Q1,2025-03-31,2025,91.771,disclosed,0001603015-26-000014
+VIA,Commercial,Q1,2025-03-31,2025,6.871,disclosed,0001603015-26-000014

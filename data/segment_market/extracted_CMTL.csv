@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+CMTL,Satellite and Space Communications,FY2026 Q2,2026-01-31,2026,50.593,disclosed,0000023197-26-000037
+CMTL,Allerium,FY2026 Q2,2026-01-31,2026,56.168,disclosed,0000023197-26-000037
+CMTL,Satellite and Space Communications,FY2026 Q1,2025-10-31,2026,55.117,derived,0000023197-26-000037
+CMTL,Allerium,FY2026 Q1,2025-10-31,2026,55.915,derived,0000023197-26-000037
+CMTL,Satellite and Space Communications,FY2025 Q2,2025-01-31,2025,73.721,disclosed,0000023197-26-000037
+CMTL,Allerium,FY2025 Q2,2025-01-31,2025,52.853,disclosed,0000023197-26-000037
+CMTL,Satellite and Space Communications,FY2025 Q1,2024-10-31,2025,58.933,derived,0000023197-26-000037
+CMTL,Allerium,FY2025 Q1,2024-10-31,2025,56.867,derived,0000023197-26-000037

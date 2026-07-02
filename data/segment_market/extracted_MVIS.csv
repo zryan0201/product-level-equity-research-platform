@@ -1,0 +1,11 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+MVIS,License and Royalty Revenue,Q3,2025-09-30,2025,0.028,disclosed,0001493152-25-021931
+MVIS,Product Revenue,Q3,2025-09-30,2025,0.213,disclosed,0001493152-25-021931
+MVIS,License and Royalty Revenue,Q3,2024-09-30,2024,0.065,disclosed,0001493152-25-021931
+MVIS,Product Revenue,Q3,2024-09-30,2024,0.125,disclosed,0001493152-25-021931
+MVIS,License and Royalty Revenue,Q4,2025-12-31,2025,0.044,derived,0001493152-26-008898
+MVIS,Product Revenue,Q4,2025-12-31,2025,0.171,derived,0001493152-26-008898
+MVIS,Contract Revenue,Q4,2025-12-31,2025,0.008,derived,0001493152-26-008898
+MVIS,License and Royalty Revenue,Q4,2024-12-31,2024,1.500,derived,0001493152-26-008898
+MVIS,Product Revenue,Q4,2024-12-31,2024,0.152,derived,0001493152-26-008898
+MVIS,Contract Revenue,Q4,2024-12-31,2024,-0.002,derived,0001493152-26-008898

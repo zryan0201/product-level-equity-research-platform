@@ -1,0 +1,25 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+WETH,Automotive Touchscreens,Q3,2025-09-30,2025,3.081,disclosed,0001213900-25-109003
+WETH,Industrial Control Computer Touchscreens,Q3,2025-09-30,2025,2.57,disclosed,0001213900-25-109003
+WETH,POS Touchscreens,Q3,2025-09-30,2025,1.948,disclosed,0001213900-25-109003
+WETH,Gaming Touchscreens,Q3,2025-09-30,2025,1.779,disclosed,0001213900-25-109003
+WETH,Medical Touchscreens,Q3,2025-09-30,2025,1.655,disclosed,0001213900-25-109003
+WETH,Multi-Functional Printer Touchscreens,Q3,2025-09-30,2025,1.146,disclosed,0001213900-25-109003
+WETH,Automotive Touchscreens,Q3,2024-09-30,2024,3.193,disclosed,0001213900-25-109003
+WETH,Industrial Control Computer Touchscreens,Q3,2024-09-30,2024,2.244,disclosed,0001213900-25-109003
+WETH,POS Touchscreens,Q3,2024-09-30,2024,1.662,disclosed,0001213900-25-109003
+WETH,Gaming Touchscreens,Q3,2024-09-30,2024,1.831,disclosed,0001213900-25-109003
+WETH,Medical Touchscreens,Q3,2024-09-30,2024,1.648,disclosed,0001213900-25-109003
+WETH,Multi-Functional Printer Touchscreens,Q3,2024-09-30,2024,0.962,disclosed,0001213900-25-109003
+WETH,Automotive Touchscreens,Q4,2025-12-31,2025,1.461,derived,0001213900-26-043017
+WETH,Industrial Control Computer Touchscreens,Q4,2025-12-31,2025,0.708,derived,0001213900-26-043017
+WETH,POS Touchscreens,Q4,2025-12-31,2025,0.733,derived,0001213900-26-043017
+WETH,Gaming Touchscreens,Q4,2025-12-31,2025,0.132,derived,0001213900-26-043017
+WETH,Medical Touchscreens,Q4,2025-12-31,2025,1.771,derived,0001213900-26-043017
+WETH,Multi-Functional Printer Touchscreens,Q4,2025-12-31,2025,0.443,derived,0001213900-26-043017
+WETH,Automotive Touchscreens,Q4,2024-12-31,2024,0.744,derived,0001213900-26-043017
+WETH,Industrial Control Computer Touchscreens,Q4,2024-12-31,2024,0.753,derived,0001213900-26-043017
+WETH,POS Touchscreens,Q4,2024-12-31,2024,0.711,derived,0001213900-26-043017
+WETH,Gaming Touchscreens,Q4,2024-12-31,2024,0.503,derived,0001213900-26-043017
+WETH,Medical Touchscreens,Q4,2024-12-31,2024,0.491,derived,0001213900-26-043017
+WETH,Multi-Functional Printer Touchscreens,Q4,2024-12-31,2024,0.427,derived,0001213900-26-043017

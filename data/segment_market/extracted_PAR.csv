@@ -1,0 +1,19 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+PAR,Subscription service,Q1,2024-03-31,2024,38.379,disclosed,0000708821-25-000067
+PAR,Hardware,Q1,2024-03-31,2024,18.226,disclosed,0000708821-25-000067
+PAR,Professional service,Q1,2024-03-31,2024,13.468,disclosed,0000708821-25-000067
+PAR,Subscription service,Q2,2024-06-30,2024,44.872,disclosed,0000708821-25-000119
+PAR,Hardware,Q2,2024-06-30,2024,20.116,disclosed,0000708821-25-000119
+PAR,Professional service,Q2,2024-06-30,2024,13.162,disclosed,0000708821-25-000119
+PAR,Subscription service,Q3,2024-09-30,2024,59.909,disclosed,0000708821-25-000133
+PAR,Hardware,Q3,2024-09-30,2024,22.650,disclosed,0000708821-25-000133
+PAR,Professional service,Q3,2024-09-30,2024,14.195,disclosed,0000708821-25-000133
+PAR,Subscription service,Q1,2025-03-31,2025,68.410,disclosed,0000708821-25-000067
+PAR,Hardware,Q1,2025-03-31,2025,21.843,disclosed,0000708821-25-000067
+PAR,Professional service,Q1,2025-03-31,2025,13.606,disclosed,0000708821-25-000067
+PAR,Subscription service,Q2,2025-06-30,2025,71.903,disclosed,0000708821-25-000119
+PAR,Hardware,Q2,2025-06-30,2025,26.864,disclosed,0000708821-25-000119
+PAR,Professional service,Q2,2025-06-30,2025,13.637,disclosed,0000708821-25-000119
+PAR,Subscription service,Q3,2025-09-30,2025,74.763,disclosed,0000708821-25-000133
+PAR,Hardware,Q3,2025-09-30,2025,29.895,disclosed,0000708821-25-000133
+PAR,Professional service,Q3,2025-09-30,2025,14.525,disclosed,0000708821-25-000133

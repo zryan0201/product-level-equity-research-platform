@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+FPS,Custom products,Q2,2025-12-31,2026,234.517,disclosed,0002080126-26-000011
+FPS,Powertrain solutions,Q2,2025-12-31,2026,46.373,disclosed,0002080126-26-000011
+FPS,Standard products,Q2,2025-12-31,2026,9.059,disclosed,0002080126-26-000011
+FPS,Services,Q2,2025-12-31,2026,6.455,disclosed,0002080126-26-000011
+FPS,Custom products,Q2,2024-12-31,2025,147.099,disclosed,0002080126-26-000011
+FPS,Powertrain solutions,Q2,2024-12-31,2025,14.063,disclosed,0002080126-26-000011
+FPS,Standard products,Q2,2024-12-31,2025,8.000,disclosed,0002080126-26-000011
+FPS,Services,Q2,2024-12-31,2025,6.176,disclosed,0002080126-26-000011

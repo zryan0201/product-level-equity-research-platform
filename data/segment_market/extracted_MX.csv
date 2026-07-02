@@ -1,0 +1,8 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+MX,Power Analog Solutions,Q3,2025-09-30,2025,41.548,disclosed,0001193125-25-274333
+MX,Power IC,Q3,2025-09-30,2025,4.398,disclosed,0001193125-25-274333
+MX,Power Analog Solutions,Q3,2024-09-30,2024,47.574,disclosed,0001193125-25-274333
+MX,Power IC,Q3,2024-09-30,2024,5.420,disclosed,0001193125-25-274333
+MX,Transitional Fab 3 foundry services,Q3,2024-09-30,2024,2.440,disclosed,0001193125-25-274333
+MX,Power Analog Solutions,Q4,2025-12-31,2025,36.811,derived,0001193125-26-108435
+MX,Power IC,Q4,2025-12-31,2025,3.759,derived,0001193125-26-108435

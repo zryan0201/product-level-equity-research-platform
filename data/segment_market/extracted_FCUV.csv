@@ -1,0 +1,11 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+FCUV,Perfecular and Lusher,Q1,2024-03-31,2024,0.002116,disclosed,0001683168-25-003212
+FCUV,Corporate and IoT,Q1,2024-03-31,2024,0.177389,disclosed,0001683168-25-003212
+FCUV,Perfecular and Lusher,Q4,2024-12-31,2024,0.005013,derived,0001683168-26-002503
+FCUV,Corporate and IoT,Q4,2024-12-31,2024,0.128170,derived,0001683168-26-002503
+FCUV,Perfecular and Lusher,Q1,2025-03-31,2025,0.006624,disclosed,0001683168-25-003212
+FCUV,Corporate and IoT,Q1,2025-03-31,2025,0.183631,disclosed,0001683168-25-003212
+FCUV,Perfecular and Lusher,Q4,2025-12-31,2025,0.000000,derived,0001683168-26-002503
+FCUV,Corporate and IoT,Q4,2025-12-31,2025,0.000749,derived,0001683168-26-002503
+FCUV,Perfecular and Lusher,Q1,2026-03-31,2026,0.004000,disclosed,0001683168-26-003903
+FCUV,Corporate and IoT,Q1,2026-03-31,2026,0.043973,disclosed,0001683168-26-003903

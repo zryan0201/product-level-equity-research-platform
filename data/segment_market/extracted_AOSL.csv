@@ -1,0 +1,15 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+AOSL,Power discrete,Q2,2025-12-31,2026,100.985,disclosed,0001387467-26-000013
+AOSL,Power IC,Q2,2025-12-31,2026,58.827,disclosed,0001387467-26-000013
+AOSL,Packaging and testing services and other,Q2,2025-12-31,2026,2.451,disclosed,0001387467-26-000013
+AOSL,Power discrete,Q1,2025-09-30,2026,108.506,derived,0001387467-26-000013
+AOSL,Power IC,Q1,2025-09-30,2026,72.708,derived,0001387467-26-000013
+AOSL,Packaging and testing services and other,Q1,2025-09-30,2026,1.287,derived,0001387467-26-000013
+AOSL,Power discrete,Q2,2024-12-31,2025,112.956,disclosed,0001387467-26-000013
+AOSL,Power IC,Q2,2024-12-31,2025,53.735,disclosed,0001387467-26-000013
+AOSL,Packaging and testing services and other,Q2,2024-12-31,2025,1.064,disclosed,0001387467-26-000013
+AOSL,License and development services,Q2,2024-12-31,2025,5.401,disclosed,0001387467-26-000013
+AOSL,Power discrete,Q1,2024-09-30,2025,122.454,derived,0001387467-26-000013
+AOSL,Power IC,Q1,2024-09-30,2025,52.94,derived,0001387467-26-000013
+AOSL,Packaging and testing services and other,Q1,2024-09-30,2025,0.852,derived,0001387467-26-000013
+AOSL,License and development services,Q1,2024-09-30,2025,5.641,derived,0001387467-26-000013

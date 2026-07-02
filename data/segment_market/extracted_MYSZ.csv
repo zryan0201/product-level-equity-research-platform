@@ -1,0 +1,25 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+MYSZ,Fashion and equipment e-commerce platform,Q1,2024-03-31,2024,2.807,disclosed,0001641172-25-010830
+MYSZ,SaaS solutions,Q1,2024-03-31,2024,0.177,disclosed,0001641172-25-010830
+MYSZ,Fashion and equipment e-commerce platform,Q2,2024-06-30,2024,1.816,disclosed,0001641172-25-024073
+MYSZ,SaaS solutions,Q2,2024-06-30,2024,0.163,disclosed,0001641172-25-024073
+MYSZ,Fashion and equipment e-commerce platform,Q3,2024-09-30,2024,1.667,disclosed,0001493152-25-023456
+MYSZ,SaaS solutions,Q3,2024-09-30,2024,0.172,disclosed,0001493152-25-023456
+MYSZ,Fashion and equipment e-commerce platform,Q4,2024-12-31,2024,1.238,derived,0001493152-26-016874
+MYSZ,SaaS solutions,Q4,2024-12-31,2024,0.217,derived,0001493152-26-016874
+MYSZ,Fashion and equipment e-commerce platform,Q1,2025-03-31,2025,1.307,disclosed,0001641172-25-010830
+MYSZ,SaaS solutions,Q1,2025-03-31,2025,0.172,disclosed,0001641172-25-010830
+MYSZ,Fashion and equipment e-commerce platform,Q2,2025-06-30,2025,1.661,disclosed,0001641172-25-024073
+MYSZ,SaaS solutions,Q2,2025-06-30,2025,0.177,disclosed,0001641172-25-024073
+MYSZ,Resale platform,Q2,2025-06-30,2025,0.168,disclosed,0001641172-25-024073
+MYSZ,Fashion and equipment e-commerce platform,Q3,2025-09-30,2025,2.033,disclosed,0001493152-25-023456
+MYSZ,SaaS solutions,Q3,2025-09-30,2025,0.192,disclosed,0001493152-25-023456
+MYSZ,Resale platform,Q3,2025-09-30,2025,0.347,disclosed,0001493152-25-023456
+MYSZ,Fashion and equipment e-commerce platform,Q4,2025-12-31,2025,2.738,derived,0001493152-26-016874
+MYSZ,SaaS solutions,Q4,2025-12-31,2025,0.172,derived,0001493152-26-016874
+MYSZ,Resale platform,Q4,2025-12-31,2025,0.280,derived,0001493152-26-016874
+MYSZ,Other,Q4,2025-12-31,2025,0.115,derived,0001493152-26-016874
+MYSZ,Fashion and equipment e-commerce platform,Q1,2026-03-31,2026,1.798,disclosed,0001493152-26-023066
+MYSZ,SaaS solutions,Q1,2026-03-31,2026,0.236,disclosed,0001493152-26-023066
+MYSZ,Resale platform,Q1,2026-03-31,2026,0.343,disclosed,0001493152-26-023066
+MYSZ,Other,Q1,2026-03-31,2026,0.017,disclosed,0001493152-26-023066

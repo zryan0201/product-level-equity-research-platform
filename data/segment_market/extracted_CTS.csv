@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+CTS,Transportation,Q1,2026-03-31,2026,60.158,disclosed,0001193125-26-190431
+CTS,Industrial,Q1,2026-03-31,2026,37.139,disclosed,0001193125-26-190431
+CTS,Medical,Q1,2026-03-31,2026,24.517,disclosed,0001193125-26-190431
+CTS,Aerospace & Defense,Q1,2026-03-31,2026,17.416,disclosed,0001193125-26-190431
+CTS,Transportation,Q1,2025-03-31,2025,58.489,disclosed,0001193125-26-190431
+CTS,Industrial,Q1,2025-03-31,2025,32.448,disclosed,0001193125-26-190431
+CTS,Medical,Q1,2025-03-31,2025,19.131,disclosed,0001193125-26-190431
+CTS,Aerospace & Defense,Q1,2025-03-31,2025,15.701,disclosed,0001193125-26-190431

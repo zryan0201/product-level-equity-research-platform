@@ -1,0 +1,25 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+TDC,Recurring,Q1 FY2026,2026-03-31,2026,400,disclosed,0001628280-26-031053
+TDC,Perpetual software licenses and hardware,Q1 FY2026,2026-03-31,2026,1,disclosed,0001628280-26-031053
+TDC,Consulting services,Q1 FY2026,2026-03-31,2026,43,disclosed,0001628280-26-031053
+TDC,Recurring,Q4 FY2025,2025-12-31,2025,367,derived,0001628280-26-012671
+TDC,Perpetual software licenses and hardware,Q4 FY2025,2025-12-31,2025,1,derived,0001628280-26-012671
+TDC,Consulting services,Q4 FY2025,2025-12-31,2025,53,derived,0001628280-26-012671
+TDC,Recurring,Q3 FY2025,2025-09-30,2025,366,disclosed,0001628280-25-049313
+TDC,Perpetual software licenses and hardware,Q3 FY2025,2025-09-30,2025,3,disclosed,0001628280-25-049313
+TDC,Consulting services,Q3 FY2025,2025-09-30,2025,47,disclosed,0001628280-25-049313
+TDC,Recurring,Q2 FY2025,2025-06-30,2025,354,disclosed,0000816761-25-000182
+TDC,Perpetual software licenses and hardware,Q2 FY2025,2025-06-30,2025,3,disclosed,0000816761-25-000182
+TDC,Consulting services,Q2 FY2025,2025-06-30,2025,51,disclosed,0000816761-25-000182
+TDC,Recurring,Q1 FY2025,2025-03-31,2025,358,disclosed,0000816761-25-000108
+TDC,Perpetual software licenses and hardware,Q1 FY2025,2025-03-31,2025,10,disclosed,0000816761-25-000108
+TDC,Consulting services,Q1 FY2025,2025-03-31,2025,50,disclosed,0000816761-25-000108
+TDC,Recurring,Q4 FY2024,2024-12-31,2024,351,derived,0000816761-25-000027
+TDC,Perpetual software licenses and hardware,Q4 FY2024,2024-12-31,2024,3,derived,0000816761-25-000027
+TDC,Consulting services,Q4 FY2024,2024-12-31,2024,55,derived,0000816761-25-000027
+TDC,Recurring,Q3 FY2024,2024-09-30,2024,372,disclosed,0000816761-24-000162
+TDC,Perpetual software licenses and hardware,Q3 FY2024,2024-09-30,2024,7,disclosed,0000816761-24-000162
+TDC,Consulting services,Q3 FY2024,2024-09-30,2024,61,disclosed,0000816761-24-000162
+TDC,Recurring,Q2 FY2024,2024-06-30,2024,368,disclosed,0000816761-25-000182
+TDC,Perpetual software licenses and hardware,Q2 FY2024,2024-06-30,2024,5,disclosed,0000816761-25-000182
+TDC,Consulting services,Q2 FY2024,2024-06-30,2024,63,disclosed,0000816761-25-000182

@@ -1,0 +1,25 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+NOVT,Precision Manufacturing,Q1,2024-03-29,2024,54.159,disclosed,0000950170-25-064018
+NOVT,Robotics and Automation,Q1,2024-03-29,2024,63.230,disclosed,0000950170-25-064018
+NOVT,Precision Medicine,Q1,2024-03-29,2024,64.601,disclosed,0000950170-25-064018
+NOVT,Advanced Surgery,Q1,2024-03-29,2024,48.926,disclosed,0000950170-25-064018
+NOVT,Precision Manufacturing,Q2,2024-06-28,2024,49.343,disclosed,0000950170-25-102475
+NOVT,Robotics and Automation,Q2,2024-06-28,2024,67.386,disclosed,0000950170-25-102475
+NOVT,Precision Medicine,Q2,2024-06-28,2024,67.710,disclosed,0000950170-25-102475
+NOVT,Advanced Surgery,Q2,2024-06-28,2024,51.425,disclosed,0000950170-25-102475
+NOVT,Precision Manufacturing,Q3,2024-09-27,2024,48.677,disclosed,0001193125-25-262774
+NOVT,Robotics and Automation,Q3,2024-09-27,2024,80.027,disclosed,0001193125-25-262774
+NOVT,Precision Medicine,Q3,2024-09-27,2024,63.088,disclosed,0001193125-25-262774
+NOVT,Advanced Surgery,Q3,2024-09-27,2024,52.613,disclosed,0001193125-25-262774
+NOVT,Precision Manufacturing,Q1,2025-03-28,2025,44.579,disclosed,0000950170-25-064018
+NOVT,Robotics and Automation,Q1,2025-03-28,2025,78.588,disclosed,0000950170-25-064018
+NOVT,Precision Medicine,Q1,2025-03-28,2025,54.011,disclosed,0000950170-25-064018
+NOVT,Advanced Surgery,Q1,2025-03-28,2025,56.188,disclosed,0000950170-25-064018
+NOVT,Precision Manufacturing,Q2,2025-06-27,2025,43.837,disclosed,0000950170-25-102475
+NOVT,Robotics and Automation,Q2,2025-06-27,2025,77.835,disclosed,0000950170-25-102475
+NOVT,Precision Medicine,Q2,2025-06-27,2025,59.161,disclosed,0000950170-25-102475
+NOVT,Advanced Surgery,Q2,2025-06-27,2025,60.216,disclosed,0000950170-25-102475
+NOVT,Precision Manufacturing,Q3,2025-09-26,2025,45.180,disclosed,0001193125-25-262774
+NOVT,Robotics and Automation,Q3,2025-09-26,2025,80.136,disclosed,0001193125-25-262774
+NOVT,Precision Medicine,Q3,2025-09-26,2025,60.848,disclosed,0001193125-25-262774
+NOVT,Advanced Surgery,Q3,2025-09-26,2025,61.672,disclosed,0001193125-25-262774

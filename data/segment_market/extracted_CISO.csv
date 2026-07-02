@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+CISO,Security managed services,Q1,2026-03-31,2026,5.540348,disclosed,0001493152-26-023156
+CISO,Professional services,Q1,2026-03-31,2026,0.484971,disclosed,0001493152-26-023156
+CISO,Cybersecurity software,Q1,2026-03-31,2026,0.195006,disclosed,0001493152-26-023156
+CISO,Security managed services,Q1,2025-03-31,2025,6.445233,disclosed,0001493152-26-023156
+CISO,Professional services,Q1,2025-03-31,2025,0.569823,disclosed,0001493152-26-023156
+CISO,Cybersecurity software,Q1,2025-03-31,2025,0.147266,disclosed,0001493152-26-023156

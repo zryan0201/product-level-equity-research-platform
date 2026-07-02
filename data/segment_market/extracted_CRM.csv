@@ -1,0 +1,55 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+CRM,Sales,Q4,2024-01-31,2024,1969,disclosed,0001108524-25-000002
+CRM,Service,Q4,2024-01-31,2024,2158,disclosed,0001108524-25-000002
+CRM,Platform and Other,Q4,2024-01-31,2024,1720,disclosed,0001108524-25-000002
+CRM,Marketing and Commerce,Q4,2024-01-31,2024,1274,disclosed,0001108524-25-000002
+CRM,Integration and Analytics,Q4,2024-01-31,2024,1627,disclosed,0001108524-25-000002
+CRM,Professional services and other,Q4,2024-01-31,2024,539,disclosed,0001108524-25-000002
+CRM,Sales,Q1,2024-04-30,2025,1998,disclosed,0001108524-25-000027
+CRM,Service,Q1,2024-04-30,2025,2182,disclosed,0001108524-25-000027
+CRM,Platform and Other,Q1,2024-04-30,2025,1718,disclosed,0001108524-25-000027
+CRM,Marketing and Commerce,Q1,2024-04-30,2025,1282,disclosed,0001108524-25-000027
+CRM,Integration and Analytics,Q1,2024-04-30,2025,1405,disclosed,0001108524-25-000027
+CRM,Professional services and other,Q1,2024-04-30,2025,548,disclosed,0001108524-25-000027
+CRM,Sales,Q2,2024-07-31,2025,2071,disclosed,0001108524-25-000088
+CRM,Service,Q2,2024-07-31,2025,2257,disclosed,0001108524-25-000088
+CRM,Platform and Other,Q2,2024-07-31,2025,1786,disclosed,0001108524-25-000088
+CRM,Marketing and Commerce,Q2,2024-07-31,2025,1308,disclosed,0001108524-25-000088
+CRM,Integration and Analytics,Q2,2024-07-31,2025,1342,disclosed,0001108524-25-000088
+CRM,Professional services and other,Q2,2024-07-31,2025,561,disclosed,0001108524-25-000088
+CRM,Sales,Q3,2024-10-31,2025,2119,disclosed,0001108524-25-000238
+CRM,Service,Q3,2024-10-31,2025,2288,disclosed,0001108524-25-000238
+CRM,Platform and Other,Q3,2024-10-31,2025,1825,disclosed,0001108524-25-000238
+CRM,Marketing and Commerce,Q3,2024-10-31,2025,1334,disclosed,0001108524-25-000238
+CRM,Integration and Analytics,Q3,2024-10-31,2025,1313,disclosed,0001108524-25-000238
+CRM,Professional services and other,Q3,2024-10-31,2025,565,disclosed,0001108524-25-000238
+CRM,Sales,Q4,2025-01-31,2025,2134,disclosed,0001108524-25-000002
+CRM,Service,Q4,2025-01-31,2025,2327,disclosed,0001108524-25-000002
+CRM,Platform and Other,Q4,2025-01-31,2025,1918,disclosed,0001108524-25-000002
+CRM,Marketing and Commerce,Q4,2025-01-31,2025,1357,disclosed,0001108524-25-000002
+CRM,Integration and Analytics,Q4,2025-01-31,2025,1715,disclosed,0001108524-25-000002
+CRM,Professional services and other,Q4,2025-01-31,2025,542,disclosed,0001108524-25-000002
+CRM,Sales,Q1,2025-04-30,2026,2131,disclosed,0001108524-25-000027
+CRM,Service,Q1,2025-04-30,2026,2334,disclosed,0001108524-25-000027
+CRM,Platform and Other,Q1,2025-04-30,2026,1963,disclosed,0001108524-25-000027
+CRM,Marketing and Commerce,Q1,2025-04-30,2026,1325,disclosed,0001108524-25-000027
+CRM,Integration and Analytics,Q1,2025-04-30,2026,1544,disclosed,0001108524-25-000027
+CRM,Professional services and other,Q1,2025-04-30,2026,532,disclosed,0001108524-25-000027
+CRM,Sales,Q2,2025-07-31,2026,2267,disclosed,0001108524-25-000088
+CRM,Service,Q2,2025-07-31,2026,2458,disclosed,0001108524-25-000088
+CRM,Platform and Other,Q2,2025-07-31,2026,2084,disclosed,0001108524-25-000088
+CRM,Marketing and Commerce,Q2,2025-07-31,2026,1365,disclosed,0001108524-25-000088
+CRM,Integration and Analytics,Q2,2025-07-31,2026,1516,disclosed,0001108524-25-000088
+CRM,Professional services and other,Q2,2025-07-31,2026,546,disclosed,0001108524-25-000088
+CRM,Sales,Q3,2025-10-31,2026,2297,disclosed,0001108524-25-000238
+CRM,Service,Q3,2025-10-31,2026,2495,disclosed,0001108524-25-000238
+CRM,Platform and Other,Q3,2025-10-31,2026,2180,disclosed,0001108524-25-000238
+CRM,Marketing and Commerce,Q3,2025-10-31,2026,1361,disclosed,0001108524-25-000238
+CRM,Integration and Analytics,Q3,2025-10-31,2026,1393,disclosed,0001108524-25-000238
+CRM,Professional services and other,Q3,2025-10-31,2026,533,disclosed,0001108524-25-000238
+CRM,Sales,Q4,2026-01-31,2026,2333,disclosed,0001108524-26-000056
+CRM,Service,Q4,2026-01-31,2026,2531,disclosed,0001108524-26-000056
+CRM,Platform and Other,Q4,2026-01-31,2026,2655,disclosed,0001108524-26-000056
+CRM,Marketing and Commerce,Q4,2026-01-31,2026,1377,disclosed,0001108524-26-000056
+CRM,Integration and Analytics,Q4,2026-01-31,2026,1779,disclosed,0001108524-26-000056
+CRM,Professional services and other,Q4,2026-01-31,2026,526,disclosed,0001108524-26-000056

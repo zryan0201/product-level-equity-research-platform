@@ -1,0 +1,25 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+BELFA,Power Solutions and Protection,Q1,2024-03-31,2024,60.247,disclosed,0001437749-25-014041
+BELFA,Connectivity Solutions,Q1,2024-03-31,2024,54.285,disclosed,0001437749-25-014041
+BELFA,Magnetic Solutions,Q1,2024-03-31,2024,13.558,disclosed,0001437749-25-014041
+BELFA,Power Solutions and Protection,Q2,2024-06-30,2024,58.551,derived,0001437749-25-032940
+BELFA,Connectivity Solutions,Q2,2024-06-30,2024,57.822,derived,0001437749-25-032940
+BELFA,Magnetic Solutions,Q2,2024-06-30,2024,16.832,derived,0001437749-25-032940
+BELFA,Power Solutions and Protection,Q3,2024-09-30,2024,48.680,disclosed,0001437749-25-032940
+BELFA,Connectivity Solutions,Q3,2024-09-30,2024,55.715,disclosed,0001437749-25-032940
+BELFA,Magnetic Solutions,Q3,2024-09-30,2024,19.243,disclosed,0001437749-25-032940
+BELFA,Power Solutions and Protection,Q4,2024-12-31,2024,78.073,derived,0001437749-25-005652
+BELFA,Connectivity Solutions,Q4,2024-12-31,2024,52.548,derived,0001437749-25-005652
+BELFA,Magnetic Solutions,Q4,2024-12-31,2024,19.238,derived,0001437749-25-005652
+BELFA,Power Solutions and Protection,Q1,2025-03-31,2025,83.054,disclosed,0001437749-25-014041
+BELFA,Connectivity Solutions,Q1,2025-03-31,2025,50.730,disclosed,0001437749-25-014041
+BELFA,Magnetic Solutions,Q1,2025-03-31,2025,18.454,disclosed,0001437749-25-014041
+BELFA,Power Solutions and Protection,Q2,2025-06-30,2025,86.799,derived,0001437749-25-032940
+BELFA,Connectivity Solutions,Q2,2025-06-30,2025,59.202,derived,0001437749-25-032940
+BELFA,Magnetic Solutions,Q2,2025-06-30,2025,22.298,derived,0001437749-25-032940
+BELFA,Power Solutions and Protection,Q3,2025-09-30,2025,94.406,disclosed,0001437749-25-032940
+BELFA,Connectivity Solutions,Q3,2025-09-30,2025,61.870,disclosed,0001437749-25-032940
+BELFA,Magnetic Solutions,Q3,2025-09-30,2025,22.704,disclosed,0001437749-25-032940
+BELFA,Power Solutions and Protection,Q4,2025-12-31,2025,92.546,derived,0001437749-26-005354
+BELFA,Connectivity Solutions,Q4,2025-12-31,2025,60.484,derived,0001437749-26-005354
+BELFA,Magnetic Solutions,Q4,2025-12-31,2025,22.908,derived,0001437749-26-005354

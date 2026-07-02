@@ -1,0 +1,15 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+FN,Optical communications,Q3,2024-03-29,2024,591.4,disclosed,0001408710-25-000023
+FN,Non-optical communications,Q3,2024-03-29,2024,140.1,disclosed,0001408710-25-000023
+FN,Optical communications,Q1,2024-09-27,2025,626.3,disclosed,0001408710-25-000056
+FN,Non-optical communications,Q1,2024-09-27,2025,177.9,disclosed,0001408710-25-000056
+FN,Optical communications,Q2,2024-12-27,2025,647.2,disclosed,0001408710-26-000008
+FN,Non-optical communications,Q2,2024-12-27,2025,186.5,disclosed,0001408710-26-000008
+FN,Optical communications,Q3,2025-03-28,2025,657.2,disclosed,0001408710-25-000023
+FN,Non-optical communications,Q3,2025-03-28,2025,214.6,disclosed,0001408710-25-000023
+FN,Optical communications,Q1,2025-09-26,2026,746.9,disclosed,0001408710-25-000056
+FN,Non-optical communications,Q1,2025-09-26,2026,231.2,disclosed,0001408710-25-000056
+FN,Optical communications,Q2,2025-12-26,2026,832.6,disclosed,0001408710-26-000008
+FN,Non-optical communications,Q2,2025-12-26,2026,300.3,disclosed,0001408710-26-000008
+FN,Optical communications,Q3,2026-03-27,2026,888.7,disclosed,0001408710-26-000016
+FN,Non-optical communications,Q3,2026-03-27,2026,325.6,disclosed,0001408710-26-000016

@@ -1,0 +1,16 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+QMCO,Primary storage systems,Q3,2024-12-31,2025,14.123,disclosed,0001628280-26-008558
+QMCO,Secondary storage systems,Q3,2024-12-31,2025,20.349,disclosed,0001628280-26-008558
+QMCO,Device and media,Q3,2024-12-31,2025,7.671,disclosed,0001628280-26-008558
+QMCO,Service,Q3,2024-12-31,2025,24.215,disclosed,0001628280-26-008558
+QMCO,Royalty,Q3,2024-12-31,2025,2.326,disclosed,0001628280-26-008558
+QMCO,Primary storage systems,Q4,2025-03-31,2025,14.206,derived,0000709283-25-000027
+QMCO,Secondary storage systems,Q4,2025-03-31,2025,13.677,derived,0000709283-25-000027
+QMCO,Device and media,Q4,2025-03-31,2025,9.253,derived,0000709283-25-000027
+QMCO,Service,Q4,2025-03-31,2025,22.499,derived,0000709283-25-000027
+QMCO,Royalty,Q4,2025-03-31,2025,1.626,derived,0000709283-25-000027
+QMCO,Primary storage systems,Q3,2025-12-31,2026,10.085,disclosed,0001628280-26-008558
+QMCO,Secondary storage systems,Q3,2025-12-31,2026,30.644,disclosed,0001628280-26-008558
+QMCO,Device and media,Q3,2025-12-31,2026,10.122,disclosed,0001628280-26-008558
+QMCO,Service,Q3,2025-12-31,2026,22.140,disclosed,0001628280-26-008558
+QMCO,Royalty,Q3,2025-12-31,2026,1.595,disclosed,0001628280-26-008558

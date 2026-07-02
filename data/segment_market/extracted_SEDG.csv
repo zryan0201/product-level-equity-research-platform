@@ -1,0 +1,13 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+SEDG,Power optimizers,Q1,2026-03-31,2026,128.868,disclosed,0001178913-26-002432
+SEDG,Batteries,Q1,2026-03-31,2026,94.885,disclosed,0001178913-26-002432
+SEDG,Inverters,Q1,2026-03-31,2026,63.270,disclosed,0001178913-26-002432
+SEDG,Communication,Q1,2026-03-31,2026,5.335,disclosed,0001178913-26-002432
+SEDG,Energy storage systems,Q1,2026-03-31,2026,0.064,disclosed,0001178913-26-002432
+SEDG,Other,Q1,2026-03-31,2026,18.079,disclosed,0001178913-26-002432
+SEDG,Power optimizers,Q1,2025-03-31,2025,92.998,disclosed,0001178913-26-002432
+SEDG,Batteries,Q1,2025-03-31,2025,41.927,disclosed,0001178913-26-002432
+SEDG,Inverters,Q1,2025-03-31,2025,71.044,disclosed,0001178913-26-002432
+SEDG,Communication,Q1,2025-03-31,2025,0.191,disclosed,0001178913-26-002432
+SEDG,Energy storage systems,Q1,2025-03-31,2025,7.098,disclosed,0001178913-26-002432
+SEDG,Other,Q1,2025-03-31,2025,6.222,disclosed,0001178913-26-002432

@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+BLIN,Subscription - SaaS,Q2,2026-03-31,2026,2.487,disclosed,0001437749-26-017162
+BLIN,Subscription - Maintenance,Q2,2026-03-31,2026,0.095,disclosed,0001437749-26-017162
+BLIN,Subscription - Hosting,Q2,2026-03-31,2026,0.536,disclosed,0001437749-26-017162
+BLIN,Services,Q2,2026-03-31,2026,0.799,disclosed,0001437749-26-017162
+BLIN,Subscription - SaaS,Q2,2025-03-31,2025,2.624,disclosed,0001437749-26-017162
+BLIN,Subscription - Maintenance,Q2,2025-03-31,2025,0.098,disclosed,0001437749-26-017162
+BLIN,Subscription - Hosting,Q2,2025-03-31,2025,0.330,disclosed,0001437749-26-017162
+BLIN,Services,Q2,2025-03-31,2025,0.823,disclosed,0001437749-26-017162

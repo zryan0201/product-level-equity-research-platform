@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+CXM,Subscription,Q3,2025-10-31,2026,190.295,disclosed,0001569345-25-000059
+CXM,Professional services,Q3,2025-10-31,2026,28.773,disclosed,0001569345-25-000059
+CXM,Subscription,Q3,2024-10-31,2025,180.634,disclosed,0001569345-25-000059
+CXM,Professional services,Q3,2024-10-31,2025,20.055,disclosed,0001569345-25-000059
+CXM,Subscription,Q4,2026-01-31,2026,193.444,derived,0001569345-26-000015
+CXM,Professional services,Q4,2026-01-31,2026,27.148,derived,0001569345-26-000015

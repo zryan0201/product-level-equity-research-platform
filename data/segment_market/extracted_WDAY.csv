@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+WDAY,Subscription services,Q2,2024-07-31,2025,1903,disclosed,0001327811-25-000184
+WDAY,Professional services,Q2,2024-07-31,2025,182,disclosed,0001327811-25-000184
+WDAY,Subscription services,Q3,2024-10-31,2025,1959,disclosed,0001327811-25-000198
+WDAY,Professional services,Q3,2024-10-31,2025,201,disclosed,0001327811-25-000198
+WDAY,Subscription services,Q4,2025-01-31,2025,2040,disclosed,0001327811-25-000040
+WDAY,Professional services,Q4,2025-01-31,2025,171,disclosed,0001327811-25-000040
+WDAY,Subscription services,Q1,2025-04-30,2026,2059,disclosed,0001327811-26-000026
+WDAY,Professional services,Q1,2025-04-30,2026,181,disclosed,0001327811-26-000026
+WDAY,Subscription services,Q2,2025-07-31,2026,2169,disclosed,0001327811-25-000184
+WDAY,Professional services,Q2,2025-07-31,2026,179,disclosed,0001327811-25-000184
+WDAY,Subscription services,Q3,2025-10-31,2026,2244,disclosed,0001327811-25-000198
+WDAY,Professional services,Q3,2025-10-31,2026,188,disclosed,0001327811-25-000198
+WDAY,Subscription services,Q4,2026-01-31,2026,2360,disclosed,0001327811-26-000010
+WDAY,Professional services,Q4,2026-01-31,2026,172,disclosed,0001327811-26-000010
+WDAY,Subscription services,Q1,2026-04-30,2027,2354,disclosed,0001327811-26-000026
+WDAY,Professional services,Q1,2026-04-30,2027,188,disclosed,0001327811-26-000026

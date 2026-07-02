@@ -1,0 +1,25 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+EXLS,Insurance,Q1,2024-03-31,2024,158.267,disclosed,0001297989-25-000008
+EXLS,Healthcare and Life Sciences,Q1,2024-03-31,2024,100.656,disclosed,0001297989-25-000008
+EXLS,Banking Capital Markets and Diversified Industries,Q1,2024-03-31,2024,103.253,disclosed,0001297989-25-000008
+EXLS,International Growth Markets,Q1,2024-03-31,2024,74.331,disclosed,0001297989-25-000008
+EXLS,Insurance,Q2,2024-06-30,2024,158.459,disclosed,0001297989-25-000014
+EXLS,Healthcare and Life Sciences,Q2,2024-06-30,2024,106.117,disclosed,0001297989-25-000014
+EXLS,Banking Capital Markets and Diversified Industries,Q2,2024-06-30,2024,104.573,disclosed,0001297989-25-000014
+EXLS,International Growth Markets,Q2,2024-06-30,2024,79.217,disclosed,0001297989-25-000014
+EXLS,Insurance,Q3,2024-09-30,2024,166.416,disclosed,0001297989-25-000023
+EXLS,Healthcare and Life Sciences,Q3,2024-09-30,2024,111.197,disclosed,0001297989-25-000023
+EXLS,Banking Capital Markets and Diversified Industries,Q3,2024-09-30,2024,108.300,disclosed,0001297989-25-000023
+EXLS,International Growth Markets,Q3,2024-09-30,2024,86.160,disclosed,0001297989-25-000023
+EXLS,Insurance,Q1,2025-03-31,2025,172.056,disclosed,0001297989-25-000008
+EXLS,Healthcare and Life Sciences,Q1,2025-03-31,2025,125.592,disclosed,0001297989-25-000008
+EXLS,Banking Capital Markets and Diversified Industries,Q1,2025-03-31,2025,117.702,disclosed,0001297989-25-000008
+EXLS,International Growth Markets,Q1,2025-03-31,2025,85.669,disclosed,0001297989-25-000008
+EXLS,Insurance,Q2,2025-06-30,2025,172.174,disclosed,0001297989-25-000014
+EXLS,Healthcare and Life Sciences,Q2,2025-06-30,2025,129.489,disclosed,0001297989-25-000014
+EXLS,Banking Capital Markets and Diversified Industries,Q2,2025-06-30,2025,121.089,disclosed,0001297989-25-000014
+EXLS,International Growth Markets,Q2,2025-06-30,2025,91.708,disclosed,0001297989-25-000014
+EXLS,Insurance,Q3,2025-09-30,2025,180.547,disclosed,0001297989-25-000023
+EXLS,Healthcare and Life Sciences,Q3,2025-09-30,2025,135.271,disclosed,0001297989-25-000023
+EXLS,Banking Capital Markets and Diversified Industries,Q3,2025-09-30,2025,120.996,disclosed,0001297989-25-000023
+EXLS,International Growth Markets,Q3,2025-09-30,2025,92.771,disclosed,0001297989-25-000023

@@ -1,0 +1,15 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+ARM,License and other revenue,FYE25Q1,2024-06-30,2025,472,disclosed,0001973239-24-000017
+ARM,Royalty revenue,FYE25Q1,2024-06-30,2025,467,disclosed,0001973239-24-000017
+ARM,License and other revenue,FYE25Q2,2024-09-30,2025,330,disclosed,0001973239-24-000036
+ARM,Royalty revenue,FYE25Q2,2024-09-30,2025,514,disclosed,0001973239-24-000036
+ARM,License and other revenue,FYE25Q3,2024-12-31,2025,403,disclosed,0001973239-26-000005
+ARM,Royalty revenue,FYE25Q3,2024-12-31,2025,580,disclosed,0001973239-26-000005
+ARM,License and other revenue,FYE25Q4,2025-03-31,2025,634,disclosed,0001973239-26-000062
+ARM,Royalty revenue,FYE25Q4,2025-03-31,2025,607,disclosed,0001973239-26-000062
+ARM,License and other revenue,FYE26Q2,2025-09-30,2026,515,disclosed,0001973239-25-000042
+ARM,Royalty revenue,FYE26Q2,2025-09-30,2026,620,disclosed,0001973239-25-000042
+ARM,License and other revenue,FYE26Q3,2025-12-31,2026,505,disclosed,0001973239-26-000005
+ARM,Royalty revenue,FYE26Q3,2025-12-31,2026,737,disclosed,0001973239-26-000005
+ARM,License and other revenue,FYE26Q4,2026-03-31,2026,819,disclosed,0001973239-26-000062
+ARM,Royalty revenue,FYE26Q4,2026-03-31,2026,671,disclosed,0001973239-26-000062

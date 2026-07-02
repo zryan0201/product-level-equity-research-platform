@@ -382,6 +382,9 @@ def build(release_dir: Path, out_path: Path):
 
     from etl.build_segment_intel import build as build_segment_intel
     print(f"Segment intel: {build_segment_intel(out_path)}")
+
+    from etl.build_segment_market import build as build_segment_market
+    print(f"Segment market: {build_segment_market(out_path)}")
     print(f"\nDone -> {out_path}")
 
 

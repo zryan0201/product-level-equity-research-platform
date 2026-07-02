@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+HUBS,Subscription,Q1,2024-03-31,2024,603.798,disclosed,0000950170-25-067055
+HUBS,Professional services and other,Q1,2024-03-31,2024,13.616,disclosed,0000950170-25-067055
+HUBS,Subscription,Q2,2024-06-30,2024,623.763,disclosed,0000950170-25-104104
+HUBS,Professional services and other,Q2,2024-06-30,2024,13.467,disclosed,0000950170-25-104104
+HUBS,Subscription,Q3,2024-09-30,2024,654.738,disclosed,0001193125-25-267056
+HUBS,Professional services and other,Q3,2024-09-30,2024,14.983,disclosed,0001193125-25-267056
+HUBS,Subscription,Q4,2024-12-31,2024,687.316,disclosed,0000950170-25-018839
+HUBS,Professional services and other,Q4,2024-12-31,2024,15.856,disclosed,0000950170-25-018839
+HUBS,Subscription,Q1,2025-03-31,2025,698.728,disclosed,0000950170-25-067055
+HUBS,Professional services and other,Q1,2025-03-31,2025,15.409,disclosed,0000950170-25-067055
+HUBS,Subscription,Q2,2025-06-30,2025,744.532,disclosed,0000950170-25-104104
+HUBS,Professional services and other,Q2,2025-06-30,2025,16.334,disclosed,0000950170-25-104104
+HUBS,Subscription,Q3,2025-09-30,2025,791.678,disclosed,0001193125-25-267056
+HUBS,Professional services and other,Q3,2025-09-30,2025,17.840,disclosed,0001193125-25-267056
+HUBS,Subscription,Q4,2025-12-31,2025,828.980,disclosed,0001193125-26-046563
+HUBS,Professional services and other,Q4,2025-12-31,2025,17.766,disclosed,0001193125-26-046563

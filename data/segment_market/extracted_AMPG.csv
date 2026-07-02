@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+AMPG,Manufacturing and Engineering,Q1,2026-03-31,2026,3.283537,disclosed,0001493152-26-022715
+AMPG,Distribution,Q1,2026-03-31,2026,2.065909,disclosed,0001493152-26-022715
+AMPG,Manufacturing and Engineering,Q1,2025-03-31,2025,0.985536,disclosed,0001493152-26-022715
+AMPG,Distribution,Q1,2025-03-31,2025,2.613563,disclosed,0001493152-26-022715

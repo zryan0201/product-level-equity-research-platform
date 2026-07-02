@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+GEN,Cyber Safety Platform,Q3,2024-12-27,2025,799,disclosed,0000849399-26-000004
+GEN,Trust-Based Solutions,Q3,2024-12-27,2025,187,disclosed,0000849399-26-000004
+GEN,Cyber Safety Platform,Q3,2026-01-02,2026,819,disclosed,0000849399-26-000004
+GEN,Trust-Based Solutions,Q3,2026-01-02,2026,421,disclosed,0000849399-26-000004
+GEN,Cyber Safety Platform,Q4,2026-04-03,2026,837,derived,0000849399-26-000017
+GEN,Trust-Based Solutions,Q4,2026-04-03,2026,446,derived,0000849399-26-000017

@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+NABL,Subscription revenue,Q1,2026-03-31,2026,132.459,disclosed,0001834488-26-000025
+NABL,Other revenue,Q1,2026-03-31,2026,1.216,disclosed,0001834488-26-000025
+NABL,Subscription revenue,Q1,2025-03-31,2025,116.849,disclosed,0001834488-26-000025
+NABL,Other revenue,Q1,2025-03-31,2025,1.348,disclosed,0001834488-26-000025

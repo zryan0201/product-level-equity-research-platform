@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+VUZI,"Products Sales",Q1,2026-03-31,2026,1.042,disclosed,0001104659-26-061153
+VUZI,"Engineering Services",Q1,2026-03-31,2026,0.349,disclosed,0001104659-26-061153
+VUZI,"Products Sales",Q1,2025-03-31,2025,1.324,disclosed,0001104659-26-061153
+VUZI,"Engineering Services",Q1,2025-03-31,2025,0.257,disclosed,0001104659-26-061153

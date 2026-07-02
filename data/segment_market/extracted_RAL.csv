@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+RAL,Test and Measurement,Q3,2025-09-26,2025,203.1,disclosed,0002041385-25-000069
+RAL,Sensors and Safety Systems,Q3,2025-09-26,2025,326.0,disclosed,0002041385-25-000069
+RAL,Test and Measurement,Q3,2024-09-27,2024,236.6,disclosed,0002041385-25-000069
+RAL,Sensors and Safety Systems,Q3,2024-09-27,2024,295.1,disclosed,0002041385-25-000069
+RAL,Test and Measurement,Q4,2025-12-31,2025,217.4,derived,0002041385-26-000023
+RAL,Sensors and Safety Systems,Q4,2025-12-31,2025,337.1,derived,0002041385-26-000023

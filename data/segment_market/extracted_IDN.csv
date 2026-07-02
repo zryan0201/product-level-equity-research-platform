@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+IDN,SaaS,Q1,2026-03-31,2026,5.514,disclosed,0001040896-26-000020
+IDN,Equipment,Q1,2026-03-31,2026,0.006,disclosed,0001040896-26-000020
+IDN,Other,Q1,2026-03-31,2026,0.004,disclosed,0001040896-26-000020
+IDN,SaaS,Q1,2025-03-31,2025,4.868,disclosed,0001040896-26-000020
+IDN,Equipment,Q1,2025-03-31,2025,0.006,disclosed,0001040896-26-000020
+IDN,Other,Q1,2025-03-31,2025,0.020,disclosed,0001040896-26-000020

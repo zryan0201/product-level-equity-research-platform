@@ -1,0 +1,16 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+DAKT,Commercial,Q3,2026-01-31,2026,43.506,disclosed,0001628280-26-014553
+DAKT,Live Events,Q3,2026-01-31,2026,74.911,disclosed,0001628280-26-014553
+DAKT,High School Park and Recreation,Q3,2026-01-31,2026,31.649,disclosed,0001628280-26-014553
+DAKT,Transportation,Q3,2026-01-31,2026,15.273,disclosed,0001628280-26-014553
+DAKT,International,Q3,2026-01-31,2026,16.532,disclosed,0001628280-26-014553
+DAKT,Commercial,Q3,2025-01-25,2025,37.976,disclosed,0001628280-26-014553
+DAKT,Live Events,Q3,2025-01-25,2025,46.072,disclosed,0001628280-26-014553
+DAKT,High School Park and Recreation,Q3,2025-01-25,2025,29.367,disclosed,0001628280-26-014553
+DAKT,Transportation,Q3,2025-01-25,2025,18.789,disclosed,0001628280-26-014553
+DAKT,International,Q3,2025-01-25,2025,17.303,disclosed,0001628280-26-014553
+DAKT,Commercial,Q4,2025-04-26,2025,40.589,derived,0000915779-25-000102
+DAKT,Live Events,Q4,2025-04-26,2025,59.597,derived,0000915779-25-000102
+DAKT,High School Park and Recreation,Q4,2025-04-26,2025,40.477,derived,0000915779-25-000102
+DAKT,Transportation,Q4,2025-04-26,2025,18.304,derived,0000915779-25-000102
+DAKT,International,Q4,2025-04-26,2025,13.584,derived,0000915779-25-000102

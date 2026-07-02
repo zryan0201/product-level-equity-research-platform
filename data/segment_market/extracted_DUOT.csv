@@ -1,0 +1,22 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+DUOT,Technologies,Q1,2024-03-31,2024,1.0707,disclosed,0001553350-25-000046
+DUOT,Technologies,Q2,2024-06-30,2024,1.5105,disclosed,0001079973-25-001297
+DUOT,Technologies,Q3,2024-09-30,2024,3.2389,disclosed,0001079973-25-001713
+DUOT,Technologies,Q4,2024-12-31,2024,0.5392,derived,0001079973-26-000405
+DUOT,Asset Management,Q4,2024-12-31,2024,0.9216,derived,0001079973-26-000405
+DUOT,Technologies,Q1,2025-03-31,2025,1.0374,disclosed,0001553350-25-000046
+DUOT,Asset Management,Q1,2025-03-31,2025,3.9148,disclosed,0001553350-25-000046
+DUOT,Technologies,Q2,2025-06-30,2025,0.9676,disclosed,0001079973-25-001297
+DUOT,Data Center Hosting & Related Services,Q2,2025-06-30,2025,0.008,disclosed,0001079973-25-001297
+DUOT,Asset Management,Q2,2025-06-30,2025,4.7604,disclosed,0001079973-25-001297
+DUOT,Technologies,Q3,2025-09-30,2025,1.7005,disclosed,0001079973-25-001713
+DUOT,Data Center Hosting & Related Services,Q3,2025-09-30,2025,0.024,disclosed,0001079973-25-001713
+DUOT,Asset Management,Q3,2025-09-30,2025,5.1528,disclosed,0001079973-25-001713
+DUOT,Technologies,Q4,2025-12-31,2025,0.5561,derived,0001079973-26-000405
+DUOT,Technology Solutions,Q4,2025-12-31,2025,0.3492,derived,0001079973-26-000405
+DUOT,Data Center Hosting & Related Services,Q4,2025-12-31,2025,0.024,derived,0001079973-26-000405
+DUOT,Asset Management,Q4,2025-12-31,2025,8.5289,derived,0001079973-26-000405
+DUOT,Technologies,Q1,2026-03-31,2026,0.5767,disclosed,0001553350-26-000088
+DUOT,Technology Solutions,Q1,2026-03-31,2026,0.5625,disclosed,0001553350-26-000088
+DUOT,Data Center Hosting & Related Services,Q1,2026-03-31,2026,0.0303,disclosed,0001553350-26-000088
+DUOT,Asset Management,Q1,2026-03-31,2026,1.5526,disclosed,0001553350-26-000088

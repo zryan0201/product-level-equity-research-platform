@@ -1,0 +1,15 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+KEYS,Communications Solutions,Q1,2024-01-31,2024,839,disclosed,0001601046-24-000005
+KEYS,Electronic Industrial,Q1,2024-01-31,2024,420,disclosed,0001601046-24-000005
+KEYS,Communications Solutions,Q2,2024-04-30,2024,840,disclosed,0001601046-24-000043
+KEYS,Electronic Industrial,Q2,2024-04-30,2024,376,disclosed,0001601046-24-000043
+KEYS,Communications Solutions,Q3,2024-07-31,2024,847,disclosed,0001601046-24-000061
+KEYS,Electronic Industrial,Q3,2024-07-31,2024,370,disclosed,0001601046-24-000061
+KEYS,Communications Solutions,Q4,2024-10-31,2024,894,derived,0001601046-24-000159
+KEYS,Electronic Industrial,Q4,2024-10-31,2024,393,derived,0001601046-24-000159
+KEYS,Communications Solutions,Q1,2025-01-31,2025,883,disclosed,0001601046-25-000009
+KEYS,Electronic Industrial,Q1,2025-01-31,2025,415,disclosed,0001601046-25-000009
+KEYS,Communications Solutions,Q2,2025-04-30,2025,913,disclosed,0001601046-25-000073
+KEYS,Electronic Industrial,Q2,2025-04-30,2025,393,disclosed,0001601046-25-000073
+KEYS,Communications Solutions,Q3,2025-07-31,2025,940,disclosed,0001601046-25-000091
+KEYS,Electronic Industrial,Q3,2025-07-31,2025,412,disclosed,0001601046-25-000091

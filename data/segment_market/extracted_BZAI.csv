@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+BZAI,Hardware revenue,Q3,2025-09-30,2025,10.528,disclosed,0001193125-25-280252
+BZAI,Hardware revenue - related party,Q3,2025-09-30,2025,1.124,disclosed,0001193125-25-280252
+BZAI,Software revenue - related party,Q3,2025-09-30,2025,0.215,disclosed,0001193125-25-280252
+BZAI,Hardware revenue,Q3,2024-09-30,2024,0.023,disclosed,0001193125-25-280252
+BZAI,Engineering services revenue - related party,Q3,2024-09-30,2024,0.758,disclosed,0001193125-25-280252
+BZAI,Hardware revenue,Q4,2025-12-31,2025,23.762,derived,0001871638-26-000011
+BZAI,Hardware revenue - related party,Q4,2025-12-31,2025,0.013,derived,0001871638-26-000011
+BZAI,Software revenue - related party,Q4,2025-12-31,2025,0.001,derived,0001871638-26-000011

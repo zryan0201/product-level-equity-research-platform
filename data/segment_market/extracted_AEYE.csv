@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+AEYE,Partner and Marketplace,Q2,2024-06-30,2024,4.970,disclosed,0001558370-25-010934
+AEYE,Enterprise,Q2,2024-06-30,2024,3.500,disclosed,0001558370-25-010934
+AEYE,Partner and Marketplace,Q3,2024-09-30,2024,5.226,disclosed,0001104659-25-106406
+AEYE,Enterprise,Q3,2024-09-30,2024,3.699,disclosed,0001104659-25-106406
+AEYE,Partner and Marketplace,Q4,2024-12-31,2024,5.319,derived,0001104659-26-027159
+AEYE,Enterprise,Q4,2024-12-31,2024,4.404,derived,0001104659-26-027159
+AEYE,Partner and Marketplace,Q1,2025-03-31,2025,5.520,disclosed,0001104659-26-059498
+AEYE,Enterprise,Q1,2025-03-31,2025,4.213,disclosed,0001104659-26-059498
+AEYE,Partner and Marketplace,Q2,2025-06-30,2025,5.399,disclosed,0001558370-25-010934
+AEYE,Enterprise,Q2,2025-06-30,2025,4.458,disclosed,0001558370-25-010934
+AEYE,Partner and Marketplace,Q3,2025-09-30,2025,5.582,disclosed,0001104659-25-106406
+AEYE,Enterprise,Q3,2025-09-30,2025,4.645,disclosed,0001104659-25-106406
+AEYE,Partner and Marketplace,Q4,2025-12-31,2025,5.732,derived,0001104659-26-027159
+AEYE,Enterprise,Q4,2025-12-31,2025,4.762,derived,0001104659-26-027159
+AEYE,Partner and Marketplace,Q1,2026-03-31,2026,5.971,disclosed,0001104659-26-059498
+AEYE,Enterprise,Q1,2026-03-31,2026,4.582,disclosed,0001104659-26-059498

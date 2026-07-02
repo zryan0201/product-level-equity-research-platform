@@ -73,6 +73,14 @@ def company_profile(ticker: str, db: sqlite3.Connection = Depends(get_db)):
     _seen: set = set()
     revenue = [r for r in revenue
                if not (r["name"] in _seen or _seen.add(r["name"]))]
+    # Prefer the finer SEC market-platform breakdown when we've extracted it
+    # (e.g. NVDA -> Data Center / Gaming / Pro Viz / Automotive / OEM). TTM of the
+    # latest 4 quarters per segment. Falls back to the segment-reporting revenue.
+    market = _market_breakdown(db, t)
+    breakdown_source = "segment_reporting"
+    if market and len(market) >= 2:
+        revenue = market
+        breakdown_source = "market_platform"
     tags = rows_to_dicts(db.execute(
         "SELECT kind, tag FROM tags WHERE ticker = ?", (t,)).fetchall())
     counts = db.execute(
@@ -82,7 +90,39 @@ def company_profile(ticker: str, db: sqlite3.Connection = Depends(get_db)):
              (SELECT COUNT(*) FROM product_matches WHERE ticker = ?) AS product_matches""",
         (t, t, t)).fetchone()
     return {"company": company, "listings": listings, "revenue_sources": revenue,
-            "canonical_listing_id": canonical, "tags": tags, "counts": dict(counts)}
+            "canonical_listing_id": canonical, "revenue_breakdown_source": breakdown_source,
+            "tags": tags, "counts": dict(counts)}
+
+
+def _market_breakdown(db, ticker: str) -> list[dict] | None:
+    """Finer revenue breakdown from segment_market_revenue: TTM (latest 4 quarters)
+    per segment, shaped like revenue_sources so the company page renders it as-is."""
+    rows = db.execute(
+        """SELECT segment_name, period_end, revenue_usd_m
+           FROM segment_market_revenue WHERE ticker = ?""", (ticker,)).fetchall()
+    if not rows:
+        return None
+    periods = sorted({r[1] for r in rows}, reverse=True)[:4]
+    if len(periods) < 4:
+        return None
+    pset = set(periods)
+    seg: dict[str, float] = {}
+    for name, pe, amt in rows:
+        nl = (name or "").lower()
+        if "elimin" in nl or "intersegment" in nl or "reconcil" in nl:
+            continue  # reconciling lines aren't displayable revenue segments
+        if pe in pset and amt is not None and amt > 0:
+            seg[name] = seg.get(name, 0.0) + amt
+    total = sum(seg.values())
+    if total <= 0 or len(seg) < 2:
+        return None
+    out = []
+    for i, (name, amt) in enumerate(sorted(seg.items(), key=lambda x: -x[1])):
+        out.append({"id": -(i + 1), "listing_id": None, "name": name,
+                    "revenue_text": None, "revenue_usd_millions": round(amt, 1),
+                    "percent": round(100.0 * amt / total, 1), "products": None,
+                    "confidence": "sec_disclosed_ttm", "share_of_disclosed_pct": None})
+    return out
 
 
 @router.get("/{ticker}/products")
@@ -195,6 +235,22 @@ def company_segments(ticker: str, db: sqlite3.Connection = Depends(get_db)):
             "name": r["segment_name"], "breakdown_type": r["breakdown_type"],
             "unit": r["unit"], "method": r["method"], "quarterly": []})
         s["quarterly"].append({"period_end": r["period_end"], "revenue": r["amount"]})
+    if not segs:
+        # Fall back to the SEC-extracted market/segment quarterly series
+        # (segment_market_revenue, USD millions, disclosed or Q4-derived).
+        for r in rows_to_dicts(db.execute(
+                """SELECT segment_name, period_end, revenue_usd_m, method
+                   FROM segment_market_revenue WHERE ticker = ?
+                   ORDER BY segment_name, period_end""",
+                (company["ticker"],)).fetchall()):
+            nl = (r["segment_name"] or "").lower()
+            if "elimin" in nl or "intersegment" in nl or "reconcil" in nl:
+                continue
+            s = segs.setdefault(r["segment_name"], {
+                "name": r["segment_name"], "breakdown_type": "market_platform",
+                "unit": "usd_millions", "method": r["method"], "quarterly": []})
+            s["quarterly"].append({"period_end": r["period_end"],
+                                   "revenue": r["revenue_usd_m"]})
     return {"ticker": company["ticker"], "count": len(segs),
             "segments": list(segs.values())}
 

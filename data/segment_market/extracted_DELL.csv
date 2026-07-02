@@ -1,0 +1,25 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+DELL,Infrastructure Solutions Group,Q1,2024-05-03,2025,9227,disclosed,0001571996-25-000046
+DELL,Client Solutions Group,Q1,2024-05-03,2025,11967,disclosed,0001571996-25-000046
+DELL,Corporate and other,Q1,2024-05-03,2025,1050,disclosed,0001571996-25-000046
+DELL,Infrastructure Solutions Group,Q2,2024-08-02,2025,11646,disclosed,0001571996-25-000096
+DELL,Client Solutions Group,Q2,2024-08-02,2025,12414,disclosed,0001571996-25-000096
+DELL,Corporate and other,Q2,2024-08-02,2025,966,disclosed,0001571996-25-000096
+DELL,Infrastructure Solutions Group,Q3,2024-11-01,2025,11368,disclosed,0001571996-25-000118
+DELL,Client Solutions Group,Q3,2024-11-01,2025,12131,disclosed,0001571996-25-000118
+DELL,Corporate and other,Q3,2024-11-01,2025,867,disclosed,0001571996-25-000118
+DELL,Infrastructure Solutions Group,Q4,2025-01-31,2025,11352,disclosed,0001571996-26-000003
+DELL,Client Solutions Group,Q4,2025-01-31,2025,11881,disclosed,0001571996-26-000003
+DELL,Corporate and other,Q4,2025-01-31,2025,698,disclosed,0001571996-26-000003
+DELL,Infrastructure Solutions Group,Q1,2025-05-02,2026,10317,disclosed,0001571996-25-000046
+DELL,Client Solutions Group,Q1,2025-05-02,2026,12509,disclosed,0001571996-25-000046
+DELL,Corporate and other,Q1,2025-05-02,2026,552,disclosed,0001571996-25-000046
+DELL,Infrastructure Solutions Group,Q2,2025-08-01,2026,16800,disclosed,0001571996-25-000096
+DELL,Client Solutions Group,Q2,2025-08-01,2026,12503,disclosed,0001571996-25-000096
+DELL,Corporate and other,Q2,2025-08-01,2026,473,disclosed,0001571996-25-000096
+DELL,Infrastructure Solutions Group,Q3,2025-10-31,2026,14107,disclosed,0001571996-25-000118
+DELL,Client Solutions Group,Q3,2025-10-31,2026,12478,disclosed,0001571996-25-000118
+DELL,Corporate and other,Q3,2025-10-31,2026,420,disclosed,0001571996-25-000118
+DELL,Infrastructure Solutions Group,Q4,2026-01-30,2026,19602,disclosed,0001571996-26-000003
+DELL,Client Solutions Group,Q4,2026-01-30,2026,13494,disclosed,0001571996-26-000003
+DELL,Corporate and other,Q4,2026-01-30,2026,283,disclosed,0001571996-26-000003

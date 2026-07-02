@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+DGII,IoT Products & Services,Q1,2024-12-31,2025,77.823,derived,0000854775-26-000018
+DGII,IoT Solutions,Q1,2024-12-31,2025,26.043,derived,0000854775-26-000018
+DGII,IoT Products & Services,Q2,2025-03-31,2025,77.783,disclosed,0000854775-26-000018
+DGII,IoT Solutions,Q2,2025-03-31,2025,26.720,disclosed,0000854775-26-000018
+DGII,IoT Products & Services,Q1,2025-12-31,2026,86.354,derived,0000854775-26-000018
+DGII,IoT Solutions,Q1,2025-12-31,2026,36.108,derived,0000854775-26-000018
+DGII,IoT Products & Services,Q2,2026-03-31,2026,93.631,disclosed,0000854775-26-000018
+DGII,IoT Solutions,Q2,2026-03-31,2026,37.112,disclosed,0000854775-26-000018

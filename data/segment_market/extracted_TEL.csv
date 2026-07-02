@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+TEL,Transportation Solutions,Q3,2024-06-28,2024,2351,disclosed,0001558370-25-009400
+TEL,Industrial Solutions,Q3,2024-06-28,2024,1628,disclosed,0001558370-25-009400
+TEL,Transportation Solutions,Q4,2024-09-27,2024,2330,disclosed,0001104659-25-103388
+TEL,Industrial Solutions,Q4,2024-09-27,2024,1738,disclosed,0001104659-25-103388
+TEL,Transportation Solutions,Q1,2024-12-27,2025,2243,derived,0001104659-26-046285
+TEL,Industrial Solutions,Q1,2024-12-27,2025,1593,derived,0001104659-26-046285
+TEL,Transportation Solutions,Q2,2025-03-28,2025,2314,disclosed,0001104659-26-046285
+TEL,Industrial Solutions,Q2,2025-03-28,2025,1829,disclosed,0001104659-26-046285
+TEL,Transportation Solutions,Q3,2025-06-27,2025,2418,disclosed,0001558370-25-009400
+TEL,Industrial Solutions,Q3,2025-06-27,2025,2116,disclosed,0001558370-25-009400
+TEL,Transportation Solutions,Q4,2025-09-26,2025,2413,disclosed,0001104659-25-103388
+TEL,Industrial Solutions,Q4,2025-09-26,2025,2336,disclosed,0001104659-25-103388
+TEL,Transportation Solutions,Q1,2025-12-26,2026,2467,derived,0001104659-26-046285
+TEL,Industrial Solutions,Q1,2025-12-26,2026,2202,derived,0001104659-26-046285
+TEL,Transportation Solutions,Q2,2026-03-27,2026,2422,disclosed,0001104659-26-046285
+TEL,Industrial Solutions,Q2,2026-03-27,2026,2322,disclosed,0001104659-26-046285

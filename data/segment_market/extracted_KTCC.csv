@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+KTCC,Over-Time,Q3,2025-03-29,2025,106.396,disclosed,0000719733-26-000018
+KTCC,Point-in-Time,Q3,2025-03-29,2025,5.578,disclosed,0000719733-26-000018
+KTCC,Over-Time,Q4,2025-06-28,2025,103.816,derived,0000719733-25-000086
+KTCC,Point-in-Time,Q4,2025-06-28,2025,6.670,derived,0000719733-25-000086
+KTCC,Over-Time,Q3,2026-03-28,2026,85.827,disclosed,0000719733-26-000018
+KTCC,Point-in-Time,Q3,2026-03-28,2026,3.744,disclosed,0000719733-26-000018

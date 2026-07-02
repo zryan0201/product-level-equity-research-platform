@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+NRDY,Consumer,Q1,2026-03-31,2026,39.284,disclosed,0001819404-26-000051
+NRDY,Institutional,Q1,2026-03-31,2026,9.294,disclosed,0001819404-26-000051
+NRDY,Other,Q1,2026-03-31,2026,0.157,disclosed,0001819404-26-000051
+NRDY,Consumer,Q1,2025-03-31,2025,38.013,disclosed,0001819404-26-000051
+NRDY,Institutional,Q1,2025-03-31,2025,9.380,disclosed,0001819404-26-000051
+NRDY,Other,Q1,2025-03-31,2025,0.202,disclosed,0001819404-26-000051

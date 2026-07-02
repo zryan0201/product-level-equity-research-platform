@@ -1,0 +1,4 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+AGPU,Compute Services and Treasury Management,Q1,2026-03-31,2026,0.006935,disclosed,0001171843-26-003484
+AGPU,Drug Discovery Services,Q1,2026-03-31,2026,0.028376,disclosed,0001171843-26-003484
+AGPU,Drug Discovery Services,Q1,2025-03-31,2025,0.110310,disclosed,0001171843-26-003484

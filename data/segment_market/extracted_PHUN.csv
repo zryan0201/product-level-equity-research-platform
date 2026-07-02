@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+PHUN,Software subscriptions and services,Q1,2026-03-31,2026,0.523,disclosed,0001193125-26-216740
+PHUN,Advertising,Q1,2026-03-31,2026,0.019,disclosed,0001193125-26-216740
+PHUN,Software subscriptions and services,Q1,2025-03-31,2025,0.635,disclosed,0001193125-26-216740
+PHUN,Advertising,Q1,2025-03-31,2025,0.053,disclosed,0001193125-26-216740

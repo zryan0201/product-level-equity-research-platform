@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+IPM,Managed information technology,Q3,2025-09-30,2025,3.792,disclosed,0001213900-25-109212
+IPM,Procurement,Q3,2025-09-30,2025,1.698,disclosed,0001213900-25-109212
+IPM,Professional services,Q3,2025-09-30,2025,0.476,disclosed,0001213900-25-109212
+IPM,Subscription,Q3,2025-09-30,2025,0.272,disclosed,0001213900-25-109212
+IPM,Managed information technology,Q4,2025-12-31,2025,3.956,derived,0001213900-26-029095
+IPM,Procurement,Q4,2025-12-31,2025,1.492,derived,0001213900-26-029095
+IPM,Professional services,Q4,2025-12-31,2025,0.414,derived,0001213900-26-029095
+IPM,Subscription,Q4,2025-12-31,2025,0.271,derived,0001213900-26-029095

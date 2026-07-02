@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+PRSO,Product,Q3,2024-09-30,2024,3.811,disclosed,0001213900-25-108587
+PRSO,Royalty and other,Q3,2024-09-30,2024,0.030,disclosed,0001213900-25-108587
+PRSO,Product,Q4,2024-12-31,2024,3.652,derived,0001213900-26-036514
+PRSO,Royalty and other,Q4,2024-12-31,2024,0.026,derived,0001213900-26-036514
+PRSO,Product,Q3,2025-09-30,2025,3.062,disclosed,0001213900-25-108587
+PRSO,Royalty and other,Q3,2025-09-30,2025,0.172,disclosed,0001213900-25-108587
+PRSO,Product,Q4,2025-12-31,2025,2.765,derived,0001213900-26-036514
+PRSO,Royalty and other,Q4,2025-12-31,2025,0.105,derived,0001213900-26-036514

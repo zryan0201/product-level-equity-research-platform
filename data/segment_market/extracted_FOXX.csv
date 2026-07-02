@@ -1,0 +1,21 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+FOXX,Tablet products,Q1,2024-09-30,2025,0.0048,derived,0001213900-26-016441
+FOXX,Mobile phone products,Q1,2024-09-30,2025,22.8771,derived,0001213900-26-016441
+FOXX,Wearable products and others,Q1,2024-09-30,2025,0.0,derived,0001213900-26-016441
+FOXX,App service commission revenue,Q1,2024-09-30,2025,0.2302,derived,0001213900-26-016441
+FOXX,Other services,Q1,2024-09-30,2025,0.0,derived,0001213900-26-016441
+FOXX,Tablet products,Q2,2024-12-31,2025,0.1684,disclosed,0001213900-26-016441
+FOXX,Mobile phone products,Q2,2024-12-31,2025,14.8454,disclosed,0001213900-26-016441
+FOXX,Wearable products and others,Q2,2024-12-31,2025,1.7806,disclosed,0001213900-26-016441
+FOXX,App service commission revenue,Q2,2024-12-31,2025,0.6858,disclosed,0001213900-26-016441
+FOXX,Other services,Q2,2024-12-31,2025,0.0,disclosed,0001213900-26-016441
+FOXX,Tablet products,Q1,2025-09-30,2026,0.0505,derived,0001213900-26-016441
+FOXX,Mobile phone products,Q1,2025-09-30,2026,17.6641,derived,0001213900-26-016441
+FOXX,Wearable products and others,Q1,2025-09-30,2026,2.1011,derived,0001213900-26-016441
+FOXX,App service commission revenue,Q1,2025-09-30,2026,0.4058,derived,0001213900-26-016441
+FOXX,Other services,Q1,2025-09-30,2026,0.0019,derived,0001213900-26-016441
+FOXX,Tablet products,Q2,2025-12-31,2026,0.2787,disclosed,0001213900-26-016441
+FOXX,Mobile phone products,Q2,2025-12-31,2026,15.2094,disclosed,0001213900-26-016441
+FOXX,Wearable products and others,Q2,2025-12-31,2026,0.644,disclosed,0001213900-26-016441
+FOXX,App service commission revenue,Q2,2025-12-31,2026,0.5843,disclosed,0001213900-26-016441
+FOXX,Other services,Q2,2025-12-31,2026,0.0002,disclosed,0001213900-26-016441

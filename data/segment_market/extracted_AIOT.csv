@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+AIOT,Products,Q3,2025-12-31,2026,22.402,disclosed,0001628280-26-006487
+AIOT,Services,Q3,2025-12-31,2026,91.085,disclosed,0001628280-26-006487
+AIOT,Products,Q3,2024-12-31,2025,24.687,disclosed,0001628280-26-006487
+AIOT,Services,Q3,2024-12-31,2025,81.742,disclosed,0001628280-26-006487

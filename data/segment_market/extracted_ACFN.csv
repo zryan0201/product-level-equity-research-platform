@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+ACFN,Hardware,Q1,2026-03-31,2026,0.810,disclosed,0001493152-26-021622
+ACFN,Monitoring,Q1,2026-03-31,2026,1.417,disclosed,0001493152-26-021622
+ACFN,Hardware,Q1,2025-03-31,2025,1.829,disclosed,0001493152-26-021622
+ACFN,Monitoring,Q1,2025-03-31,2025,1.269,disclosed,0001493152-26-021622

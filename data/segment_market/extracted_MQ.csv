@@ -1,0 +1,19 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+MQ,"Platform services revenue, net",Q1,2024-03-31,2024,113.935,disclosed,0001628280-25-023249
+MQ,Other services revenue,Q1,2024-03-31,2024,4.033,disclosed,0001628280-25-023249
+MQ,"Platform services revenue, net",Q2,2024-06-30,2024,119.271,disclosed,0001522540-25-000022
+MQ,Other services revenue,Q2,2024-06-30,2024,5.999,disclosed,0001522540-25-000022
+MQ,"Platform services revenue, net",Q3,2024-09-30,2024,121.8,disclosed,0001522540-25-000035
+MQ,Other services revenue,Q3,2024-09-30,2024,6.167,disclosed,0001522540-25-000035
+MQ,"Platform services revenue, net",Q4,2024-12-31,2024,126.66,derived,0001628280-25-008232
+MQ,Other services revenue,Q4,2024-12-31,2024,9.13,derived,0001628280-25-008232
+MQ,"Platform services revenue, net",Q1,2025-03-31,2025,131.867,disclosed,0001628280-25-023249
+MQ,Other services revenue,Q1,2025-03-31,2025,7.206,disclosed,0001628280-25-023249
+MQ,"Platform services revenue, net",Q2,2025-06-30,2025,143.135,disclosed,0001522540-25-000022
+MQ,Other services revenue,Q2,2025-06-30,2025,7.257,disclosed,0001522540-25-000022
+MQ,"Platform services revenue, net",Q3,2025-09-30,2025,155.774,disclosed,0001522540-25-000035
+MQ,Other services revenue,Q3,2025-09-30,2025,7.532,disclosed,0001522540-25-000035
+MQ,"Platform services revenue, net",Q4,2025-12-31,2025,163.359,derived,0001522540-26-000017
+MQ,Other services revenue,Q4,2025-12-31,2025,8.754,derived,0001522540-26-000017
+MQ,"Platform services revenue, net",Q1,2026-03-31,2026,156.225,disclosed,0001522540-26-000038
+MQ,Other services revenue,Q1,2026-03-31,2026,9.573,disclosed,0001522540-26-000038

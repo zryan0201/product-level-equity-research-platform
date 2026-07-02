@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+RDZN,Commission and Distribution,Q3,2025-12-31,2026,6.3534,disclosed,0001493152-26-006450
+RDZN,Insurance,Q3,2025-12-31,2026,8.0022,disclosed,0001493152-26-006450
+RDZN,Commission and Distribution,Q3,2024-12-31,2025,7.2373,disclosed,0001493152-26-006450
+RDZN,Insurance,Q3,2024-12-31,2025,4.8490,disclosed,0001493152-26-006450
+RDZN,Commission and Distribution,Q4,2025-03-31,2025,7.2099,derived,0001641172-25-016647
+RDZN,Insurance,Q4,2025-03-31,2025,4.1943,derived,0001641172-25-016647

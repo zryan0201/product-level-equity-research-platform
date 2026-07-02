@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+NAVN,Usage-based revenue,Q3,2025-10-31,2026,179.902,disclosed,0001639723-25-000017
+NAVN,Subscription revenue,Q3,2025-10-31,2026,15.032,disclosed,0001639723-25-000017
+NAVN,Usage-based revenue,Q3,2024-10-31,2025,139.205,disclosed,0001639723-25-000017
+NAVN,Subscription revenue,Q3,2024-10-31,2025,11.913,disclosed,0001639723-25-000017
+NAVN,Usage-based revenue,Q4,2026-01-31,2026,160.796,derived,0001628280-26-023250
+NAVN,Subscription revenue,Q4,2026-01-31,2026,17.122,derived,0001628280-26-023250
+NAVN,Usage-based revenue,Q4,2025-01-31,2025,118.703,derived,0001628280-26-023250
+NAVN,Subscription revenue,Q4,2025-01-31,2025,13.289,derived,0001628280-26-023250

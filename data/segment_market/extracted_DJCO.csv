@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+DJCO,Traditional Business,Q3,2024-06-30,2024,4.427,disclosed,0001437749-25-026968
+DJCO,Journal Technologies,Q3,2024-06-30,2024,13.067,disclosed,0001437749-25-026968
+DJCO,Traditional Business,Q4,2024-09-30,2024,4.400,derived,0001437749-24-038552
+DJCO,Journal Technologies,Q4,2024-09-30,2024,15.473,derived,0001437749-24-038552
+DJCO,Traditional Business,Q1,2024-12-31,2025,4.091,disclosed,0001437749-26-004226
+DJCO,Journal Technologies,Q1,2024-12-31,2025,13.613,disclosed,0001437749-26-004226
+DJCO,Traditional Business,Q2,2025-03-31,2025,4.380,disclosed,0001437749-26-017059
+DJCO,Journal Technologies,Q2,2025-03-31,2025,13.796,disclosed,0001437749-26-017059
+DJCO,Traditional Business,Q3,2025-06-30,2025,4.881,disclosed,0001437749-25-026968
+DJCO,Journal Technologies,Q3,2025-06-30,2025,18.525,disclosed,0001437749-25-026968
+DJCO,Traditional Business,Q4,2025-09-30,2025,4.410,derived,0001437749-25-038836
+DJCO,Journal Technologies,Q4,2025-09-30,2025,24.004,derived,0001437749-25-038836
+DJCO,Traditional Business,Q1,2025-12-31,2026,4.350,disclosed,0001437749-26-004226
+DJCO,Journal Technologies,Q1,2025-12-31,2026,15.188,disclosed,0001437749-26-004226
+DJCO,Traditional Business,Q2,2026-03-31,2026,4.479,disclosed,0001437749-26-017059
+DJCO,Journal Technologies,Q2,2026-03-31,2026,18.238,disclosed,0001437749-26-017059

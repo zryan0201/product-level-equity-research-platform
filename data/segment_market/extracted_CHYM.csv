@@ -1,0 +1,13 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+CHYM,Payments revenue,Q2,2024-06-30,2024,307.963,disclosed,0001795586-25-000009
+CHYM,Platform-related revenue,Q2,2024-06-30,2024,76.251,disclosed,0001795586-25-000009
+CHYM,Payments revenue,Q3,2024-09-30,2024,312.250,disclosed,0001795586-25-000019
+CHYM,Platform-related revenue,Q3,2024-09-30,2024,109.621,disclosed,0001795586-25-000019
+CHYM,Payments revenue,Q1,2025-03-31,2025,375.312,disclosed,0001795586-26-000038
+CHYM,Platform-related revenue,Q1,2025-03-31,2025,143.432,disclosed,0001795586-26-000038
+CHYM,Payments revenue,Q2,2025-06-30,2025,366.101,disclosed,0001795586-25-000009
+CHYM,Platform-related revenue,Q2,2025-06-30,2025,162.048,disclosed,0001795586-25-000009
+CHYM,Payments revenue,Q3,2025-09-30,2025,363.156,disclosed,0001795586-25-000019
+CHYM,Platform-related revenue,Q3,2025-09-30,2025,180.363,disclosed,0001795586-25-000019
+CHYM,Payments revenue,Q1,2026-03-31,2026,432.644,disclosed,0001795586-26-000038
+CHYM,Platform-related revenue,Q1,2026-03-31,2026,214.743,disclosed,0001795586-26-000038

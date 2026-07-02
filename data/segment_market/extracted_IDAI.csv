@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+IDAI,Professional services (over time),Q1,2026-03-31,2026,0.689832,disclosed,0001718939-26-000029
+IDAI,License fees (over time),Q1,2026-03-31,2026,0.067000,disclosed,0001718939-26-000029
+IDAI,Professional services (over time),Q1,2025-03-31,2025,0.458471,disclosed,0001718939-26-000029
+IDAI,License fees (over time),Q1,2025-03-31,2025,0.087000,disclosed,0001718939-26-000029

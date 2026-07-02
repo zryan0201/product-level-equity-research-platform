@@ -1,0 +1,13 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+PTC,Recurring revenue,Q1,2024-12-31,2025,524.311,derived,0001193125-26-209869
+PTC,Perpetual license,Q1,2024-12-31,2025,9.405,derived,0001193125-26-209869
+PTC,Professional services,Q1,2024-12-31,2025,31.412,derived,0001193125-26-209869
+PTC,Recurring revenue,Q2,2025-03-31,2025,601.549,disclosed,0001193125-26-209869
+PTC,Perpetual license,Q2,2025-03-31,2025,5.836,disclosed,0001193125-26-209869
+PTC,Professional services,Q2,2025-03-31,2025,28.981,disclosed,0001193125-26-209869
+PTC,Recurring revenue,Q1,2025-12-31,2026,657.280,derived,0001193125-26-209869
+PTC,Perpetual license,Q1,2025-12-31,2026,5.630,derived,0001193125-26-209869
+PTC,Professional services,Q1,2025-12-31,2026,22.915,derived,0001193125-26-209869
+PTC,Recurring revenue,Q2,2026-03-31,2026,743.376,disclosed,0001193125-26-209869
+PTC,Perpetual license,Q2,2026-03-31,2026,6.942,disclosed,0001193125-26-209869
+PTC,Professional services,Q2,2026-03-31,2026,23.985,disclosed,0001193125-26-209869

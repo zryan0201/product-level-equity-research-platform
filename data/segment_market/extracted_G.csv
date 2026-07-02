@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+G,Data-Tech-AI,Q1,2024-03-31,2024,524,disclosed,0001398659-24-000078
+G,Digital Operations,Q1,2024-03-31,2024,607,disclosed,0001398659-24-000078
+G,Data-Tech-AI,Q2,2024-06-30,2024,546,disclosed,0001398659-24-000085
+G,Digital Operations,Q2,2024-06-30,2024,630,disclosed,0001398659-24-000085
+G,Data-Tech-AI,Q3,2024-09-30,2024,569,disclosed,0001398659-24-000098
+G,Digital Operations,Q3,2024-09-30,2024,642,disclosed,0001398659-24-000098
+G,Data-Tech-AI,Q4,2024-12-31,2024,595,disclosed,0001398659-25-000025
+G,Digital Operations,Q4,2024-12-31,2024,654,disclosed,0001398659-25-000025
+G,Data-Tech-AI,Q1,2025-03-31,2025,582,disclosed,0001398659-25-000057
+G,Digital Operations,Q1,2025-03-31,2025,633,disclosed,0001398659-25-000057
+G,Data-Tech-AI,Q2,2025-06-30,2025,599,disclosed,0001398659-25-000094
+G,Digital Operations,Q2,2025-06-30,2025,655,disclosed,0001398659-25-000094
+G,Data-Tech-AI,Q3,2025-09-30,2025,622,disclosed,0001398659-25-000107
+G,Digital Operations,Q3,2025-09-30,2025,669,disclosed,0001398659-25-000107
+G,Data-Tech-AI,Q4,2025-12-31,2025,639,disclosed,0001398659-26-000002
+G,Digital Operations,Q4,2025-12-31,2025,681,disclosed,0001398659-26-000002

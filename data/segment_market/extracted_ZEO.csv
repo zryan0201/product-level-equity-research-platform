@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+ZEO,Solar system installations,Q3,2025-09-30,2025,23.635,disclosed,0001213900-25-110368
+ZEO,Roofing installations,Q3,2025-09-30,2025,0.261,disclosed,0001213900-25-110368
+ZEO,Solar system installations,Q3,2024-09-30,2024,19.231,disclosed,0001213900-25-110368
+ZEO,Roofing installations,Q3,2024-09-30,2024,0.427,disclosed,0001213900-25-110368
+ZEO,Solar system installations,Q4,2025-12-31,2025,18.455,derived,0001213900-26-037791
+ZEO,Roofing installations,Q4,2025-12-31,2025,0.113,derived,0001213900-26-037791
+ZEO,Solar system installations,Q4,2024-12-31,2024,17.963,derived,0001213900-26-037791
+ZEO,Roofing installations,Q4,2024-12-31,2024,0.685,derived,0001213900-26-037791

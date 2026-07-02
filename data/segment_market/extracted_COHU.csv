@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+COHU,Systems,Q1,2026-03-28,2026,49.440,disclosed,0001437749-26-014308
+COHU,Non-systems,Q1,2026-03-28,2026,75.679,disclosed,0001437749-26-014308
+COHU,Systems,Q1,2025-03-29,2025,35.642,disclosed,0001437749-26-014308
+COHU,Non-systems,Q1,2025-03-29,2025,61.155,disclosed,0001437749-26-014308

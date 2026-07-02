@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+MOBX,Products,Q1,2025-12-31,2026,1.335,disclosed,0001493152-26-006406
+MOBX,Services,Q1,2025-12-31,2026,0.540,disclosed,0001493152-26-006406
+MOBX,Products,Q1,2024-12-31,2025,1.951,disclosed,0001493152-26-006406
+MOBX,Services,Q1,2024-12-31,2025,1.218,disclosed,0001493152-26-006406

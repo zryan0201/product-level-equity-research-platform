@@ -1,0 +1,8 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+AXIL,Hearing Enhancement and Protection,Q3,2026-02-28,2026,7.008792,disclosed,0001520138-26-000104
+AXIL,Hair and Skin Care,Q3,2026-02-28,2026,0.221238,disclosed,0001520138-26-000104
+AXIL,Marketing Services,Q3,2026-02-28,2026,0.064000,disclosed,0001520138-26-000104
+AXIL,Hearing Enhancement and Protection,Q3,2025-02-28,2025,6.450065,disclosed,0001520138-26-000104
+AXIL,Hair and Skin Care,Q3,2025-02-28,2025,0.472302,disclosed,0001520138-26-000104
+AXIL,Hearing Enhancement and Protection,Q4,2025-05-31,2025,5.537244,derived,0001520138-25-000275
+AXIL,Hair and Skin Care,Q4,2025-05-31,2025,0.214065,derived,0001520138-25-000275

@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+RBRK,Subscription,Q3,2024-10-31,2025,225.853,disclosed,0001943896-25-000054
+RBRK,Other,Q3,2024-10-31,2025,10.325,disclosed,0001943896-25-000054
+RBRK,Subscription,Q4,2025-01-31,2025,228.692,derived,0001943896-26-000013
+RBRK,Other,Q4,2025-01-31,2025,29.408,derived,0001943896-26-000013
+RBRK,Subscription,Q3,2025-10-31,2026,337.898,disclosed,0001943896-25-000054
+RBRK,Other,Q3,2025-10-31,2026,12.268,disclosed,0001943896-25-000054
+RBRK,Subscription,Q4,2026-01-31,2026,359.121,derived,0001943896-26-000013
+RBRK,Other,Q4,2026-01-31,2026,18.563,derived,0001943896-26-000013

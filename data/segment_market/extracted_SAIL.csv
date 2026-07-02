@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+SAIL,Subscription,Q1,2024-04-30,2025,170.092,disclosed,0002030781-25-000024
+SAIL,Services and other,Q1,2024-04-30,2025,17.564,disclosed,0002030781-25-000024
+SAIL,Subscription,Q2,2024-07-31,2025,181.811,disclosed,0002030781-25-000035
+SAIL,Services and other,Q2,2024-07-31,2025,16.764,disclosed,0002030781-25-000035
+SAIL,Subscription,Q3,2024-10-31,2025,217.637,disclosed,0002030781-25-000051
+SAIL,Services and other,Q3,2024-10-31,2025,17.622,disclosed,0002030781-25-000051
+SAIL,Subscription,Q4,2025-01-31,2025,224.379,disclosed,0001628280-26-019034
+SAIL,Services and other,Q4,2025-01-31,2025,15.742,disclosed,0001628280-26-019034
+SAIL,Subscription,Q1,2025-04-30,2026,215.323,disclosed,0002030781-25-000024
+SAIL,Services and other,Q1,2025-04-30,2026,15.145,disclosed,0002030781-25-000024
+SAIL,Subscription,Q2,2025-07-31,2026,247.937,disclosed,0002030781-25-000035
+SAIL,Services and other,Q2,2025-07-31,2026,16.422,disclosed,0002030781-25-000035
+SAIL,Subscription,Q3,2025-10-31,2026,266.160,disclosed,0002030781-25-000051
+SAIL,Services and other,Q3,2025-10-31,2026,15.782,disclosed,0002030781-25-000051
+SAIL,Subscription,Q4,2026-01-31,2026,280.778,disclosed,0001628280-26-019034
+SAIL,Services and other,Q4,2026-01-31,2026,13.869,disclosed,0001628280-26-019034

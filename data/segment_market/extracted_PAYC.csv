@@ -1,0 +1,19 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+PAYC,Recurring,Q3,2022-09-30,2022,328.150,disclosed,0000950170-23-058167
+PAYC,Implementation and other,Q3,2022-09-30,2022,6.017,disclosed,0000950170-23-058167
+PAYC,Recurring,Q4,2022-12-31,2022,364.008,derived,0000950170-24-015863
+PAYC,Implementation and other,Q4,2022-12-31,2022,6.600,derived,0000950170-24-015863
+PAYC,Recurring,Q1,2023-03-31,2023,444.421,disclosed,0000950170-24-052070
+PAYC,Implementation and other,Q1,2023-03-31,2023,7.216,disclosed,0000950170-24-052070
+PAYC,Recurring,Q2,2023-06-30,2023,394.522,disclosed,0000950170-24-089322
+PAYC,Implementation and other,Q2,2023-06-30,2023,6.617,disclosed,0000950170-24-089322
+PAYC,Recurring,Q3,2023-09-30,2023,398.763,disclosed,0000950170-23-058167
+PAYC,Implementation and other,Q3,2023-09-30,2023,7.540,disclosed,0000950170-23-058167
+PAYC,Recurring,Q4,2023-12-31,2023,427.270,derived,0000950170-24-015863
+PAYC,Implementation and other,Q4,2023-12-31,2023,7.325,derived,0000950170-24-015863
+PAYC,Recurring,Q1,2024-03-31,2024,491.896,disclosed,0000950170-24-052070
+PAYC,Implementation and other,Q1,2024-03-31,2024,7.985,disclosed,0000950170-24-052070
+PAYC,Recurring,Q2,2024-06-30,2024,430.400,disclosed,0000950170-24-089322
+PAYC,Implementation and other,Q2,2024-06-30,2024,7.112,disclosed,0000950170-24-089322
+PAYC,Recurring,Q3,2024-09-30,2024,445.002,disclosed,0000950170-24-119531
+PAYC,Implementation and other,Q3,2024-09-30,2024,6.932,disclosed,0000950170-24-119531

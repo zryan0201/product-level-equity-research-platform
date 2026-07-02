@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+REKR,Urban Mobility,Q1,2026-03-31,2026,6.211,disclosed,0001437749-26-016117
+REKR,Transportation Management,Q1,2026-03-31,2026,0.525,disclosed,0001437749-26-016117
+REKR,Public Safety,Q1,2026-03-31,2026,3.527,disclosed,0001437749-26-016117
+REKR,Urban Mobility,Q1,2025-03-31,2025,5.529,disclosed,0001437749-26-016117
+REKR,Transportation Management,Q1,2025-03-31,2025,0.423,disclosed,0001437749-26-016117
+REKR,Public Safety,Q1,2025-03-31,2025,3.246,disclosed,0001437749-26-016117

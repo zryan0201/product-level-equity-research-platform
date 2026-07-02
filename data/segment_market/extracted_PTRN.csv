@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+PTRN,Amazon.com,Q1,2026-03-31,2026,651.122,disclosed,0001811935-26-000039
+PTRN,"Amazon marketplaces, international",Q1,2026-03-31,2026,51.361,disclosed,0001811935-26-000039
+PTRN,Other online marketplaces and channels,Q1,2026-03-31,2026,57.156,disclosed,0001811935-26-000039
+PTRN,"SaaS, logistics and other revenue",Q1,2026-03-31,2026,14.088,disclosed,0001811935-26-000039
+PTRN,Amazon.com,Q1,2025-03-31,2025,478.788,disclosed,0001811935-26-000039
+PTRN,"Amazon marketplaces, international",Q1,2025-03-31,2025,29.135,disclosed,0001811935-26-000039
+PTRN,Other online marketplaces and channels,Q1,2025-03-31,2025,27.322,disclosed,0001811935-26-000039
+PTRN,"SaaS, logistics and other revenue",Q1,2025-03-31,2025,5.161,disclosed,0001811935-26-000039

@@ -1,0 +1,19 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+AVGO,Semiconductor solutions,FY24Q1,2024-02-04,2024,7390,disclosed,0001730168-25-000021
+AVGO,Infrastructure software,FY24Q1,2024-02-04,2024,4571,disclosed,0001730168-25-000021
+AVGO,Semiconductor solutions,FY24Q2,2024-05-05,2024,7202,disclosed,0001730168-25-000064
+AVGO,Infrastructure software,FY24Q2,2024-05-05,2024,5285,disclosed,0001730168-25-000064
+AVGO,Semiconductor solutions,FY24Q3,2024-08-04,2024,7274,disclosed,0001730168-25-000098
+AVGO,Infrastructure software,FY24Q3,2024-08-04,2024,5798,disclosed,0001730168-25-000098
+AVGO,Semiconductor solutions,FY24Q4,2024-11-03,2024,8230,derived,0001730168-24-000139
+AVGO,Infrastructure software,FY24Q4,2024-11-03,2024,5824,derived,0001730168-24-000139
+AVGO,Semiconductor solutions,FY25Q1,2025-02-02,2025,8212,disclosed,0001730168-25-000021
+AVGO,Infrastructure software,FY25Q1,2025-02-02,2025,6704,disclosed,0001730168-25-000021
+AVGO,Semiconductor solutions,FY25Q2,2025-05-04,2025,8408,disclosed,0001730168-25-000064
+AVGO,Infrastructure software,FY25Q2,2025-05-04,2025,6596,disclosed,0001730168-25-000064
+AVGO,Semiconductor solutions,FY25Q3,2025-08-03,2025,9166,disclosed,0001730168-25-000098
+AVGO,Infrastructure software,FY25Q3,2025-08-03,2025,6786,disclosed,0001730168-25-000098
+AVGO,Semiconductor solutions,FY25Q4,2025-11-02,2025,11072,derived,0001730168-25-000121
+AVGO,Infrastructure software,FY25Q4,2025-11-02,2025,6943,derived,0001730168-25-000121
+AVGO,Semiconductor solutions,FY26Q1,2026-02-01,2026,12515,disclosed,0001730168-26-000016
+AVGO,Infrastructure software,FY26Q1,2026-02-01,2026,6796,disclosed,0001730168-26-000016

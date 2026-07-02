@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+EPAM,"""Consumer Goods, Retail & Travel""",Q1,2024-03-31,2024,259.13,disclosed,0001352010-24-000018
+EPAM,Financial Services,Q1,2024-03-31,2024,242.736,disclosed,0001352010-24-000018
+EPAM,Software & Hi-Tech,Q1,2024-03-31,2024,173.432,disclosed,0001352010-24-000018
+EPAM,Business Information & Media,Q1,2024-03-31,2024,170.318,disclosed,0001352010-24-000018
+EPAM,Life Sciences & Healthcare,Q1,2024-03-31,2024,140.209,disclosed,0001352010-24-000018
+EPAM,Emerging Verticals,Q1,2024-03-31,2024,179.64,disclosed,0001352010-24-000018

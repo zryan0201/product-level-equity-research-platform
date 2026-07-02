@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+MSI,Products and Systems Integration,Q1,2024-03-30,2024,1490,disclosed,0000068505-24-000016
+MSI,Software and Services,Q1,2024-03-30,2024,899,disclosed,0000068505-24-000016
+MSI,Products and Systems Integration,Q2,2024-06-29,2024,1658,disclosed,0000068505-24-000024
+MSI,Software and Services,Q2,2024-06-29,2024,970,disclosed,0000068505-24-000024
+MSI,Products and Systems Integration,Q3,2024-09-28,2024,1784,disclosed,0000068505-24-000034
+MSI,Software and Services,Q3,2024-09-28,2024,1006,disclosed,0000068505-24-000034
+MSI,Products and Systems Integration,Q4,2024-12-31,2024,1949,derived,0000068505-25-000012
+MSI,Software and Services,Q4,2024-12-31,2024,1061,derived,0000068505-25-000012
+MSI,Products and Systems Integration,Q1,2025-03-29,2025,1546,disclosed,0000068505-25-000024
+MSI,Software and Services,Q1,2025-03-29,2025,982,disclosed,0000068505-25-000024
+MSI,Products and Systems Integration,Q2,2025-06-28,2025,1653,disclosed,0000068505-25-000040
+MSI,Software and Services,Q2,2025-06-28,2025,1112,disclosed,0000068505-25-000040
+MSI,Products and Systems Integration,Q3,2025-09-27,2025,1897,disclosed,0000068505-25-000052
+MSI,Software and Services,Q3,2025-09-27,2025,1112,disclosed,0000068505-25-000052
+MSI,Products and Systems Integration,Q4,2025-12-31,2025,2158,derived,0000068505-26-000010
+MSI,Software and Services,Q4,2025-12-31,2025,1222,derived,0000068505-26-000010

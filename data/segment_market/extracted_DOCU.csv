@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+DOCU,Subscription,Q3,2024-10-31,2025,734.693,disclosed,0001261333-25-000150
+DOCU,Professional services and other,Q3,2024-10-31,2025,20.127,disclosed,0001261333-25-000150
+DOCU,Subscription,Q4,2025-01-31,2025,757.767,derived,0001261333-26-000021
+DOCU,Professional services and other,Q4,2025-01-31,2025,18.485,derived,0001261333-26-000021
+DOCU,Subscription,Q3,2025-10-31,2026,800.958,disclosed,0001261333-25-000150
+DOCU,Professional services and other,Q3,2025-10-31,2026,17.392,disclosed,0001261333-25-000150
+DOCU,Subscription,Q4,2026-01-31,2026,819.003,derived,0001261333-26-000021
+DOCU,Professional services and other,Q4,2026-01-31,2026,17.857,derived,0001261333-26-000021

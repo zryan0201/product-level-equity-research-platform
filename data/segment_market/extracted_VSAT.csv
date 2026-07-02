@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+VSAT,Communication Services,Q3,2024-12-31,2025,820.347,disclosed,0001193125-26-041421
+VSAT,Defense and Advanced Technologies,Q3,2024-12-31,2025,303.420,disclosed,0001193125-26-041421
+VSAT,Communication Services,Q4,2025-03-31,2025,824.966,derived,0000950170-25-077138
+VSAT,Defense and Advanced Technologies,Q4,2025-03-31,2025,322.116,derived,0000950170-25-077138
+VSAT,Communication Services,Q3,2025-12-31,2026,825.342,disclosed,0001193125-26-041421
+VSAT,Defense and Advanced Technologies,Q3,2025-12-31,2026,331.703,disclosed,0001193125-26-041421

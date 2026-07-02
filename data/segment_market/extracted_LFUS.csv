@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+LFUS,Electronics,Q1,2026-03-28,2026,362.775,disclosed,0001628280-26-031041
+LFUS,Transportation,Q1,2026-03-28,2026,170.381,disclosed,0001628280-26-031041
+LFUS,Industrial,Q1,2026-03-28,2026,123.813,disclosed,0001628280-26-031041
+LFUS,Electronics,Q1,2025-03-29,2025,307.249,disclosed,0001628280-26-031041
+LFUS,Transportation,Q1,2025-03-29,2025,161.862,disclosed,0001628280-26-031041
+LFUS,Industrial,Q1,2025-03-29,2025,85.196,disclosed,0001628280-26-031041

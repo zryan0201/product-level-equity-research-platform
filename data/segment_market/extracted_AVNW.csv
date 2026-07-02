@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+AVNW,North America,Q3,2026-03-27,2026,46.165,disclosed,000162828026029810
+AVNW,Africa and the Middle East,Q3,2026-03-27,2026,16.446,disclosed,000162828026029810
+AVNW,Europe,Q3,2026-03-27,2026,10.333,disclosed,000162828026029810
+AVNW,Latin America and Asia Pacific,Q3,2026-03-27,2026,27.059,disclosed,000162828026029810
+AVNW,North America,Q3,2025-03-28,2025,49.402,disclosed,000162828026029810
+AVNW,Africa and the Middle East,Q3,2025-03-28,2025,15.086,disclosed,000162828026029810
+AVNW,Europe,Q3,2025-03-28,2025,9.429,disclosed,000162828026029810
+AVNW,Latin America and Asia Pacific,Q3,2025-03-28,2025,38.723,disclosed,000162828026029810

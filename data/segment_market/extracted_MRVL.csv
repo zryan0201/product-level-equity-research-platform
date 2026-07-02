@@ -1,0 +1,36 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+MRVL,Data center,Q1,2024-05-04,2025,816.4,disclosed,0001835632-25-000117
+MRVL,Enterprise networking,Q1,2024-05-04,2025,153.1,disclosed,0001835632-25-000117
+MRVL,Carrier infrastructure,Q1,2024-05-04,2025,71.8,disclosed,0001835632-25-000117
+MRVL,Consumer,Q1,2024-05-04,2025,42.0,disclosed,0001835632-25-000117
+MRVL,Automotive/industrial,Q1,2024-05-04,2025,77.6,disclosed,0001835632-25-000117
+MRVL,Data center,Q2,2024-08-03,2025,880.9,disclosed,0001835632-25-000189
+MRVL,Enterprise networking,Q2,2024-08-03,2025,151.0,disclosed,0001835632-25-000189
+MRVL,Carrier infrastructure,Q2,2024-08-03,2025,75.9,disclosed,0001835632-25-000189
+MRVL,Consumer,Q2,2024-08-03,2025,88.9,disclosed,0001835632-25-000189
+MRVL,Automotive/industrial,Q2,2024-08-03,2025,76.2,disclosed,0001835632-25-000189
+MRVL,Data center,Q3,2024-11-02,2025,1101.1,disclosed,0001835632-25-000197
+MRVL,Enterprise networking,Q3,2024-11-02,2025,150.9,disclosed,0001835632-25-000197
+MRVL,Carrier infrastructure,Q3,2024-11-02,2025,84.7,disclosed,0001835632-25-000197
+MRVL,Consumer,Q3,2024-11-02,2025,96.5,disclosed,0001835632-25-000197
+MRVL,Automotive/industrial,Q3,2024-11-02,2025,82.9,disclosed,0001835632-25-000197
+MRVL,Data center,Q4,2025-02-01,2025,1365.8,derived,0001835632-25-000057
+MRVL,Enterprise networking,Q4,2025-02-01,2025,171.4,derived,0001835632-25-000057
+MRVL,Carrier infrastructure,Q4,2025-02-01,2025,105.8,derived,0001835632-25-000057
+MRVL,Consumer,Q4,2025-02-01,2025,88.7,derived,0001835632-25-000057
+MRVL,Automotive/industrial,Q4,2025-02-01,2025,85.7,derived,0001835632-25-000057
+MRVL,Data center,Q1,2025-05-03,2026,1440.6,disclosed,0001835632-25-000117
+MRVL,Enterprise networking,Q1,2025-05-03,2026,177.5,disclosed,0001835632-25-000117
+MRVL,Carrier infrastructure,Q1,2025-05-03,2026,138.4,disclosed,0001835632-25-000117
+MRVL,Consumer,Q1,2025-05-03,2026,63.1,disclosed,0001835632-25-000117
+MRVL,Automotive/industrial,Q1,2025-05-03,2026,75.7,disclosed,0001835632-25-000117
+MRVL,Data center,Q2,2025-08-02,2026,1490.5,disclosed,0001835632-25-000189
+MRVL,Enterprise networking,Q2,2025-08-02,2026,193.6,disclosed,0001835632-25-000189
+MRVL,Carrier infrastructure,Q2,2025-08-02,2026,130.1,disclosed,0001835632-25-000189
+MRVL,Consumer,Q2,2025-08-02,2026,115.9,disclosed,0001835632-25-000189
+MRVL,Automotive/industrial,Q2,2025-08-02,2026,76.0,disclosed,0001835632-25-000189
+MRVL,Data center,Q3,2025-11-01,2026,1517.9,disclosed,0001835632-25-000197
+MRVL,Enterprise networking,Q3,2025-11-01,2026,237.2,disclosed,0001835632-25-000197
+MRVL,Carrier infrastructure,Q3,2025-11-01,2026,167.8,disclosed,0001835632-25-000197
+MRVL,Consumer,Q3,2025-11-01,2026,116.6,disclosed,0001835632-25-000197
+MRVL,Automotive/industrial,Q3,2025-11-01,2026,35.0,disclosed,0001835632-25-000197

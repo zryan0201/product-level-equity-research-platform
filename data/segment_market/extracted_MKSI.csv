@@ -1,0 +1,25 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+MKSI,Semiconductor,Q1,2024-03-31,2024,351,disclosed,0000950170-25-066792
+MKSI,Electronics and Packaging,Q1,2024-03-31,2024,208,disclosed,0000950170-25-066792
+MKSI,Specialty Industrial,Q1,2024-03-31,2024,309,disclosed,0000950170-25-066792
+MKSI,Semiconductor,Q2,2024-06-30,2024,369,disclosed,0001193125-25-175092
+MKSI,Electronics and Packaging,Q2,2024-06-30,2024,229,disclosed,0001193125-25-175092
+MKSI,Specialty Industrial,Q2,2024-06-30,2024,289,disclosed,0001193125-25-175092
+MKSI,Semiconductor,Q3,2024-09-30,2024,378,disclosed,0001193125-25-268932
+MKSI,Electronics and Packaging,Q3,2024-09-30,2024,231,disclosed,0001193125-25-268932
+MKSI,Specialty Industrial,Q3,2024-09-30,2024,287,disclosed,0001193125-25-268932
+MKSI,Semiconductor,Q4,2024-12-31,2024,400,derived,0000950170-25-026433
+MKSI,Electronics and Packaging,Q4,2024-12-31,2024,253,derived,0000950170-25-026433
+MKSI,Specialty Industrial,Q4,2024-12-31,2024,281,derived,0000950170-25-026433
+MKSI,Semiconductor,Q1,2025-03-31,2025,413,disclosed,0000950170-25-066792
+MKSI,Electronics and Packaging,Q1,2025-03-31,2025,253,disclosed,0000950170-25-066792
+MKSI,Specialty Industrial,Q1,2025-03-31,2025,270,disclosed,0000950170-25-066792
+MKSI,Semiconductor,Q2,2025-06-30,2025,432,disclosed,0001193125-25-175092
+MKSI,Electronics and Packaging,Q2,2025-06-30,2025,266,disclosed,0001193125-25-175092
+MKSI,Specialty Industrial,Q2,2025-06-30,2025,275,disclosed,0001193125-25-175092
+MKSI,Semiconductor,Q3,2025-09-30,2025,415,disclosed,0001193125-25-268932
+MKSI,Electronics and Packaging,Q3,2025-09-30,2025,289,disclosed,0001193125-25-268932
+MKSI,Specialty Industrial,Q3,2025-09-30,2025,284,disclosed,0001193125-25-268932
+MKSI,Semiconductor,Q4,2025-12-31,2025,435,derived,0001193125-26-066820
+MKSI,Electronics and Packaging,Q4,2025-12-31,2025,302,derived,0001193125-26-066820
+MKSI,Specialty Industrial,Q4,2025-12-31,2025,296,derived,0001193125-26-066820

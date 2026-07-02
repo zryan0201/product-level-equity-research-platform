@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+SANM,Industrial Energy Medical Defense Aerospace and Automotive Transportation,Q1,2024-12-28,2025,1269.338,derived,0000897723-26-000025
+SANM,Communications Networks and Cloud and AI Infrastructure,Q1,2024-12-28,2025,737.010,derived,0000897723-26-000025
+SANM,Industrial Energy Medical Defense Aerospace and Automotive Transportation,Q2,2025-03-29,2025,1251.218,disclosed,0000897723-26-000025
+SANM,Communications Networks and Cloud and AI Infrastructure,Q2,2025-03-29,2025,732.862,disclosed,0000897723-26-000025
+SANM,Industrial Energy Medical Defense Aerospace and Automotive Transportation,Q1,2025-12-27,2026,1225.782,derived,0000897723-26-000025
+SANM,Communications Networks and Cloud and AI Infrastructure,Q1,2025-12-27,2026,1963.911,derived,0000897723-26-000025
+SANM,Industrial Energy Medical Defense Aerospace and Automotive Transportation,Q2,2026-03-28,2026,1242.468,disclosed,0000897723-26-000025
+SANM,Communications Networks and Cloud and AI Infrastructure,Q2,2026-03-28,2026,2770.803,disclosed,0000897723-26-000025

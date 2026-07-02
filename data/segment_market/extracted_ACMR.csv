@@ -1,0 +1,28 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+ACMR,"""Single Wafer Cleaning, Tahoe and Semi-Critical Cleaning Equipment""",Q1,2024-03-31,2024,109.470,disclosed,0001680062-24-000012
+ACMR,"""ECP (front-end and packaging), Furnace and Other Technologies""",Q1,2024-03-31,2024,25.800,disclosed,0001680062-24-000012
+ACMR,"""Advanced Packaging (excluding ECP), Services & Spares""",Q1,2024-03-31,2024,16.921,disclosed,0001680062-24-000012
+ACMR,"""Single Wafer Cleaning, Tahoe and Semi-Critical Cleaning Equipment""",Q2,2024-06-30,2024,153.221,disclosed,0001680062-24-000016
+ACMR,"""ECP (front-end and packaging), Furnace and Other Technologies""",Q2,2024-06-30,2024,38.962,disclosed,0001680062-24-000016
+ACMR,"""Advanced Packaging (excluding ECP), Services & Spares""",Q2,2024-06-30,2024,10.297,disclosed,0001680062-24-000016
+ACMR,"""Single Wafer Cleaning, Tahoe and Semi-Critical Cleaning Equipment""",Q3,2024-09-30,2024,160.985,disclosed,0001680062-24-000020
+ACMR,"""ECP (front-end and packaging), Furnace and Other Technologies""",Q3,2024-09-30,2024,34.600,disclosed,0001680062-24-000020
+ACMR,"""Advanced Packaging (excluding ECP), Services & Spares""",Q3,2024-09-30,2024,8.391,disclosed,0001680062-24-000020
+ACMR,"""Single Wafer Cleaning, Tahoe and Semi-Critical Cleaning Equipment""",Q4,2024-12-31,2024,155.211,derived,0001680062-25-000003
+ACMR,"""ECP (front-end and packaging), Furnace and Other Technologies""",Q4,2024-12-31,2024,51.695,derived,0001680062-25-000003
+ACMR,"""Advanced Packaging (excluding ECP), Services & Spares""",Q4,2024-12-31,2024,16.565,derived,0001680062-25-000003
+ACMR,"""Single Wafer Cleaning, Tahoe and Semi-Critical Cleaning Equipment""",Q1,2025-03-31,2025,129.569,disclosed,0001680062-25-000010
+ACMR,"""ECP (front-end and packaging), Furnace and Other Technologies""",Q1,2025-03-31,2025,27.630,disclosed,0001680062-25-000010
+ACMR,"""Advanced Packaging (excluding ECP), Services & Spares""",Q1,2025-03-31,2025,15.148,disclosed,0001680062-25-000010
+ACMR,"""Single Wafer Cleaning, Tahoe and Semi-Critical Cleaning Equipment""",Q2,2025-06-30,2025,154.961,disclosed,0001680062-25-000017
+ACMR,"""ECP (front-end and packaging), Furnace and Other Technologies""",Q2,2025-06-30,2025,48.016,disclosed,0001680062-25-000017
+ACMR,"""Advanced Packaging (excluding ECP), Services & Spares""",Q2,2025-06-30,2025,12.395,disclosed,0001680062-25-000017
+ACMR,"""Single Wafer Cleaning, Tahoe and Semi-Critical Cleaning Equipment""",Q3,2025-09-30,2025,181.570,disclosed,0001628280-25-050152
+ACMR,"""ECP (front-end and packaging), Furnace and Other Technologies""",Q3,2025-09-30,2025,59.853,disclosed,0001628280-25-050152
+ACMR,"""Advanced Packaging (excluding ECP), Services & Spares""",Q3,2025-09-30,2025,27.737,disclosed,0001628280-25-050152
+ACMR,"""Single Wafer Cleaning, Tahoe and Semi-Critical Cleaning Equipment""",Q4,2025-12-31,2025,159.864,derived,0001628280-26-013231
+ACMR,"""ECP (front-end and packaging), Furnace and Other Technologies""",Q4,2025-12-31,2025,64.052,derived,0001628280-26-013231
+ACMR,"""Advanced Packaging (excluding ECP), Services & Spares""",Q4,2025-12-31,2025,20.514,derived,0001628280-26-013231
+ACMR,"""Single Wafer Cleaning, Tahoe and Semi-Critical Cleaning Equipment""",Q1,2026-03-31,2026,122.482,disclosed,0001628280-26-032842
+ACMR,"""ECP (front-end and packaging), Furnace and Other Technologies""",Q1,2026-03-31,2026,84.239,disclosed,0001628280-26-032842
+ACMR,"""Advanced Packaging (excluding ECP), Services & Spares""",Q1,2026-03-31,2026,24.542,disclosed,0001628280-26-032842

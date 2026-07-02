@@ -1,0 +1,7 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+DIOD,Direct sales,Q3,2025-09-30,2025,132.074,disclosed,0001193125-25-270081
+DIOD,Distributor sales,Q3,2025-09-30,2025,260.096,disclosed,0001193125-25-270081
+DIOD,Direct sales,Q3,2024-09-30,2024,127.219,disclosed,0001193125-25-270081
+DIOD,Distributor sales,Q3,2024-09-30,2024,222.86,disclosed,0001193125-25-270081
+DIOD,Direct sales,Q4,2025-12-31,2025,138.465,derived,0001193125-26-044918
+DIOD,Distributor sales,Q4,2025-12-31,2025,253.113,derived,0001193125-26-044918

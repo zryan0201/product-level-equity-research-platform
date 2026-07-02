@@ -1,0 +1,19 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+LASR,Aerospace and Defense,Q2,2024-06-30,2024,27.390,disclosed,0001124796-25-000120
+LASR,Industrial,Q2,2024-06-30,2024,12.905,disclosed,0001124796-25-000120
+LASR,Microfabrication,Q2,2024-06-30,2024,10.216,disclosed,0001124796-25-000120
+LASR,Aerospace and Defense,Q3,2024-09-30,2024,30.278,disclosed,0001124796-25-000154
+LASR,Industrial,Q3,2024-09-30,2024,11.588,disclosed,0001124796-25-000154
+LASR,Microfabrication,Q3,2024-09-30,2024,14.263,disclosed,0001124796-25-000154
+LASR,Aerospace and Defense,Q1,2025-03-31,2025,32.706,disclosed,0001124796-26-000028
+LASR,Industrial,Q1,2025-03-31,2025,8.856,disclosed,0001124796-26-000028
+LASR,Microfabrication,Q1,2025-03-31,2025,10.106,disclosed,0001124796-26-000028
+LASR,Aerospace and Defense,Q2,2025-06-30,2025,40.695,disclosed,0001124796-25-000120
+LASR,Industrial,Q2,2025-06-30,2025,9.746,disclosed,0001124796-25-000120
+LASR,Microfabrication,Q2,2025-06-30,2025,11.294,disclosed,0001124796-25-000120
+LASR,Aerospace and Defense,Q3,2025-09-30,2025,45.554,disclosed,0001124796-25-000154
+LASR,Industrial,Q3,2025-09-30,2025,9.577,disclosed,0001124796-25-000154
+LASR,Microfabrication,Q3,2025-09-30,2025,11.611,disclosed,0001124796-25-000154
+LASR,Aerospace and Defense,Q1,2026-03-31,2026,55.127,disclosed,0001124796-26-000028
+LASR,Industrial,Q1,2026-03-31,2026,12.025,disclosed,0001124796-26-000028
+LASR,Microfabrication,Q1,2026-03-31,2026,13.029,disclosed,0001124796-26-000028

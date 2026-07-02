@@ -1,0 +1,33 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+OTEX,Cloud services and subscriptions,Q4,2024-06-30,2024,464.891,derived,0001002638-24-000052
+OTEX,Customer support,Q4,2024-06-30,2024,628.381,derived,0001002638-24-000052
+OTEX,License,Q4,2024-06-30,2024,171.535,derived,0001002638-24-000052
+OTEX,Professional service and other,Q4,2024-06-30,2024,97.342,derived,0001002638-24-000052
+OTEX,Cloud services and subscriptions,Q1,2024-09-30,2025,457.024,disclosed,0001002638-24-000075
+OTEX,Customer support,Q1,2024-09-30,2025,595.490,disclosed,0001002638-24-000075
+OTEX,License,Q1,2024-09-30,2025,125.813,disclosed,0001002638-24-000075
+OTEX,Professional service and other,Q1,2024-09-30,2025,90.678,disclosed,0001002638-24-000075
+OTEX,Cloud services and subscriptions,Q2,2024-12-31,2025,462.306,disclosed,0001002638-25-000021
+OTEX,Customer support,Q2,2024-12-31,2025,590.595,disclosed,0001002638-25-000021
+OTEX,License,Q2,2024-12-31,2025,188.923,disclosed,0001002638-25-000021
+OTEX,Professional service and other,Q2,2024-12-31,2025,92.676,disclosed,0001002638-25-000021
+OTEX,Cloud services and subscriptions,Q3,2025-03-31,2025,462.614,disclosed,0001002638-25-000040
+OTEX,Customer support,Q3,2025-03-31,2025,567.379,disclosed,0001002638-25-000040
+OTEX,License,Q3,2025-03-31,2025,138.363,disclosed,0001002638-25-000040
+OTEX,Professional service and other,Q3,2025-03-31,2025,86.007,disclosed,0001002638-25-000040
+OTEX,Cloud services and subscriptions,Q4,2025-06-30,2025,474.530,derived,0001002638-25-000053
+OTEX,Customer support,Q4,2025-06-30,2025,580.573,derived,0001002638-25-000053
+OTEX,License,Q4,2025-06-30,2025,172.515,derived,0001002638-25-000053
+OTEX,Professional service and other,Q4,2025-06-30,2025,82.919,derived,0001002638-25-000053
+OTEX,Cloud services and subscriptions,Q1,2025-09-30,2026,484.509,disclosed,0001002638-25-000096
+OTEX,Customer support,Q1,2025-09-30,2026,586.845,disclosed,0001002638-25-000096
+OTEX,License,Q1,2025-09-30,2026,134.548,disclosed,0001002638-25-000096
+OTEX,Professional service and other,Q1,2025-09-30,2026,82.233,disclosed,0001002638-25-000096
+OTEX,Cloud services and subscriptions,Q2,2025-12-31,2026,478.084,disclosed,0001002638-26-000021
+OTEX,Customer support,Q2,2025-12-31,2026,581.921,disclosed,0001002638-26-000021
+OTEX,License,Q2,2025-12-31,2026,184.227,disclosed,0001002638-26-000021
+OTEX,Professional service and other,Q2,2025-12-31,2026,82.504,disclosed,0001002638-26-000021
+OTEX,Cloud services and subscriptions,Q3,2026-03-31,2026,492.929,disclosed,0001002638-26-000046
+OTEX,Customer support,Q3,2026-03-31,2026,564.845,disclosed,0001002638-26-000046
+OTEX,License,Q3,2026-03-31,2026,145.085,disclosed,0001002638-26-000046
+OTEX,Professional service and other,Q3,2026-03-31,2026,79.645,disclosed,0001002638-26-000046

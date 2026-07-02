@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+INLX,Software as a service,Q1,2026-03-31,2026,1.543847,disclosed,0001493152-26-023045
+INLX,Software maintenance services,Q1,2026-03-31,2026,0.296393,disclosed,0001493152-26-023045
+INLX,Professional services,Q1,2026-03-31,2026,1.850163,disclosed,0001493152-26-023045
+INLX,Storage and retrieval services,Q1,2026-03-31,2026,0.218779,disclosed,0001493152-26-023045
+INLX,Software as a service,Q1,2025-03-31,2025,1.542169,disclosed,0001493152-26-023045
+INLX,Software maintenance services,Q1,2025-03-31,2025,0.335191,disclosed,0001493152-26-023045
+INLX,Professional services,Q1,2025-03-31,2025,2.158315,disclosed,0001493152-26-023045
+INLX,Storage and retrieval services,Q1,2025-03-31,2025,0.211670,disclosed,0001493152-26-023045

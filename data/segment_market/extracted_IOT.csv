@@ -1,0 +1,13 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+IOT,Subscription revenue,Q1,2024-05-04,2025,276.194,derived,0001642896-25-000074
+IOT,Other revenue,Q1,2024-05-04,2025,4.532,derived,0001642896-25-000074
+IOT,Subscription revenue,Q2,2024-08-03,2025,295.324,disclosed,0001642896-25-000074
+IOT,Other revenue,Q2,2024-08-03,2025,4.878,disclosed,0001642896-25-000074
+IOT,Subscription revenue,Q3,2024-11-02,2025,316.157,disclosed,0001628280-25-056069
+IOT,Other revenue,Q3,2024-11-02,2025,5.824,disclosed,0001628280-25-056069
+IOT,Subscription revenue,Q1,2025-05-03,2026,359.604,disclosed,0001642896-25-000058
+IOT,Other revenue,Q1,2025-05-03,2026,7.280,disclosed,0001642896-25-000058
+IOT,Subscription revenue,Q2,2025-08-02,2026,383.890,disclosed,0001642896-25-000074
+IOT,Other revenue,Q2,2025-08-02,2026,7.590,disclosed,0001642896-25-000074
+IOT,Subscription revenue,Q3,2025-11-01,2026,408.121,disclosed,0001628280-25-056069
+IOT,Other revenue,Q3,2025-11-01,2026,7.854,disclosed,0001628280-25-056069

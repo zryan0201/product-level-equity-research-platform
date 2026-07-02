@@ -1,0 +1,19 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+LSPD,Subscription,Q3,2025-12-31,2026,92.951,disclosed,0001823306-26-000009
+LSPD,Transaction-based,Q3,2025-12-31,2026,209.447,disclosed,0001823306-26-000009
+LSPD,Hardware and other,Q3,2025-12-31,2026,9.948,disclosed,0001823306-26-000009
+LSPD,Subscription,Q3,2024-12-31,2025,88.064,disclosed,0001823306-26-000009
+LSPD,Transaction-based,Q3,2024-12-31,2025,181.659,disclosed,0001823306-26-000009
+LSPD,Hardware and other,Q3,2024-12-31,2025,10.411,disclosed,0001823306-26-000009
+LSPD,Subscription,Q2,2025-09-30,2026,93.543,disclosed,0001823306-25-000058
+LSPD,Transaction-based,Q2,2025-09-30,2026,215.766,disclosed,0001823306-25-000058
+LSPD,Hardware and other,Q2,2025-09-30,2026,9.654,disclosed,0001823306-25-000058
+LSPD,Subscription,Q2,2024-09-30,2025,85.536,disclosed,0001823306-25-000058
+LSPD,Transaction-based,Q2,2024-09-30,2025,183.751,disclosed,0001823306-25-000058
+LSPD,Hardware and other,Q2,2024-09-30,2025,7.895,disclosed,0001823306-25-000058
+LSPD,Subscription,Q1,2025-06-30,2026,90.862,disclosed,0001823306-25-000044
+LSPD,Transaction-based,Q1,2025-06-30,2026,204.559,disclosed,0001823306-25-000044
+LSPD,Hardware and other,Q1,2025-06-30,2026,9.521,disclosed,0001823306-25-000044
+LSPD,Subscription,Q1,2024-06-30,2025,83.314,disclosed,0001823306-25-000044
+LSPD,Transaction-based,Q1,2024-06-30,2025,174.054,disclosed,0001823306-25-000044
+LSPD,Hardware and other,Q1,2024-06-30,2025,8.723,disclosed,0001823306-25-000044

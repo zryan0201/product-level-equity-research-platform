@@ -1,0 +1,13 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+IIIV,Software and related services,Q1,2024-12-31,2025,36.604,derived,0001728688-26-000032
+IIIV,Proprietary payments,Q1,2024-12-31,2025,13.435,derived,0001728688-26-000032
+IIIV,Other,Q1,2024-12-31,2025,2.182,derived,0001728688-26-000032
+IIIV,Software and related services,Q2,2025-03-31,2025,37.679,disclosed,0001728688-26-000032
+IIIV,Proprietary payments,Q2,2025-03-31,2025,14.058,disclosed,0001728688-26-000032
+IIIV,Other,Q2,2025-03-31,2025,2.398,disclosed,0001728688-26-000032
+IIIV,Software and related services,Q1,2025-12-31,2026,35.682,derived,0001728688-26-000032
+IIIV,Proprietary payments,Q1,2025-12-31,2026,14.475,derived,0001728688-26-000032
+IIIV,Other,Q1,2025-12-31,2026,2.514,derived,0001728688-26-000032
+IIIV,Software and related services,Q2,2026-03-31,2026,40.677,disclosed,0001728688-26-000032
+IIIV,Proprietary payments,Q2,2026-03-31,2026,14.523,disclosed,0001728688-26-000032
+IIIV,Other,Q2,2026-03-31,2026,2.318,disclosed,0001728688-26-000032

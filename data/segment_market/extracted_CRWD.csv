@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+CRWD,Subscription,Q4,2024-01-31,2024,795.947,disclosed,0001535527-25-000005
+CRWD,Professional services,Q4,2024-01-31,2024,49.388,disclosed,0001535527-25-000005
+CRWD,Subscription,Q1,2024-04-30,2025,872.172,disclosed,0001535527-25-000019
+CRWD,Professional services,Q1,2024-04-30,2025,48.864,disclosed,0001535527-25-000019
+CRWD,Subscription,Q2,2024-07-31,2025,918.257,disclosed,0001535527-25-000025
+CRWD,Professional services,Q2,2024-07-31,2025,45.615,disclosed,0001535527-25-000025
+CRWD,Subscription,Q3,2024-10-31,2025,962.735,disclosed,0001535527-25-000033
+CRWD,Professional services,Q3,2024-10-31,2025,47.443,disclosed,0001535527-25-000033
+CRWD,Subscription,Q4,2025-01-31,2025,1008.316,disclosed,0001535527-25-000005
+CRWD,Professional services,Q4,2025-01-31,2025,50.222,disclosed,0001535527-25-000005
+CRWD,Subscription,Q1,2025-04-30,2026,1050.768,disclosed,0001535527-25-000019
+CRWD,Professional services,Q1,2025-04-30,2026,52.666,disclosed,0001535527-25-000019
+CRWD,Subscription,Q2,2025-07-31,2026,1102.945,disclosed,0001535527-25-000025
+CRWD,Professional services,Q2,2025-07-31,2026,66.007,disclosed,0001535527-25-000025
+CRWD,Subscription,Q3,2025-10-31,2026,1168.705,disclosed,0001535527-25-000033
+CRWD,Professional services,Q3,2025-10-31,2026,65.539,disclosed,0001535527-25-000033

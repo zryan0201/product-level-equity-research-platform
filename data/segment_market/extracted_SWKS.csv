@@ -1,0 +1,9 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+SWKS,Distributors,Q1,2024-12-27,2025,950.900,derived,0000004127-26-000015
+SWKS,Direct customers,Q1,2024-12-27,2025,117.600,derived,0000004127-26-000015
+SWKS,Distributors,Q2,2025-03-28,2025,833.200,disclosed,0000004127-26-000015
+SWKS,Direct customers,Q2,2025-03-28,2025,120.000,disclosed,0000004127-26-000015
+SWKS,Distributors,Q1,2026-01-02,2026,915.900,derived,0000004127-26-000015
+SWKS,Direct customers,Q1,2026-01-02,2026,119.500,derived,0000004127-26-000015
+SWKS,Distributors,Q2,2026-04-03,2026,815.100,disclosed,0000004127-26-000015
+SWKS,Direct customers,Q2,2026-04-03,2026,128.600,disclosed,0000004127-26-000015

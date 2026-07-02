@@ -1,0 +1,10 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+QRVO,High Performance Analog,Q3,2025-12-27,2026,190.899,disclosed,0001628280-26-003838
+QRVO,Connectivity and Sensors Group,Q3,2025-12-27,2026,111.301,disclosed,0001628280-26-003838
+QRVO,Advanced Cellular Group,Q3,2025-12-27,2026,690.759,disclosed,0001628280-26-003838
+QRVO,High Performance Analog,Q3,2024-12-28,2025,171.678,disclosed,0001628280-26-003838
+QRVO,Connectivity and Sensors Group,Q3,2024-12-28,2025,109.567,disclosed,0001628280-26-003838
+QRVO,Advanced Cellular Group,Q3,2024-12-28,2025,635.072,disclosed,0001628280-26-003838
+QRVO,High Performance Analog,Q4,2025-03-29,2025,187.864,derived,0001604778-25-000041
+QRVO,Connectivity and Sensors Group,Q4,2025-03-29,2025,101.279,derived,0001604778-25-000041
+QRVO,Advanced Cellular Group,Q4,2025-03-29,2025,580.331,derived,0001604778-25-000041

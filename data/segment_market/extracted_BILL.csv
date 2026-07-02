@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+BILL,Subscription and transaction fees,Q4,2024-06-30,2024,301.305,derived,0001786352-24-000035
+BILL,Interest on funds held for customers,Q4,2024-06-30,2024,42.359,derived,0001786352-24-000035
+BILL,Subscription and transaction fees,Q1,2024-09-30,2025,314.943,disclosed,0001786352-24-000045
+BILL,Interest on funds held for customers,Q1,2024-09-30,2025,43.507,disclosed,0001786352-24-000045
+BILL,Subscription and transaction fees,Q2,2024-12-31,2025,319.616,disclosed,0001786352-25-000015
+BILL,Interest on funds held for customers,Q2,2024-12-31,2025,42.938,disclosed,0001786352-25-000015
+BILL,Subscription and transaction fees,Q3,2025-03-31,2025,320.298,disclosed,0001786352-25-000021
+BILL,Interest on funds held for customers,Q3,2025-03-31,2025,37.919,disclosed,0001786352-25-000021
+BILL,Subscription and transaction fees,Q4,2025-06-30,2025,345.947,derived,0001786352-25-000037
+BILL,Interest on funds held for customers,Q4,2025-06-30,2025,37.402,derived,0001786352-25-000037
+BILL,Subscription and transaction fees,Q1,2025-09-30,2026,358.005,disclosed,0001628280-25-050328
+BILL,Interest on funds held for customers,Q1,2025-09-30,2026,37.736,disclosed,0001628280-25-050328
+BILL,Subscription and transaction fees,Q2,2025-12-31,2026,375.128,disclosed,0001628280-26-005879
+BILL,Interest on funds held for customers,Q2,2025-12-31,2026,39.543,disclosed,0001628280-26-005879
+BILL,Subscription and transaction fees,Q3,2026-03-31,2026,371.134,disclosed,0001628280-26-032387
+BILL,Interest on funds held for customers,Q3,2026-03-31,2026,35.429,disclosed,0001628280-26-032387

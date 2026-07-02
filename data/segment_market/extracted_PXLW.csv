@@ -1,0 +1,5 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+PXLW,IC sales,Q3,2025-09-30,2025,8.531,disclosed,0001040161-25-000053
+PXLW,"Engineering services, license and other",Q3,2025-09-30,2025,0.240,disclosed,0001040161-25-000053
+PXLW,IC sales,Q3,2024-09-30,2024,9.470,disclosed,0001040161-25-000053
+PXLW,"Engineering services, license and other",Q3,2024-09-30,2024,0.057,disclosed,0001040161-25-000053

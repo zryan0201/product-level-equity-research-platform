@@ -1,0 +1,21 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+FOUR,Payments-based revenue,Q1,2024-03-31,2024,655.1,disclosed,0001794669-25-000019
+FOUR,Subscription and other revenue,Q1,2024-03-31,2024,52.3,disclosed,0001794669-25-000019
+FOUR,Payments-based revenue,Q2,2024-06-30,2024,755.8,disclosed,0001794669-25-000027
+FOUR,Subscription and other revenue,Q2,2024-06-30,2024,71.2,disclosed,0001794669-25-000027
+FOUR,Payments-based revenue,Q3,2024-09-30,2024,806.8,disclosed,0001794669-25-000035
+FOUR,Subscription and other revenue,Q3,2024-09-30,2024,102.4,disclosed,0001794669-25-000035
+FOUR,Payments-based revenue,Q4,2024-12-31,2024,772.4,derived,0001794669-25-000011
+FOUR,Subscription and other revenue,Q4,2024-12-31,2024,114.6,derived,0001794669-25-000011
+FOUR,Payments-based revenue,Q1,2025-03-31,2025,755.7,disclosed,0001794669-25-000019
+FOUR,Subscription and other revenue,Q1,2025-03-31,2025,92.6,disclosed,0001794669-25-000019
+FOUR,Payments-based revenue,Q2,2025-06-30,2025,868.5,disclosed,0001794669-25-000027
+FOUR,Subscription and other revenue,Q2,2025-06-30,2025,97.7,disclosed,0001794669-25-000027
+FOUR,Payments-based revenue,Q3,2025-09-30,2025,1058.0,disclosed,0001794669-25-000035
+FOUR,Subscription and other revenue,Q3,2025-09-30,2025,118.9,disclosed,0001794669-25-000035
+FOUR,Payments-based revenue,Q4,2025-12-31,2025,788.8,derived,0001794669-26-000010
+FOUR,TFS revenue,Q4,2025-12-31,2025,255.0,derived,0001794669-26-000010
+FOUR,Subscription and other revenue,Q4,2025-12-31,2025,144.8,derived,0001794669-26-000010
+FOUR,Payments-based revenue,Q1,2026-03-31,2026,917.0,disclosed,0001794669-26-000020
+FOUR,TFS revenue,Q1,2026-03-31,2026,102.0,disclosed,0001794669-26-000020
+FOUR,Subscription and other revenue,Q1,2026-03-31,2026,102.0,disclosed,0001794669-26-000020

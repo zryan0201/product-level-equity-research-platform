@@ -1,0 +1,33 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+TDY,Digital Imaging,Q4,2023-12-31,2023,802.5,disclosed,0001094285-25-000003
+TDY,Instrumentation,Q4,2023-12-31,2023,335.2,disclosed,0001094285-25-000003
+TDY,Aerospace and Defense Electronics,Q4,2023-12-31,2023,184.0,disclosed,0001094285-25-000003
+TDY,Engineered Systems,Q4,2023-12-31,2023,103.3,disclosed,0001094285-25-000003
+TDY,Digital Imaging,Q1,2024-03-31,2024,740.8,disclosed,0001094285-25-000105
+TDY,Instrumentation,Q1,2024-03-31,2024,330.4,disclosed,0001094285-25-000105
+TDY,Aerospace and Defense Electronics,Q1,2024-03-31,2024,185.7,disclosed,0001094285-25-000105
+TDY,Engineered Systems,Q1,2024-03-31,2024,93.2,disclosed,0001094285-25-000105
+TDY,Digital Imaging,Q2,2024-06-30,2024,739.4,disclosed,0001094285-25-000131
+TDY,Instrumentation,Q2,2024-06-30,2024,333.5,disclosed,0001094285-25-000131
+TDY,Aerospace and Defense Electronics,Q2,2024-06-30,2024,194.4,disclosed,0001094285-25-000131
+TDY,Engineered Systems,Q2,2024-06-30,2024,106.8,disclosed,0001094285-25-000131
+TDY,Digital Imaging,Q3,2024-09-29,2024,768.4,disclosed,0001094285-25-000140
+TDY,Instrumentation,Q3,2024-09-29,2024,349.8,disclosed,0001094285-25-000140
+TDY,Aerospace and Defense Electronics,Q3,2024-09-29,2024,200.2,disclosed,0001094285-25-000140
+TDY,Engineered Systems,Q3,2024-09-29,2024,125.1,disclosed,0001094285-25-000140
+TDY,Digital Imaging,Q4,2024-12-29,2024,822.2,disclosed,0001094285-25-000003
+TDY,Instrumentation,Q4,2024-12-29,2024,368.9,disclosed,0001094285-25-000003
+TDY,Aerospace and Defense Electronics,Q4,2024-12-29,2024,196.5,disclosed,0001094285-25-000003
+TDY,Engineered Systems,Q4,2024-12-29,2024,114.7,disclosed,0001094285-25-000003
+TDY,Digital Imaging,Q1,2025-03-30,2025,757.0,disclosed,0001094285-25-000105
+TDY,Instrumentation,Q1,2025-03-30,2025,343.3,disclosed,0001094285-25-000105
+TDY,Aerospace and Defense Electronics,Q1,2025-03-30,2025,242.5,disclosed,0001094285-25-000105
+TDY,Engineered Systems,Q1,2025-03-30,2025,107.1,disclosed,0001094285-25-000105
+TDY,Digital Imaging,Q2,2025-06-29,2025,771.0,disclosed,0001094285-25-000131
+TDY,Instrumentation,Q2,2025-06-29,2025,367.6,disclosed,0001094285-25-000131
+TDY,Aerospace and Defense Electronics,Q2,2025-06-29,2025,264.8,disclosed,0001094285-25-000131
+TDY,Engineered Systems,Q2,2025-06-29,2025,110.3,disclosed,0001094285-25-000131
+TDY,Digital Imaging,Q3,2025-09-28,2025,785.4,disclosed,0001094285-25-000140
+TDY,Instrumentation,Q3,2025-09-28,2025,363.6,disclosed,0001094285-25-000140
+TDY,Aerospace and Defense Electronics,Q3,2025-09-28,2025,275.5,disclosed,0001094285-25-000140
+TDY,Engineered Systems,Q3,2025-09-28,2025,115.0,disclosed,0001094285-25-000140

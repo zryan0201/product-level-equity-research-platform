@@ -1,0 +1,17 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_usd_m,method,source_accession
+NOW,Subscription,Q1,2024-03-31,2024,2523,disclosed,0001373715-25-000126
+NOW,Professional services and other,Q1,2024-03-31,2024,80,disclosed,0001373715-25-000126
+NOW,Subscription,Q2,2024-06-30,2024,2542,disclosed,0001373715-25-000276
+NOW,Professional services and other,Q2,2024-06-30,2024,85,disclosed,0001373715-25-000276
+NOW,Subscription,Q3,2024-09-30,2024,2715,disclosed,0001373715-25-000309
+NOW,Professional services and other,Q3,2024-09-30,2024,82,disclosed,0001373715-25-000309
+NOW,Subscription,Q4,2024-12-31,2024,2866,disclosed,0001373715-25-000007
+NOW,Professional services and other,Q4,2024-12-31,2024,91,disclosed,0001373715-25-000007
+NOW,Subscription,Q1,2025-03-31,2025,3005,disclosed,0001373715-25-000126
+NOW,Professional services and other,Q1,2025-03-31,2025,83,disclosed,0001373715-25-000126
+NOW,Subscription,Q2,2025-06-30,2025,3113,disclosed,0001373715-25-000276
+NOW,Professional services and other,Q2,2025-06-30,2025,102,disclosed,0001373715-25-000276
+NOW,Subscription,Q3,2025-09-30,2025,3299,disclosed,0001373715-25-000309
+NOW,Professional services and other,Q3,2025-09-30,2025,108,disclosed,0001373715-25-000309
+NOW,Subscription,Q4,2025-12-31,2025,3466,disclosed,0001373715-26-000005
+NOW,Professional services and other,Q4,2025-12-31,2025,102,disclosed,0001373715-26-000005
