@@ -1,0 +1,30 @@
+ticker,period_end,revenue,source_concept,source_accession
+PLXS,2023-12-30,982607000,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax (restated; filer tagged in USD thousands; x1000),0000785786-25-000013
+PLXS,2024-03-30,966900000,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax (restated; filer tagged in USD thousands; x1000),0000785786-25-000024
+PLXS,2024-06-29,960751000,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax (restated; filer tagged in USD thousands; x1000),0000785786-25-000049
+PLXS,2024-09-28,1050569000,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax (Q4 = FY 3960827000 - 9M 2910258 x1000),0000785786-25-000064
+PLXS,2024-12-28,976122000,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax (filer tagged in USD thousands; x1000),0000785786-25-000013
+PLXS,2025-03-29,980170000,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax (filer tagged in USD thousands; x1000),0000785786-25-000024
+PLXS,2025-06-28,1018308000,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax (filer tagged in USD thousands; x1000),0000785786-25-000049
+PLXS,2025-09-27,1058366000,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax (Q4 = FY 4032966000 - 9M 2974600 x1000),0000785786-25-000064
+KOPN,2024-09-28,13319608,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,0001493152-24-044738
+KOPN,2025-09-27,11962425,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,0001493152-25-022035
+KOPN,2025-12-27,8367931,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax (Q4 = FY 39323731 - 9M 30955800),0001493152-26-016338
+WEX,2024-03-31,652700000,us-gaap:Revenues,0001309108-24-000116
+WEX,2024-06-30,673500000,us-gaap:Revenues,0001309108-24-000175
+WEX,2024-09-30,665500000,us-gaap:Revenues,0001309108-24-000201
+WEX,2024-12-31,636500000,us-gaap:Revenues (Q4 = FY 2628100000 - 9M 1991600000),0001309108-25-000017
+WEX,2025-03-31,636600000,us-gaap:Revenues,0001309108-25-000087
+WEX,2025-06-30,659600000,us-gaap:Revenues,0001309108-25-000174
+WEX,2025-09-30,691800000,us-gaap:Revenues,0001309108-25-000190
+WEX,2025-12-31,672900000,us-gaap:Revenues (Q4 = FY 2660800000 - 9M 1987900000),0001309108-26-000010
+WEX,2026-03-31,673800000,us-gaap:Revenues,0001309108-26-000017
+PCTY,2024-09-30,362956000,us-gaap:Revenues,0001591698-24-000277
+PCTY,2024-12-31,376980000,us-gaap:Revenues,0001591698-25-000010
+PCTY,2025-03-31,454548000,us-gaap:Revenues,0001591698-25-000051
+PCTY,2025-09-30,408172000,us-gaap:Revenues,0001591698-25-000113
+PCTY,2025-12-31,416134000,us-gaap:Revenues,0001591698-26-000007
+PCTY,2026-03-31,502286000,us-gaap:Revenues,0001591698-26-000037
+PGY,2025-03-31,289989000,us-gaap:Revenues,0001883085-25-000082
+PGY,2026-03-31,317944000,us-gaap:Revenues,0001883085-26-000031
+VISN,2025-03-31,1112200000,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax (as-reported Q1-2025 basis; later 388.1M value is a 2026 continuing-ops recast),0000950170-25-061257

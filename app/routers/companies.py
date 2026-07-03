@@ -239,7 +239,8 @@ def company_segments(ticker: str, db: sqlite3.Connection = Depends(get_db)):
         # Fall back to the SEC-extracted market/segment quarterly series
         # (segment_market_revenue, USD millions, disclosed or Q4-derived).
         for r in rows_to_dicts(db.execute(
-                """SELECT segment_name, period_end, revenue_usd_m, method
+                """SELECT segment_name, period_end, revenue_usd_m, method,
+                          source_accession
                    FROM segment_market_revenue WHERE ticker = ?
                    ORDER BY segment_name, period_end""",
                 (company["ticker"],)).fetchall()):
@@ -250,7 +251,9 @@ def company_segments(ticker: str, db: sqlite3.Connection = Depends(get_db)):
                 "name": r["segment_name"], "breakdown_type": "market_platform",
                 "unit": "usd_millions", "method": r["method"], "quarterly": []})
             s["quarterly"].append({"period_end": r["period_end"],
-                                   "revenue": r["revenue_usd_m"]})
+                                   "revenue": r["revenue_usd_m"],
+                                   "method": r["method"],
+                                   "source_accession": r["source_accession"]})
     return {"ticker": company["ticker"], "count": len(segs),
             "segments": list(segs.values())}
 
