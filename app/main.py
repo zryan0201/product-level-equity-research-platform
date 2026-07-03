@@ -24,10 +24,16 @@ app = FastAPI(
     ),
 )
 
-# Dev CORS: allow the Flutter web/dev client. Tighten before real deployment.
+# CORS: production frontend + local dev servers only.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "https://product-intel-297.netlify.app",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    # Netlify per-deploy preview URLs like https://<hash>--product-intel-297.netlify.app
+    allow_origin_regex=r"https://[a-z0-9-]+--product-intel-297\.netlify\.app",
     allow_methods=["GET"],
     allow_headers=["*"],
 )
