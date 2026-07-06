@@ -76,11 +76,12 @@ def company_profile(ticker: str, db: sqlite3.Connection = Depends(get_db)):
     # Prefer the finer SEC market-platform breakdown when we've extracted it
     # (e.g. NVDA -> Data Center / Gaming / Pro Viz / Automotive / OEM). TTM of the
     # latest 4 quarters per segment. Falls back to the segment-reporting revenue.
-    market = _market_breakdown(db, t)
+    market, market_basis = _market_breakdown(db, t)
     breakdown_source = "segment_reporting"
     if market and len(market) >= 2:
         revenue = market
-        breakdown_source = "market_platform"
+        breakdown_source = ("market_platform" if market_basis == "ttm"
+                            else "market_platform_latest_quarter")
     tags = rows_to_dicts(db.execute(
         "SELECT kind, tag FROM tags WHERE ticker = ?", (t,)).fetchall())
     counts = db.execute(
@@ -94,18 +95,23 @@ def company_profile(ticker: str, db: sqlite3.Connection = Depends(get_db)):
             "tags": tags, "counts": dict(counts)}
 
 
-def _market_breakdown(db, ticker: str) -> list[dict] | None:
-    """Finer revenue breakdown from segment_market_revenue: TTM (latest 4 quarters)
-    per segment, shaped like revenue_sources so the company page renders it as-is."""
+def _market_breakdown(db, ticker: str) -> tuple[list[dict] | None, str | None]:
+    """Finer revenue breakdown from segment_market_revenue, shaped like
+    revenue_sources so the company page renders it as-is.
+
+    Basis: TTM (latest 4 quarters) when we have them; otherwise the latest
+    disclosed quarter alone (honestly labeled) — sparse filers (new issuers,
+    Q1/Q4-only disclosures) shouldn't lose their SEC breakdown entirely."""
     rows = db.execute(
         """SELECT segment_name, period_end, revenue_usd_m
            FROM segment_market_revenue WHERE ticker = ?""", (ticker,)).fetchall()
     if not rows:
-        return None
+        return None, None
     periods = sorted({r[1] for r in rows}, reverse=True)[:4]
-    if len(periods) < 4:
-        return None
-    pset = set(periods)
+    if len(periods) == 4:
+        basis, pset = "ttm", set(periods)
+    else:
+        basis, pset = "latest_quarter", {periods[0]}
     seg: dict[str, float] = {}
     for name, pe, amt in rows:
         nl = (name or "").lower()
@@ -115,14 +121,15 @@ def _market_breakdown(db, ticker: str) -> list[dict] | None:
             seg[name] = seg.get(name, 0.0) + amt
     total = sum(seg.values())
     if total <= 0 or len(seg) < 2:
-        return None
+        return None, None
     out = []
+    conf = "sec_disclosed_ttm" if basis == "ttm" else "sec_disclosed_latest_quarter"
     for i, (name, amt) in enumerate(sorted(seg.items(), key=lambda x: -x[1])):
         out.append({"id": -(i + 1), "listing_id": None, "name": name,
                     "revenue_text": None, "revenue_usd_millions": round(amt, 1),
                     "percent": round(100.0 * amt / total, 1), "products": None,
-                    "confidence": "sec_disclosed_ttm", "share_of_disclosed_pct": None})
-    return out
+                    "confidence": conf, "share_of_disclosed_pct": None})
+    return out, basis
 
 
 @router.get("/{ticker}/products")
