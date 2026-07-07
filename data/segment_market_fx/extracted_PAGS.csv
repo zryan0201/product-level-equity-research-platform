@@ -1,0 +1,25 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_native_m,currency,method,source_accession
+PAGS,Revenue from transaction activities and other services,Q1-2024,2024-03-31,2024,2369.35,BRL,derived,0002070979-25-000016
+PAGS,Financial income,Q1-2024,2024-03-31,2024,1831.996,BRL,derived,0002070979-25-000016
+PAGS,Other financial income,Q1-2024,2024-03-31,2024,105.079,BRL,derived,0002070979-25-000016
+PAGS,Revenue from transaction activities and other services,Q2-2024,2024-06-30,2024,2311.965,BRL,disclosed,0002070979-25-000016
+PAGS,Financial income,Q2-2024,2024-06-30,2024,2113.085,BRL,disclosed,0002070979-25-000016
+PAGS,Other financial income,Q2-2024,2024-06-30,2024,131.657,BRL,disclosed,0002070979-25-000016
+PAGS,Revenue from transaction activities and other services,Q3-2024,2024-09-30,2024,2259.876,BRL,disclosed,0001554855-25-002007
+PAGS,Financial income,Q3-2024,2024-09-30,2024,2444.778,BRL,disclosed,0001554855-25-002007
+PAGS,Other financial income,Q3-2024,2024-09-30,2024,126.838,BRL,disclosed,0001554855-25-002007
+PAGS,Revenue from transaction activities and other services,Q4-2024,2024-12-31,2024,2242.093,BRL,derived,0001554855-26-000826
+PAGS,Financial income,Q4-2024,2024-12-31,2024,2760.569,BRL,derived,0001554855-26-000826
+PAGS,Other financial income,Q4-2024,2024-12-31,2024,112.348,BRL,derived,0001554855-26-000826
+PAGS,Revenue from transaction activities and other services,Q1-2025,2025-03-31,2025,2013.922,BRL,derived,0002070979-25-000016
+PAGS,Financial income,Q1-2025,2025-03-31,2025,2697.294,BRL,derived,0002070979-25-000016
+PAGS,Other financial income,Q1-2025,2025-03-31,2025,138.94,BRL,derived,0002070979-25-000016
+PAGS,Revenue from transaction activities and other services,Q2-2025,2025-06-30,2025,1988.658,BRL,disclosed,0002070979-25-000016
+PAGS,Financial income,Q2-2025,2025-06-30,2025,2902.268,BRL,disclosed,0002070979-25-000016
+PAGS,Other financial income,Q2-2025,2025-06-30,2025,167.244,BRL,disclosed,0002070979-25-000016
+PAGS,Revenue from transaction activities and other services,Q3-2025,2025-09-30,2025,1992.614,BRL,disclosed,0001554855-25-002007
+PAGS,Financial income,Q3-2025,2025-09-30,2025,2923.233,BRL,disclosed,0001554855-25-002007
+PAGS,Other financial income,Q3-2025,2025-09-30,2025,189.563,BRL,disclosed,0001554855-25-002007
+PAGS,Revenue from transaction activities and other services,Q4-2025,2025-12-31,2025,2163.46,BRL,derived,0001554855-26-000826
+PAGS,Financial income,Q4-2025,2025-12-31,2025,3061.811,BRL,derived,0001554855-26-000826
+PAGS,Other financial income,Q4-2025,2025-12-31,2025,171.505,BRL,derived,0001554855-26-000826

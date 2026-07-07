@@ -7,7 +7,7 @@ INTC,extracted
 AVGO,extracted
 MU,extracted
 TSM,no_disaggregation
-ASML,eur_only_skip
+ASML,extracted_fx
 ORCL,extracted
 CSCO,extracted
 LRCX,extracted
@@ -20,7 +20,7 @@ CRM,extracted
 IBM,extracted
 ANET,extracted
 SNDK,extracted
-SAP,non_usd_skip
+SAP,extracted_fx
 ADI,extracted
 QCOM,extracted
 STX,no_disaggregation
@@ -40,7 +40,7 @@ DELL,extracted
 SHOP,extracted
 GLW,extracted
 CRWD,extracted
-SONY,non_usd_skip
+SONY,extracted_fx
 ADP,extracted
 MPWR,extracted
 CIEN,extracted
@@ -50,10 +50,10 @@ KEYS,extracted
 TEL,extracted
 TER,extracted
 UI,extracted
-NOK,non_usd_skip
+NOK,extracted_fx
 NXPI,extracted
 MSI,extracted
-ASX,non_usd_skip
+ASX,extracted_fx
 LITE,extracted
 CRWV,no_disaggregation
 MCHP,extracted
@@ -61,7 +61,7 @@ ADSK,extracted
 DDOG,no_disaggregation
 SNOW,extracted
 STM,extracted
-INFY,non_usd_skip
+INFY,extracted_fx
 CLS,extracted
 GRMN,extracted
 XYZ,extracted
@@ -103,7 +103,7 @@ AMKR,extracted
 ZS,no_disaggregation
 SNX,no_disaggregation
 NXT,no_disaggregation
-WIT,non_usd_skip
+WIT,extracted_fx
 IOT,extracted
 IONQ,extracted
 BR,extracted
@@ -117,7 +117,7 @@ NVMI,extracted
 CDW,extracted
 LDOS,extracted
 PTC,extracted
-KSPI,non_usd_skip
+KSPI,extracted_fx
 DOCN,no_disaggregation
 SITM,no_disaggregation
 ONTO,extracted
@@ -159,7 +159,7 @@ CGNX,no_disaggregation
 ARW,no_disaggregation
 CAMT,no_disaggregation
 CIFR,no_disaggregation
-YMM,non_usd_skip
+YMM,extracted_fx
 GDS,non_usd_skip
 CHYM,extracted
 YOU,no_disaggregation
@@ -211,7 +211,7 @@ ENPH,no_disaggregation
 NOVT,extracted
 NAVN,extracted
 OLED,extracted
-KC,non_usd_skip
+KC,extracted_fx
 POWI,no_disaggregation
 ACLS,extracted
 GTLB,extracted
@@ -233,8 +233,8 @@ OSIS,extracted
 IPGP,extracted
 BULL,extracted
 SAIC,extracted
-SRAD,non_usd_skip
-LPL,non_usd_skip
+SRAD,extracted_fx
+LPL,extracted_fx
 XNDU,non_usd_skip
 NVTS,no_disaggregation
 DLO,no_disaggregation
@@ -273,7 +273,7 @@ VECO,extracted
 AEHR,extracted
 CALX,no_disaggregation
 BTDR,no_disaggregation
-PAGS,non_usd_skip
+PAGS,extracted_fx
 GRND,extracted
 NN,extracted
 PTRN,extracted

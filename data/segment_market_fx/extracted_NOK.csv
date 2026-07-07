@@ -1,0 +1,41 @@
+ticker,segment_name,fiscal_period,period_end,fiscal_year,revenue_native_m,currency,method,source_accession
+NOK,Network Infrastructure,Q1,2024-03-31,2024,1439,EUR,disclosed,0001104659-25-038218
+NOK,Mobile Networks,Q1,2024-03-31,2024,1682,EUR,disclosed,0001104659-25-038218
+NOK,Cloud and Network Services,Q1,2024-03-31,2024,546,EUR,disclosed,0001104659-25-038218
+NOK,Nokia Technologies,Q1,2024-03-31,2024,757,EUR,disclosed,0001104659-25-038218
+NOK,Group Common and Other,Q1,2024-03-31,2024,23,EUR,disclosed,0001104659-25-038218
+NOK,Network Infrastructure,Q2,2024-06-30,2024,1522,EUR,disclosed,0001104659-25-070159
+NOK,Mobile Networks,Q2,2024-06-30,2024,2078,EUR,disclosed,0001104659-25-070159
+NOK,Cloud and Network Services,Q2,2024-06-30,2024,507,EUR,disclosed,0001104659-25-070159
+NOK,Nokia Technologies,Q2,2024-06-30,2024,356,EUR,disclosed,0001104659-25-070159
+NOK,Group Common and Other,Q2,2024-06-30,2024,4,EUR,disclosed,0001104659-25-070159
+NOK,Network Infrastructure,Q3,2024-09-30,2024,1525,EUR,disclosed,0001104659-25-101680
+NOK,Mobile Networks,Q3,2024-09-30,2024,1854,EUR,disclosed,0001104659-25-101680
+NOK,Cloud and Network Services,Q3,2024-09-30,2024,595,EUR,disclosed,0001104659-25-101680
+NOK,Nokia Technologies,Q3,2024-09-30,2024,352,EUR,disclosed,0001104659-25-101680
+NOK,Group Common and Other,Q3,2024-09-30,2024,3,EUR,disclosed,0001104659-25-101680
+NOK,Network Infrastructure,Q4,2024-12-31,2024,2031,EUR,disclosed,0001104659-26-007608
+NOK,Mobile Networks,Q4,2024-12-31,2024,2545,EUR,disclosed,0001104659-26-007608
+NOK,Cloud and Network Services,Q4,2024-12-31,2024,940,EUR,disclosed,0001104659-26-007608
+NOK,Nokia Technologies,Q4,2024-12-31,2024,463,EUR,disclosed,0001104659-26-007608
+NOK,Group Common and Other,Q4,2024-12-31,2024,6,EUR,disclosed,0001104659-26-007608
+NOK,Network Infrastructure,Q1,2025-03-31,2025,1722,EUR,disclosed,0001104659-25-038218
+NOK,Mobile Networks,Q1,2025-03-31,2025,1729,EUR,disclosed,0001104659-25-038218
+NOK,Cloud and Network Services,Q1,2025-03-31,2025,567,EUR,disclosed,0001104659-25-038218
+NOK,Nokia Technologies,Q1,2025-03-31,2025,369,EUR,disclosed,0001104659-25-038218
+NOK,Group Common and Other,Q1,2025-03-31,2025,4,EUR,disclosed,0001104659-25-038218
+NOK,Network Infrastructure,Q2,2025-06-30,2025,1904,EUR,disclosed,0001104659-25-070159
+NOK,Mobile Networks,Q2,2025-06-30,2025,1732,EUR,disclosed,0001104659-25-070159
+NOK,Cloud and Network Services,Q2,2025-06-30,2025,557,EUR,disclosed,0001104659-25-070159
+NOK,Nokia Technologies,Q2,2025-06-30,2025,357,EUR,disclosed,0001104659-25-070159
+NOK,Group Common and Other,Q2,2025-06-30,2025,3,EUR,disclosed,0001104659-25-070159
+NOK,Network Infrastructure,Q3,2025-09-30,2025,1953,EUR,disclosed,0001104659-25-101680
+NOK,Mobile Networks,Q3,2025-09-30,2025,1842,EUR,disclosed,0001104659-25-101680
+NOK,Cloud and Network Services,Q3,2025-09-30,2025,645,EUR,disclosed,0001104659-25-101680
+NOK,Nokia Technologies,Q3,2025-09-30,2025,391,EUR,disclosed,0001104659-25-101680
+NOK,Group Common and Other,Q3,2025-09-30,2025,4,EUR,disclosed,0001104659-25-101680
+NOK,Network Infrastructure,Q4,2025-12-31,2025,2407,EUR,disclosed,0001104659-26-007608
+NOK,Mobile Networks,Q4,2025-12-31,2025,2502,EUR,disclosed,0001104659-26-007608
+NOK,Cloud and Network Services,Q4,2025-12-31,2025,837,EUR,disclosed,0001104659-26-007608
+NOK,Nokia Technologies,Q4,2025-12-31,2025,384,EUR,disclosed,0001104659-26-007608
+NOK,Group Common and Other,Q4,2025-12-31,2025,6,EUR,disclosed,0001104659-26-007608

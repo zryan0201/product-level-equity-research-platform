@@ -76,12 +76,14 @@ def company_profile(ticker: str, db: sqlite3.Connection = Depends(get_db)):
     # Prefer the finer SEC market-platform breakdown when we've extracted it
     # (e.g. NVDA -> Data Center / Gaming / Pro Viz / Automotive / OEM). TTM of the
     # latest 4 quarters per segment. Falls back to the segment-reporting revenue.
-    market, market_basis = _market_breakdown(db, t)
+    market, market_basis, market_currency = _market_breakdown(db, t)
     breakdown_source = "segment_reporting"
+    breakdown_currency = "USD"
     if market and len(market) >= 2:
         revenue = market
         breakdown_source = ("market_platform" if market_basis == "ttm"
                             else "market_platform_latest_quarter")
+        breakdown_currency = market_currency or "USD"
     tags = rows_to_dicts(db.execute(
         "SELECT kind, tag FROM tags WHERE ticker = ?", (t,)).fetchall())
     counts = db.execute(
@@ -92,6 +94,7 @@ def company_profile(ticker: str, db: sqlite3.Connection = Depends(get_db)):
         (t, t, t)).fetchone()
     return {"company": company, "listings": listings, "revenue_sources": revenue,
             "canonical_listing_id": canonical, "revenue_breakdown_source": breakdown_source,
+            "revenue_breakdown_currency": breakdown_currency,
             "tags": tags, "counts": dict(counts)}
 
 
@@ -103,17 +106,18 @@ def _market_breakdown(db, ticker: str) -> tuple[list[dict] | None, str | None]:
     disclosed quarter alone (honestly labeled) — sparse filers (new issuers,
     Q1/Q4-only disclosures) shouldn't lose their SEC breakdown entirely."""
     rows = db.execute(
-        """SELECT segment_name, period_end, revenue_usd_m
+        """SELECT segment_name, period_end, revenue_usd_m, currency
            FROM segment_market_revenue WHERE ticker = ?""", (ticker,)).fetchall()
     if not rows:
-        return None, None
+        return None, None, None
+    currency = next((r[3] for r in rows if r[3]), "USD")
     periods = sorted({r[1] for r in rows}, reverse=True)[:4]
     if len(periods) == 4:
         basis, pset = "ttm", set(periods)
     else:
         basis, pset = "latest_quarter", {periods[0]}
     seg: dict[str, float] = {}
-    for name, pe, amt in rows:
+    for name, pe, amt, _cur in rows:
         nl = (name or "").lower()
         if "elimin" in nl or "intersegment" in nl or "reconcil" in nl:
             continue  # reconciling lines aren't displayable revenue segments
@@ -121,15 +125,17 @@ def _market_breakdown(db, ticker: str) -> tuple[list[dict] | None, str | None]:
             seg[name] = seg.get(name, 0.0) + amt
     total = sum(seg.values())
     if total <= 0 or len(seg) < 2:
-        return None, None
+        return None, None, None
     out = []
-    conf = "sec_disclosed_ttm" if basis == "ttm" else "sec_disclosed_latest_quarter"
+    fx = currency != "USD"
+    conf = ("sec_disclosed_fx_converted" if fx else
+            "sec_disclosed_ttm" if basis == "ttm" else "sec_disclosed_latest_quarter")
     for i, (name, amt) in enumerate(sorted(seg.items(), key=lambda x: -x[1])):
         out.append({"id": -(i + 1), "listing_id": None, "name": name,
                     "revenue_text": None, "revenue_usd_millions": round(amt, 1),
                     "percent": round(100.0 * amt / total, 1), "products": None,
                     "confidence": conf, "share_of_disclosed_pct": None})
-    return out, basis
+    return out, basis, currency
 
 
 @router.get("/{ticker}/products")
@@ -247,7 +253,7 @@ def company_segments(ticker: str, db: sqlite3.Connection = Depends(get_db)):
         # (segment_market_revenue, USD millions, disclosed or Q4-derived).
         for r in rows_to_dicts(db.execute(
                 """SELECT segment_name, period_end, revenue_usd_m, method,
-                          source_accession
+                          source_accession, currency, revenue_native_m, fx_rate
                    FROM segment_market_revenue WHERE ticker = ?
                    ORDER BY segment_name, period_end""",
                 (company["ticker"],)).fetchall()):
@@ -256,11 +262,15 @@ def company_segments(ticker: str, db: sqlite3.Connection = Depends(get_db)):
                 continue
             s = segs.setdefault(r["segment_name"], {
                 "name": r["segment_name"], "breakdown_type": "market_platform",
-                "unit": "usd_millions", "method": r["method"], "quarterly": []})
-            s["quarterly"].append({"period_end": r["period_end"],
-                                   "revenue": r["revenue_usd_m"],
-                                   "method": r["method"],
-                                   "source_accession": r["source_accession"]})
+                "unit": "usd_millions", "method": r["method"],
+                "currency": r["currency"] or "USD", "quarterly": []})
+            pt = {"period_end": r["period_end"], "revenue": r["revenue_usd_m"],
+                  "method": r["method"], "source_accession": r["source_accession"]}
+            if (r["currency"] or "USD") != "USD":
+                pt["revenue_native_m"] = r["revenue_native_m"]
+                pt["currency"] = r["currency"]
+                pt["fx_rate"] = r["fx_rate"]
+            s["quarterly"].append(pt)
     return {"ticker": company["ticker"], "count": len(segs),
             "segments": list(segs.values())}
 
