@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "release_id": "revenue-dcda4b4e6c5648d67306",
+  "file": "revenue-dcda4b4e6c5648d67306.json",
+  "sha256": "0ffa1d4b0bbe45833d5f339c4c228c91334718bbdf1039863a4bd00ef66eb115",
+  "built_at": "2026-09-23T19:19:44.988700+00:00",
+  "summary": {
+    "release_id": "revenue-dcda4b4e6c5648d67306",
+    "company_count": 768,
+    "status_counts": {
+      "broader_revenue_only": 476,
+      "named_revenue_available": 19,
+      "no_verified_revenue_evidence": 273
+    },
+    "named_revenue_observations": 189,
+    "named_revenue_companies": 19,
+    "derived_revenue_observations": 3,
+    "derived_revenue_companies": 1,
+    "validated_context_observations": 2325,
+    "context_rejections": 622,
+    "verified_products": 981,
+    "paid_api_calls": 0,
+    "database_modified": false,
+    "source_replay_complete": true,
+    "serving_schema": 1,
+    "interpretation": "Company coverage is not SKU revenue coverage"
+  }
+}

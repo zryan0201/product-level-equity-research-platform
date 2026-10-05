@@ -5,6 +5,7 @@ import sqlite3
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.db import get_db, rows_to_dicts
+from app import offering_store
 
 router = APIRouter(prefix="/companies", tags=["companies"])
 
@@ -92,10 +93,17 @@ def company_profile(ticker: str, db: sqlite3.Connection = Depends(get_db)):
              (SELECT COUNT(*) FROM peers WHERE ticker = ?) AS peers,
              (SELECT COUNT(*) FROM product_matches WHERE ticker = ?) AS product_matches""",
         (t, t, t)).fetchone()
+    counts=dict(counts)
+    curated=offering_store.profile_for(t)
+    if offering_store.replace_catalog(curated):
+        counts.update(products=len(curated["offerings"]),peers=0,product_matches=0)
+    elif curated:
+        existing=rows_to_dicts(db.execute("SELECT name FROM products WHERE ticker = ?", (t,)).fetchall())
+        counts["products"]+=len(offering_store.merge_products(existing, offering_store.product_rows(curated), curated))-len(existing)
     return {"company": company, "listings": listings, "revenue_sources": revenue,
             "canonical_listing_id": canonical, "revenue_breakdown_source": breakdown_source,
             "revenue_breakdown_currency": breakdown_currency,
-            "tags": tags, "counts": dict(counts)}
+            "tags": tags, "counts": counts}
 
 
 def _market_breakdown(db, ticker: str) -> tuple[list[dict] | None, str | None]:
@@ -154,6 +162,16 @@ def company_products(
     Deduplicated by product name across cross-lane listings.
     """
     company = _company_or_404(db, ticker)
+    curated = offering_store.profile_for(company["ticker"])
+    if offering_store.replace_catalog(curated):
+        products = offering_store.product_rows(curated)
+        if not entities_only:
+            products = list(products)
+        if granularity:
+            products = [p for p in products if p["granularity"] == granularity]
+        if name_class:
+            products = [p for p in products if p["name_class"] == name_class]
+        return {"ticker":company["ticker"],"count":len(products),"products":products}
     sql = """SELECT p.name, p.name_class, p.granularity, p.is_entity, p.source,
                     MAX(p.description) AS description,
                     GROUP_CONCAT(DISTINCT l.product_lane_label) AS lanes
@@ -174,6 +192,11 @@ def company_products(
                  WHEN 'named_product_line' THEN 1
                  WHEN 'product_category' THEN 2 ELSE 3 END, p.name"""
     products = rows_to_dicts(db.execute(sql, params).fetchall())
+    if curated:
+        additions = [p for p in offering_store.product_rows(curated)
+                     if (not granularity or p["granularity"] == granularity)
+                     and (not name_class or p["name_class"] == name_class)]
+        products = offering_store.merge_products(products, additions, curated)
     return {"ticker": company["ticker"], "count": len(products), "products": products}
 
 
@@ -185,6 +208,9 @@ def company_peers(
 ):
     """Peer companies; human-validated rows carry analyst notes."""
     company = _company_or_404(db, ticker)
+    if offering_store.quarantine_legacy(offering_store.profile_for(company["ticker"])):
+        return {"ticker":company["ticker"],"count":0,"peers":[],
+                "status":"legacy_candidates_quarantined_use_offering_functional_comparables"}
     sql = """SELECT p.peer_ticker, p.tier, p.score, p.method, p.source, p.note,
                     c.name AS peer_name, c.market_cap_usd, c.quality_score
              FROM peers p LEFT JOIN companies c ON c.ticker = p.peer_ticker
@@ -209,6 +235,9 @@ def company_comparables(
 ):
     """Product-to-product comparable matches across companies."""
     company = _company_or_404(db, ticker)
+    if offering_store.quarantine_legacy(offering_store.profile_for(company["ticker"])):
+        return {"ticker":company["ticker"],"count":0,"matches":[],
+                "status":"legacy_candidates_quarantined_use_offering_functional_comparables"}
     sql = """SELECT m.level, m.anchor_product, m.peer_ticker, m.peer_product,
                     m.score, m.confidence, m.tier, m.description, c.name AS peer_name,
                     c.market_cap_usd AS peer_market_cap,
@@ -284,6 +313,9 @@ def company_insight(ticker: str, db: sqlite3.Connection = Depends(get_db)):
     import json as _json
 
     company = _company_or_404(db, ticker)
+    curated = offering_store.profile_for(company["ticker"])
+    if curated:
+        return offering_store.insight(curated)
     row = db.execute("SELECT * FROM insights WHERE ticker = ?",
                      (company["ticker"],)).fetchone()
     if not row:
@@ -292,6 +324,35 @@ def company_insight(ticker: str, db: sqlite3.Connection = Depends(get_db)):
     r["bullets"] = _json.loads(r["bullets"] or "[]")
     r["caveats"] = _json.loads(r["caveats"] or "[]")
     return r
+
+
+@router.get("/{ticker}/offerings")
+def company_offerings(ticker: str, db: sqlite3.Connection = Depends(get_db)):
+    company = _company_or_404(db,ticker)
+    try:
+        profiles,release=offering_store.snapshot()
+    except (OSError,ValueError,KeyError,TypeError):
+        raise HTTPException(503,"Offering evidence is temporarily unavailable") from None
+    profile=profiles.get(company["ticker"])
+    if profile is None:return {"ticker":company["ticker"],"status":"not_curated","offerings":[]}
+    return {**profile,"status":"available","release":release}
+
+
+@router.get("/{ticker}/filing-highlights")
+def company_filing_highlights(ticker: str, db: sqlite3.Connection = Depends(get_db)):
+    from app import filing_highlights, revenue_store
+    company = _company_or_404(db, ticker)
+    try:
+        body, release = revenue_store.snapshot()
+        profiles, offering_release = offering_store.snapshot()
+        source = body["companies"].get(company["ticker"])
+        if source is None:
+            source = {"ticker": company["ticker"], "company_name": company["name"],
+                      "named_scopes": [], "reported_context": [], "verified_product_count": 0}
+        return filing_highlights.build(source, profiles.get(company["ticker"]),
+                                       release={"revenue": release, "offerings": offering_release})
+    except (OSError, ValueError, KeyError, TypeError):
+        raise HTTPException(503, "Filing highlight evidence is temporarily unavailable") from None
 
 
 @router.get("/{ticker}/evidence")

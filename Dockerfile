@@ -23,6 +23,9 @@ RUN pip install --no-cache-dir -r requirements-serve.txt
 # App code + the prebuilt database snapshot
 COPY app/ ./app/
 COPY product_intel.db ./product_intel.db
+COPY data/product_revenue/ ./data/product_revenue/
+COPY data/offering_profiles/ ./data/offering_profiles/
+COPY data/company_information/ ./data/company_information/
 
 EXPOSE 8000
 

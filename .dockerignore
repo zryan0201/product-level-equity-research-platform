@@ -3,7 +3,13 @@
 
 # ETL + raw data + caches (used only to rebuild the DB offline)
 etl/
-data/
+data/*
+!data/product_revenue/
+!data/product_revenue/**
+!data/offering_profiles/
+!data/offering_profiles/**
+!data/company_information/
+!data/company_information/**
 reports/
 
 # Tests & dev

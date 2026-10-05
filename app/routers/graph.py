@@ -18,6 +18,7 @@ import sqlite3
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.db import get_db
+from app.offering_store import optional_profiles, quarantine_legacy
 
 router = APIRouter(tags=["graph"])
 
@@ -115,7 +116,10 @@ def galaxy_graph(
     max_edges: int = Query(400, ge=10, le=2000),
     db: sqlite3.Connection = Depends(get_db),
 ):
-    edges = [e for e in _all_edges(db) if e["strength"] >= min_strength]
+    curated={t for t,p in optional_profiles().items() if quarantine_legacy(p)}
+    # Reviewed function-level relationships have no calibrated graph strength.
+    edges = [e for e in _all_edges(db) if e["strength"] >= min_strength
+             and e["source"] not in curated and e["target"] not in curated]
     force_nodes: set[str] = set()  # nodes to include even if they have no kept edge
 
     if ticker:
@@ -163,4 +167,5 @@ def galaxy_graph(
                 "node_size_hint": "market_cap_usd",
                 "node_color_hint": "primary_subsector_code",
                 "node_halo_hint": "revenue_yoy_pct (growth layer, where covered)",
+                "offering_profile_policy": "Legacy scored edges for curated offering profiles are quarantined; function-level comparisons remain on company pages.",
             }}

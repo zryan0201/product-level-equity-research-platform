@@ -5,6 +5,7 @@ import sqlite3
 from fastapi import APIRouter, Depends, Query
 
 from app.db import get_db, rows_to_dicts
+from app.offering_store import optional_profiles, replace_catalog
 
 router = APIRouter(tags=["search"])
 
@@ -48,13 +49,28 @@ def search(
     except sqlite3.OperationalError:
         results = []
 
+    profiles=optional_profiles()
+    results=[r for r in results if not (r["kind"]=="product" and replace_catalog(profiles.get(r["ticker"])))]
+    if kind != "company":
+        terms=q.casefold().split()
+        for ticker,profile in profiles.items():
+            for product in profile["offerings"]:
+                search_text=" ".join([ticker,profile["company_name"],product["name"],*product["aliases"]]).casefold()
+                if terms and all(term in search_text for term in terms) and not any(
+                    r["kind"]=="product" and r["ticker"]==ticker and r["name"].casefold()==product["name"].casefold() for r in results):
+                    results.append({"kind":"product","ticker":ticker,"name":product["name"],"name_class":"named_product_line",
+                        "company_name":profile["company_name"],"primary_subsector_code":profile["subsector_code"],"subsector_label":profile["subsector_label"],
+                        "quality_score":None,"rank":-90 if q.casefold() in [product["name"].casefold(),ticker.casefold()] else -1})
+        results=sorted(results,key=lambda r:r["rank"])
+
     # exact-ticker fallback/boost
     exact = db.execute(
         "SELECT 'company' AS kind, ticker, name, 'company' AS name_class, "
         "name AS company_name, primary_subsector_code, NULL AS subsector_label, "
         "quality_score, -100 AS rank "
         "FROM companies WHERE ticker = ?", (q.upper(),)).fetchone()
-    if exact and not any(r["ticker"] == exact["ticker"] and r["kind"] == "company"
+    if kind != "product" and exact and not any(r["ticker"] == exact["ticker"] and r["kind"] == "company"
                          for r in results):
         results.insert(0, dict(exact))
+    results=results[:limit]
     return {"query": q, "count": len(results), "results": results}

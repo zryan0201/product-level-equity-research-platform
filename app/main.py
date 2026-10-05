@@ -12,7 +12,7 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.db import DB_PATH, get_db
-from app.routers import companies, graph, growth, search, subsectors
+from app.routers import companies, graph, growth, search, subsectors, product_revenue, company_information
 
 app = FastAPI(
     title="Product-Level Equity Intelligence API",
@@ -33,7 +33,7 @@ app.add_middleware(
         "http://127.0.0.1:5173",
     ],
     # Netlify per-deploy preview URLs like https://<hash>--product-intel-297.netlify.app
-    allow_origin_regex=r"https://[a-z0-9-]+--product-intel-297\.netlify\.app",
+    allow_origin_regex=r"https://[a-z0-9-]+--product-intel-297\.netlify\.app|http://(?:localhost|127\.0\.0\.1):51\d\d",
     allow_methods=["GET"],
     allow_headers=["*"],
 )
@@ -43,6 +43,8 @@ app.include_router(companies.router)
 app.include_router(subsectors.router)
 app.include_router(graph.router)
 app.include_router(growth.router)
+app.include_router(product_revenue.router)
+app.include_router(company_information.router)
 
 
 @app.get("/health", tags=["meta"])
