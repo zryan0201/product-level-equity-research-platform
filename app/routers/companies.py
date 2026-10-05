@@ -53,6 +53,25 @@ def _company_or_404(db, ticker: str) -> dict:
     return dict(row)
 
 
+@router.get("/{ticker}/comparison-library")
+def company_comparison_library(ticker: str, db: sqlite3.Connection = Depends(get_db)):
+    from app import company_information_store
+    from app.comparison_library import build_library
+
+    company = _company_or_404(db, ticker)
+    try:
+        profiles, release = offering_store.snapshot()
+        if not release:
+            raise ValueError("Missing comparison serving policy")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise HTTPException(503, "Comparison policy unavailable; legacy status cannot be safely resolved") from exc
+    information, info_release = company_information_store.optional_snapshot()
+    return build_library(db, company["ticker"], profiles.get(company["ticker"]),
+        information["companies"].get(company["ticker"]) if information else None,
+        {"offering_profiles": release, "company_information": info_release},
+        [] if information else ["machine_identity_evidence"])
+
+
 @router.get("/{ticker}")
 def company_profile(ticker: str, db: sqlite3.Connection = Depends(get_db)):
     """Full profile: company + lanes + revenue sources + tags. Backs the company page."""
