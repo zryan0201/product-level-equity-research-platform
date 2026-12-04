@@ -1,0 +1,10 @@
+base_scores:
+  direct_reported: 0.95
+  official_segment_allocated: 0.75
+  segment_allocated: 0.70
+  market_share_x_market_size: 0.65
+  unit_x_asp: 0.65
+  customer_contract_based: 0.60
+  backlog_based: 0.55
+  textual_prior_only: 0.25
+  insufficient_evidence: 0.10

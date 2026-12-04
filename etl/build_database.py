@@ -7,7 +7,9 @@ Usage (from app_backend/):
 import argparse
 import json
 import sqlite3
+from contextlib import closing
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pandas as pd
 
@@ -316,13 +318,25 @@ def build_search_index(cur):
 
 
 def build(release_dir: Path, out_path: Path):
+    """Publish a new serving database only after the entire rebuild succeeds."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".product-intel-build-", dir=out_path.parent) as staging:
+        candidate = Path(staging) / out_path.name
+        build_snapshot(release_dir, candidate)
+        with closing(sqlite3.connect(candidate)) as con:
+            integrity = con.execute("PRAGMA integrity_check").fetchone()
+            if integrity != ("ok",):
+                raise ValueError(f"Invalid serving snapshot: {integrity}")
+        candidate.replace(out_path)
+    print(f"\nPublished -> {out_path}")
+
+
+def build_snapshot(release_dir: Path, out_path: Path):
     # keep_default_na=False: Nano Labs' ticker 'NA' must not become NaN
     df = pd.read_csv(release_dir / WIDE_CSV, dtype=str, keep_default_na=False)
     df = df.replace("", float("nan"))  # NaN binds as NULL in sqlite
     print(f"Loaded {len(df)} rows x {len(df.columns)} cols")
 
-    if out_path.exists():
-        out_path.unlink()
     con = sqlite3.connect(out_path)
     con.executescript((Path(__file__).parent / "schema.sql").read_text())
     try:
@@ -377,8 +391,17 @@ def build(release_dir: Path, out_path: Path):
     from etl.insight_engine import generate_all
     print(f"Insights generated: {generate_all(out_path)}")
 
-    from etl.build_growth import build as build_growth
-    print(f"Growth layer: {build_growth(out_path)}")
+    from etl.build_growth import FORECAST_DIR, FORECAST_RELEASE, build as build_growth
+    technology_dir = release_dir.parent.parent
+    forecast_dir = (
+        technology_dir / FORECAST_RELEASE
+        if release_dir.parent.name == "outputs" and technology_dir.name == "technology"
+        else FORECAST_DIR
+    )
+    growth_result = build_growth(out_path, forecast_dir=forecast_dir)
+    if growth_result.get("status") == "skipped":
+        raise FileNotFoundError(f"Cannot publish a complete database: {growth_result['reason']}")
+    print(f"Growth layer: {growth_result}")
 
     from etl.apply_revenue_corrections import apply as apply_revenue_corrections
     print(f"Revenue corrections: {apply_revenue_corrections(out_path)}")
@@ -391,7 +414,6 @@ def build(release_dir: Path, out_path: Path):
 
     from etl.build_segment_market import build as build_segment_market
     print(f"Segment market: {build_segment_market(out_path)}")
-    print(f"\nDone -> {out_path}")
 
 
 if __name__ == "__main__":

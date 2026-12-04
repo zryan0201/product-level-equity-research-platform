@@ -1,0 +1,23 @@
+{
+  "version": "specific_revenue_scopes_v1",
+  "note": "Explicit name/grain rules, not numeric overrides. Revenue values must be extracted from official evidence. A family value never becomes a child SKU value.",
+  "scopes": [
+    {"ticker":"AAPL","scope_id":"AAPL:iphone","product_name":"iPhone","granularity":"product_family","aliases":["iPhone","I Phone"]},
+    {"ticker":"AAPL","scope_id":"AAPL:ipad","product_name":"iPad","granularity":"product_family","aliases":["iPad","I Pad"]},
+    {"ticker":"AAPL","scope_id":"AAPL:mac","product_name":"Mac","granularity":"product_family","aliases":["Mac"]},
+    {"ticker":"INTU","scope_id":"INTU:quickbooks_online_accounting","product_name":"QuickBooks Online Accounting","granularity":"product_family","aliases":["Quick Books Online Accounting","QuickBooks Online Accounting"]},
+    {"ticker":"INTU","scope_id":"INTU:quickbooks_desktop_accounting","product_name":"QuickBooks Desktop Accounting","granularity":"product_family","aliases":["Quick Books Desktop Accounting","QuickBooks Desktop Accounting"]},
+    {"ticker":"MSFT","scope_id":"MSFT:dynamics","product_name":"Dynamics products and cloud services","granularity":"branded_service_suite","aliases":["Dynamics Products And Cloud Services"]},
+    {"ticker":"MSFT","scope_id":"MSFT:m365_commercial","product_name":"Microsoft 365 Commercial products and cloud services","granularity":"branded_service_suite","aliases":["Microsoft Three Six Five Commercial Products And Cloud Services","Microsoft 365 Commercial Products And Cloud Services"]},
+    {"ticker":"MSFT","scope_id":"MSFT:m365_consumer","product_name":"Microsoft 365 Consumer products and cloud services","granularity":"branded_service_suite","aliases":["Microsoft Three Six Five Consumer Products And Cloud Services","Microsoft 365 Consumer Products And Cloud Services"]},
+    {"ticker":"CRM","scope_id":"CRM:agentforce_sales","product_name":"Agentforce Sales","granularity":"product_family","aliases":["Agentforce Sales"]},
+    {"ticker":"CRM","scope_id":"CRM:agentforce_service","product_name":"Agentforce Service","granularity":"product_family","aliases":["Agentforce Service"]},
+    {"ticker":"CRM","scope_id":"CRM:agentforce_marketing_commerce","product_name":"Agentforce Marketing and Agentforce Commerce","granularity":"bundled_portfolio","aliases":["Agentforce Marketing And Agentforce Commerce"]},
+    {"ticker":"CRM","scope_id":"CRM:agentforce_integration_analytics","product_name":"Agentforce Integration and Agentforce Analytics","granularity":"bundled_portfolio","aliases":["Agentforce Integration And Agentforce Analytics"]},
+    {"ticker":"CRM","scope_id":"CRM:agentforce_platform_slack_other","product_name":"Agentforce 360 Platform, Slack and Other","granularity":"bundled_portfolio","aliases":["Agentforce360 Platform Slack And Other"]},
+    {"ticker":"AMD","scope_id":"AMD:instinct","product_name":"AMD Instinct","granularity":"product_family","aliases":["AMD Instinct","Instinct"],"narrative_aliases":["AMD Instinct accelerator","AMD Instinct"]},
+    {"ticker":"AMD","scope_id":"AMD:mi308","product_name":"AMD Instinct MI308","granularity":"specific_model","aliases":["AMD Instinct MI308","MI308"],"narrative_aliases":["AMD Instinct MI308","MI308"],"parent_scope_id":"AMD:instinct"},
+    {"ticker":"NVDA","scope_id":"NVDA:blackwell","product_name":"NVIDIA Blackwell","granularity":"platform_family","aliases":["Blackwell","Blackwell Architecture","NVIDIA Blackwell Platform"],"narrative_aliases":["Blackwell architecture","Blackwell"]},
+    {"ticker":"NVDA","scope_id":"NVDA:h20","product_name":"NVIDIA H20","granularity":"specific_model","aliases":["H20","NVIDIA H20"],"narrative_aliases":["H20"]}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "note":"Issuer-specific named reporting scopes checked against cached original filings. No numeric values supplied. Suites and related revenue remain broader than any individual SKU.",
+  "scopes":[
+    {"ticker":"CIEN","scope_id":"CIEN:blue_planet_suite","product_name":"Blue Planet Automation Software and Services","granularity":"branded_service_suite","aliases":["Blue Planet Automation Softwareand Services"],"scope_note":"Software and associated services combined. Not revenue of an individual Blue Planet application."},
+    {"ticker":"MDB","scope_id":"MDB:atlas_related","product_name":"MongoDB Atlas-related","granularity":"bundled_portfolio","aliases":["Mongo DB Atlas Related"],"scope_note":"Issuer-disclosed Atlas-related subscription category. Does not isolate any Atlas tier or standalone SKU."},
+    {"ticker":"DUOL","scope_id":"DUOL:english_test","product_name":"Duolingo English Test","granularity":"branded_service_suite","aliases":["English Test","Duolingo English Test"]},
+    {"ticker":"CHYM","scope_id":"CHYM:mypay","product_name":"MyPay","granularity":"branded_service_suite","aliases":["My Pay","MyPay"],"scope_note":"MyPay revenue as reported; not loan origination volume or earned-wage advance principal."},
+    {"ticker":"BLND","scope_id":"BLND:mortgage_suite","product_name":"Blend Mortgage Suite","granularity":"branded_service_suite","aliases":["Mortgage Suite"],"scope_note":"Named software suite, not any individual lending application."},
+    {"ticker":"BLND","scope_id":"BLND:consumer_banking_suite","product_name":"Blend Consumer Banking Suite","granularity":"branded_service_suite","aliases":["Consumer Banking Suite"]}
+  ]
+}

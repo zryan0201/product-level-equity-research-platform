@@ -1,0 +1,451 @@
+{
+  "catalog_scope": "Selected important offerings, not an exhaustive company catalog.",
+  "changes": [],
+  "commercial_models": [
+    {
+      "id": "hardware",
+      "monetization": "Sales of GPUs, systems and networking products.",
+      "name": "Hardware sales",
+      "offering_type": "hardware",
+      "recognition": "Company revenue policy is not a per-model shipment or realized-price schedule.",
+      "source_id": "annual"
+    },
+    {
+      "id": "software",
+      "monetization": "Commercial production software and support arrangements.",
+      "name": "Enterprise software and support",
+      "offering_type": "software_service",
+      "recognition": "No standalone AI Enterprise revenue split is established by this selection.",
+      "source_id": "enterprise"
+    }
+  ],
+  "company_name": "NVIDIA Corporation",
+  "comparables": [
+    {
+      "anchor_component": "GB200 Grace Blackwell Superchip",
+      "anchor_id": "NVDA:blackwell_platform",
+      "basis": "Analyst inference from both vendors' official capability descriptions, not proof of customer substitution.",
+      "difference": "The NVIDIA reference is a CPU/GPU building block; MI350X is a GPU accelerator. Different system boundaries and software stacks prevent a drop-in equivalence claim.",
+      "overlap": "Accelerated AI and high-performance computing workloads.",
+      "peer_company": "AMD",
+      "peer_product": "Instinct MI350X",
+      "peer_ticker": "AMD",
+      "relationship": "partial_functional_overlap",
+      "similarity_score": null,
+      "source_ids": [
+        "gb200",
+        "amd"
+      ],
+      "substitutability": "Not validated"
+    }
+  ],
+  "ecosystem_relationships": [],
+  "filing_extraction": {
+    "cik": "1045810",
+    "concept": "us-gaap:Revenues",
+    "mode": "explicit_scopes",
+    "scopes": [
+      {
+        "dimension": "company",
+        "dimensions": [
+          {}
+        ],
+        "id": "NVDA:total",
+        "name": "Total revenue"
+      },
+      {
+        "dimension": "segment",
+        "dimensions": [
+          {
+            "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+            "us-gaap:StatementBusinessSegmentsAxis": "nvda:ComputeAndNetworkingSegmentMember"
+          },
+          {
+            "us-gaap:StatementBusinessSegmentsAxis": "nvda:ComputeAndNetworkingSegmentMember"
+          }
+        ],
+        "id": "NVDA:compute_networking",
+        "name": "Compute & Networking"
+      },
+      {
+        "dimension": "segment",
+        "dimensions": [
+          {
+            "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+            "us-gaap:StatementBusinessSegmentsAxis": "nvda:GraphicsSegmentMember"
+          },
+          {
+            "us-gaap:StatementBusinessSegmentsAxis": "nvda:GraphicsSegmentMember"
+          }
+        ],
+        "id": "NVDA:graphics",
+        "name": "Graphics"
+      },
+      {
+        "dimension": "product_service_category",
+        "dimensions": [
+          {
+            "srt:ProductOrServiceAxis": "nvda:DataCenterMember"
+          }
+        ],
+        "id": "NVDA:data_center",
+        "name": "Data Center"
+      },
+      {
+        "dimension": "product_service_category",
+        "dimensions": [
+          {
+            "srt:ProductOrServiceAxis": "nvda:ComputeMember"
+          }
+        ],
+        "id": "NVDA:compute",
+        "name": "Compute"
+      },
+      {
+        "dimension": "product_service_category",
+        "dimensions": [
+          {
+            "srt:ProductOrServiceAxis": "nvda:NetworkingMember"
+          }
+        ],
+        "id": "NVDA:networking",
+        "name": "Networking"
+      },
+      {
+        "dimension": "product_service_category",
+        "dimensions": [
+          {
+            "srt:ProductOrServiceAxis": "nvda:GamingMember"
+          }
+        ],
+        "id": "NVDA:gaming",
+        "name": "Gaming"
+      },
+      {
+        "dimension": "product_service_category",
+        "dimensions": [
+          {
+            "srt:ProductOrServiceAxis": "nvda:ProfessionalVisualizationMember"
+          }
+        ],
+        "id": "NVDA:visualization",
+        "name": "Professional Visualization"
+      },
+      {
+        "dimension": "product_service_category",
+        "dimensions": [
+          {
+            "srt:ProductOrServiceAxis": "nvda:AutomotiveMember"
+          }
+        ],
+        "id": "NVDA:automotive",
+        "name": "Automotive"
+      },
+      {
+        "dimension": "product_service_category",
+        "dimensions": [
+          {
+            "srt:ProductOrServiceAxis": "nvda:OEMAndOtherMember"
+          }
+        ],
+        "id": "NVDA:oem",
+        "name": "OEM and Other"
+      },
+      {
+        "dimension": "product_service_category",
+        "dimensions": [
+          {
+            "srt:ProductOrServiceAxis": "nvda:EdgeComputingMember"
+          }
+        ],
+        "id": "NVDA:edge",
+        "name": "Edge Computing"
+      },
+      {
+        "dimension": "product_service_category",
+        "dimensions": [
+          {
+            "srt:ProductOrServiceAxis": "nvda:HyperscaleMember"
+          }
+        ],
+        "id": "NVDA:hyperscale",
+        "name": "Hyperscale"
+      },
+      {
+        "dimension": "product_service_category",
+        "dimensions": [
+          {
+            "srt:ProductOrServiceAxis": "nvda:AICloudsIndustrialEnterpriseMember"
+          }
+        ],
+        "id": "NVDA:ai_clouds",
+        "name": "AI Clouds, Industrial & Enterprise"
+      }
+    ]
+  },
+  "geography_definition": "Reporting scopes follow the cited filing; they are not platform or SKU revenue.",
+  "limitations": [
+    "Selected named offerings and components are reviewed; this is not exhaustive catalog coverage.",
+    "Company, segment, market and service-type revenue are separate scopes, not interchangeable product revenue.",
+    "Existing named revenue is preserved at its original precision, date and scope; there are no component allocations or forecasts.",
+    "Financial evidence is limited to the configured cached filings, not a claim of latest-filing discovery.",
+    "Current documentation does not establish that a feature existed in every historical financial period.",
+    "Function-level comparisons are uncalibrated analyst inferences. Existing candidates remain separately labeled."
+  ],
+  "offerings": [
+    {
+      "aliases": [
+        "Blackwell Architecture",
+        "NVIDIA Blackwell Platform"
+      ],
+      "audience": "Data-center operators, cloud providers and AI infrastructure teams.",
+      "components": [
+        {
+          "description": "Rack-scale system joining Grace CPUs and Blackwell GPUs for AI training and inference.",
+          "id": "gb200",
+          "kind": "named_system",
+          "name": "GB200 NVL72",
+          "source_id": "gb200"
+        },
+        {
+          "description": "Compute building block linking a Grace CPU with two Blackwell GPUs.",
+          "id": "superchip",
+          "kind": "named_hardware_component",
+          "name": "GB200 Grace Blackwell Superchip",
+          "source_id": "gb200"
+        },
+        {
+          "description": "GPU interconnect used to exchange data within the system.",
+          "id": "nvlink",
+          "kind": "interconnect_technology",
+          "name": "NVLink",
+          "source_id": "gb200"
+        }
+      ],
+      "customer_scope_basis": "Reported-business context supported by the cited materials; association is not a revenue allocation or exclusive segment assignment.",
+      "customer_scope_source_id": "annual",
+      "customer_scopes": [
+        "Compute & Networking",
+        "Data Center"
+      ],
+      "deployment": "Deployed in accelerated servers and rack-scale systems.",
+      "deployment_source_id": "blackwell",
+      "description": "GPU architecture and accelerated-computing platform used in data-center AI systems.",
+      "granularity": "named_product_or_platform",
+      "id": "NVDA:blackwell_platform",
+      "name": "NVIDIA Blackwell",
+      "offering_type": "hardware_architecture_family",
+      "pricing": "Representative realized pricing and offering-level contract allocations are not established by these sources.",
+      "revenue_context_scope_ids": [
+        "NVDA:compute_networking",
+        "NVDA:data_center",
+        "NVDA:compute"
+      ],
+      "revenue_link_note": "Named-scope evidence remains at its reported family/period. It is never distributed to components.",
+      "revenue_reference_scope_ids": [
+        "NVDA:blackwell"
+      ],
+      "source_id": "blackwell",
+      "use_cases": [
+        "Rack-scale system joining Grace CPUs and Blackwell GPUs for AI training and inference.",
+        "Compute building block linking a Grace CPU with two Blackwell GPUs."
+      ]
+    },
+    {
+      "aliases": [],
+      "audience": "Enterprise AI developers and operations teams.",
+      "components": [
+        {
+          "description": "Packaged model-inference microservices for deploying AI workloads.",
+          "id": "nim",
+          "kind": "named_software_service",
+          "name": "NVIDIA NIM",
+          "source_id": "enterprise"
+        },
+        {
+          "description": "Microservices and tools for customizing and operating enterprise AI models.",
+          "id": "nemo",
+          "kind": "named_tool_suite",
+          "name": "NVIDIA NeMo",
+          "source_id": "enterprise"
+        },
+        {
+          "description": "Reference workflows combining models, libraries and deployment examples.",
+          "id": "blueprints",
+          "kind": "reference_workflow_family",
+          "name": "NVIDIA Blueprints",
+          "source_id": "enterprise"
+        }
+      ],
+      "customer_scope_basis": "Reported-business context supported by the cited materials; association is not a revenue allocation or exclusive segment assignment.",
+      "customer_scope_source_id": "annual",
+      "customer_scopes": [
+        "Compute & Networking",
+        "Data Center"
+      ],
+      "deployment": "Available for production deployment across supported cloud and on-premises infrastructure.",
+      "deployment_source_id": "enterprise",
+      "description": "Software and support for developing and operating production AI workloads.",
+      "granularity": "named_product_or_platform",
+      "id": "NVDA:ai_enterprise",
+      "name": "NVIDIA AI Enterprise",
+      "offering_type": "enterprise_software_suite",
+      "pricing": "Representative realized pricing and offering-level contract allocations are not established by these sources.",
+      "revenue_context_scope_ids": [
+        "NVDA:compute_networking",
+        "NVDA:data_center"
+      ],
+      "revenue_link_note": "Named-scope evidence remains at its reported family/period. It is never distributed to components.",
+      "revenue_reference_scope_ids": [],
+      "source_id": "enterprise",
+      "use_cases": [
+        "Packaged model-inference microservices for deploying AI workloads.",
+        "Microservices and tools for customizing and operating enterprise AI models."
+      ]
+    },
+    {
+      "aliases": [],
+      "audience": "PC gamers, creators and local AI users.",
+      "components": [
+        {
+          "description": "Named graphics-card model in the RTX 50 product family.",
+          "id": "rtx5090",
+          "kind": "specific_model",
+          "name": "GeForce RTX 5090",
+          "source_id": "geforce"
+        },
+        {
+          "description": "Named graphics-card model in the RTX 50 product family.",
+          "id": "rtx5080",
+          "kind": "specific_model",
+          "name": "GeForce RTX 5080",
+          "source_id": "geforce"
+        },
+        {
+          "description": "Named graphics-card model in the RTX 50 product family.",
+          "id": "rtx5070",
+          "kind": "specific_model",
+          "name": "GeForce RTX 5070",
+          "source_id": "geforce"
+        }
+      ],
+      "customer_scope_basis": "Reported-business context supported by the cited materials; association is not a revenue allocation or exclusive segment assignment.",
+      "customer_scope_source_id": "annual",
+      "customer_scopes": [
+        "Graphics",
+        "Gaming"
+      ],
+      "deployment": "Discrete PC graphics cards; model specifications and channel prices differ.",
+      "deployment_source_id": "geforce",
+      "description": "Consumer GPU family for gaming, content creation and local AI workloads.",
+      "granularity": "named_product_or_platform",
+      "id": "NVDA:rtx50",
+      "name": "GeForce RTX 50 Series",
+      "offering_type": "hardware_product_family",
+      "pricing": "Representative realized pricing and offering-level contract allocations are not established by these sources.",
+      "revenue_context_scope_ids": [
+        "NVDA:graphics",
+        "NVDA:gaming"
+      ],
+      "revenue_link_note": "Named-scope evidence remains at its reported family/period. It is never distributed to components.",
+      "revenue_reference_scope_ids": [],
+      "source_id": "geforce",
+      "use_cases": [
+        "Named graphics-card model in the RTX 50 product family.",
+        "Named graphics-card model in the RTX 50 product family."
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "description": "The Blackwell platform announcement identifies AI Enterprise software support; this is not a revenue allocation.",
+      "from": "NVDA:ai_enterprise",
+      "source_id": "support",
+      "to": "NVDA:blackwell_platform",
+      "type": "supports"
+    }
+  ],
+  "reporting_context_label": "Reporting context",
+  "revenue_tree_config": {
+    "children": {
+      "NVDA:total": [
+        "NVDA:compute_networking",
+        "NVDA:graphics"
+      ]
+    },
+    "root": "NVDA:total"
+  },
+  "revenue_tree_label": "Reported revenue hierarchy",
+  "review_method": "source_backed_editorial_selection_with_automated_contract_checks",
+  "reviewed_at": "2026-09-28",
+  "schema_version": 1,
+  "serving_policy": {
+    "catalog_mode": "augment",
+    "legacy_peer_policy": "retain_labeled"
+  },
+  "sources": [
+    {
+      "anchor": "Compute & Networking",
+      "filed_at": "2026-02-25",
+      "id": "annual",
+      "kind": "filing",
+      "local_path": "data/raw/sec/filings/NVDA/10-K_2026-02-25_000104581026000021.htm",
+      "title": "NVIDIA FY2026 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+    },
+    {
+      "anchor": "Data Center",
+      "filed_at": "2026-08-26",
+      "id": "quarter",
+      "kind": "filing",
+      "local_path": "technology/outputs/continuous_intelligence_v2_shadow/raw/processed_sec_filings/NVDA/src_sec_e3258c4fdf0ab1f36f51.html",
+      "title": "NVIDIA quarter ended July 26 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+    },
+    {
+      "anchor": "Blackwell",
+      "id": "blackwell",
+      "kind": "official_documentation",
+      "title": "NVIDIA Blackwell architecture",
+      "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/"
+    },
+    {
+      "anchor": "GB200 Grace Blackwell Superchip",
+      "id": "gb200",
+      "kind": "official_documentation",
+      "title": "NVIDIA GB200 NVL72",
+      "url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+    },
+    {
+      "anchor": "NVIDIA NIM",
+      "id": "enterprise",
+      "kind": "official_documentation",
+      "title": "NVIDIA AI Enterprise",
+      "url": "https://www.nvidia.com/en-us/data-center/products/ai-enterprise/"
+    },
+    {
+      "anchor": "GeForce RTX 5090",
+      "id": "geforce",
+      "kind": "official_documentation",
+      "title": "GeForce RTX 50 Series",
+      "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/"
+    },
+    {
+      "anchor": "MI350X",
+      "id": "amd",
+      "kind": "official_documentation",
+      "title": "AMD Instinct MI350X documentation",
+      "url": "https://instinct.docs.amd.com/projects/system-acceptance/en/latest/gpus/mi350x.html"
+    },
+    {
+      "anchor": "NVIDIA AI Enterprise",
+      "id": "support",
+      "kind": "official_documentation",
+      "title": "Blackwell platform announcement",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing"
+    }
+  ],
+  "subsector_code": "10102010",
+  "subsector_label": "Semiconductors",
+  "ticker": "NVDA"
+}

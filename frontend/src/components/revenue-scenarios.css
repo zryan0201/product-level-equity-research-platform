@@ -1,0 +1,38 @@
+.revenue-scenarios { scroll-margin-top:75px; }
+.scenario-form-grid,.scenario-draft-fields { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:18px; margin:22px 0 14px; }
+.scenario-field { display:flex; flex-direction:column; gap:8px; font-size:12px; color:#bed0cc; }
+.scenario-field select,.scenario-field input,.scenario-field textarea { width:100%; max-width:100%; min-height:40px; color:#e5eceb; background:#212b2a; border:1px solid #526966; border-radius:4px; padding:9px; }
+.scenario-field textarea { resize:vertical; font:inherit; }
+.scenario-baseline-filters { margin:12px 0; color:#aebbb8; }
+.scenario-baseline-strip { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:20px 0; border-block:1px solid #425854; margin-top:20px; }
+.scenario-baseline-strip strong { display:block; font-size:20px; font-weight:550; margin:7px 0; overflow-wrap:anywhere; }
+.scenario-baseline-strip>div:last-child strong { font-size:15px; color:#d8c9a2; }
+.scenario-baseline-strip small { display:block; line-height:1.5; }
+.scenario-source { padding:10px 0; color:#bdcbc5; }
+.scenario-source p { font-size:12px; }
+.scenario-actions { margin:18px 0; }
+.revenue-scenarios button:disabled,.revenue-scenarios select:disabled { opacity:.4; cursor:not-allowed; }
+.scenario-saved { border-top:1px solid #4b5c59; margin-top:28px; padding-top:24px; }
+.scenario-saved-row { display:grid; grid-template-columns:20px minmax(0,1fr) auto 72px; gap:12px; align-items:start; border-bottom:1px solid #3c514d; padding:18px 0; }
+.scenario-saved-name strong { font-size:13px; overflow-wrap:anywhere; }
+.scenario-saved-name small,.scenario-saved-amount small { display:block; line-height:1.6; font-size:11px; margin-top:5px; }
+.scenario-saved-name p { font-size:12px; margin-bottom:0; }
+.scenario-compare-check input { width:16px; height:16px; accent-color:#8cd1b4; margin-top:2px; }
+.scenario-saved-amount { font-size:16px; font-variant-numeric:tabular-nums; text-align:right; color:#b8dce5; }
+.scenario-row-actions { display:flex; }
+.scenario-comparison { border-top:2px solid #81bdc9; padding-top:22px; margin-top:26px; }
+.scenario-comparison-scroll { overflow-x:auto; max-width:100%; margin-top:18px; }
+.scenario-comparison table { width:100%; border-collapse:collapse; table-layout:fixed; }
+.scenario-comparison th,.scenario-comparison td { vertical-align:top; text-align:left; border-bottom:1px solid #4d5a5c; padding:14px 12px; font-size:12px; overflow-wrap:anywhere; line-height:1.6; }
+.scenario-comparison th { font-weight:500; color:#b0c4cb; }
+.scenario-comparison thead th { color:#d2e0e4; }
+.scenario-comparison td { color:#dce9e5; font-variant-numeric:tabular-nums; }
+.scenario-comparison tbody tr:first-child td { font-size:18px; color:#b9e5d1; }
+.scenario-comparison th:first-child { position:sticky; left:0; z-index:1; background:#15191b; width:145px; }
+@media(max-width:850px) { .scenario-form-grid,.scenario-draft-fields { grid-template-columns:1fr; } }
+@media(max-width:600px) {
+  .scenario-baseline-strip { grid-template-columns:1fr; }
+  .scenario-saved-row { grid-template-columns:20px minmax(0,1fr) 72px; }
+  .scenario-saved-amount { grid-column:2; text-align:left; }
+  .scenario-row-actions { grid-column:3; grid-row:1; }
+}

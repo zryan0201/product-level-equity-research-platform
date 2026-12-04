@@ -1,0 +1,275 @@
+{
+  "company_id": "ciena",
+  "company_name": "Ciena",
+  "ticker": "CIEN",
+  "profile": "networking_telecom_infrastructure",
+  "official_domains": [
+    "ciena.com",
+    "blueplanet.com"
+  ],
+  "discovery_prompt": "10-K investor presentation product pages earnings materials press releases",
+  "description_fallback": "Ciena is a network technology company providing hardware, software, and services that enable enhanced network capacity, service delivery, and automation.",
+  "segment_hints": [
+    {
+      "segment_id": "seg_networking_platforms",
+      "segment_name": "Networking Platforms",
+      "revenue_labels": [
+        "Total Networking Platforms"
+      ],
+      "description": "Optical Networking and Routing and Switching portfolios that support capacity scaling, transmission speed increases, traffic efficiency, and dynamic network adaptation.",
+      "sources": [
+        "src_10k_2025"
+      ]
+    },
+    {
+      "segment_id": "seg_platform_software_and_services",
+      "segment_name": "Platform Software and Services",
+      "revenue_labels": [
+        "Platform Software and Services"
+      ],
+      "description": "Multi-layer domain control and operations software plus related services for network operators.",
+      "sources": [
+        "src_10k_2025"
+      ]
+    },
+    {
+      "segment_id": "seg_blue_planet_automation_software_and_services",
+      "segment_name": "Blue Planet Automation Software and Services",
+      "revenue_labels": [
+        "Blue Planet Automation Software and Services"
+      ],
+      "description": "Automation software focused on service lifecycle management and operational support across domains and vendors.",
+      "sources": [
+        "src_10k_2025"
+      ]
+    },
+    {
+      "segment_id": "seg_global_services",
+      "segment_name": "Global Services",
+      "revenue_labels": [
+        "Total Global Services"
+      ],
+      "description": "Lifecycle services that help customers build, operate, optimize, and transform their networks and operating environments.",
+      "sources": [
+        "src_10k_2025"
+      ]
+    }
+  ],
+  "product_hints": [
+    {
+      "product_id": "ciena_wavelogic",
+      "product_name": "WaveLogic",
+      "product_family": "Coherent Optics",
+      "segment_id": "seg_networking_platforms",
+      "description_source_id": "src_wavelogic_product_page",
+      "description_fallback": "Ciena coherent optical technology family used across high-capacity optical networking, datacenter interconnect, metro, long-haul, and submarine applications.",
+      "prefer_fallback_description": true,
+      "deployment_context_hints": [
+        "cloud and AI networking",
+        "datacenter interconnect",
+        "long haul",
+        "metro",
+        "submarine connectivity"
+      ],
+      "technology_tag_hints": [
+        "coherent optics",
+        "optical networking",
+        "photonic technology",
+        "interconnects"
+      ],
+      "use_case_hints": [
+        "high-capacity optical transport",
+        "datacenter interconnect",
+        "AI-driven bandwidth scaling",
+        "long-haul and submarine networking"
+      ],
+      "importance_note": "WaveLogic is positioned as a flagship coherent technology family, and Q1 2026 earnings materials highlight continued strong uptake of WaveLogic 6 Extreme.",
+      "source_ids": [
+        "src_10k_2025",
+        "src_wavelogic_product_page",
+        "src_q1_2026_earnings_presentation",
+        "src_ai_networking_press_release_2026"
+      ]
+    },
+    {
+      "product_id": "ciena_6500_packet_optical_platform",
+      "product_name": "6500 Packet-Optical Platform",
+      "product_family": "6500",
+      "segment_id": "seg_networking_platforms",
+      "description_source_id": "src_6500_product_page",
+      "description_fallback": "A multi-layer transport solution that adds capacity to core, regional, metro, and submarine networks and enables efficient high-speed data transport.",
+      "prefer_fallback_description": true,
+      "deployment_context_hints": [
+        "core networks",
+        "regional networks",
+        "metro networks",
+        "submarine networks"
+      ],
+      "technology_tag_hints": [
+        "packet-optical transport",
+        "coherent wavelengths",
+        "photonic layer",
+        "multi-layer control plane"
+      ],
+      "use_case_hints": [
+        "capacity expansion",
+        "high-speed data transport",
+        "core-to-metro optical transport",
+        "service-provider network scaling"
+      ],
+      "importance_note": "The 2025 Form 10-K specifically calls out increased sales of 6500 Packet-Optical Platforms as a contributor to Optical Networking growth.",
+      "source_ids": [
+        "src_10k_2025",
+        "src_6500_product_page"
+      ]
+    },
+    {
+      "product_id": "ciena_waveserver",
+      "product_name": "Waveserver",
+      "product_family": "Waveserver",
+      "segment_id": "seg_networking_platforms",
+      "description_source_id": "src_waveserver_product_page",
+      "description_fallback": "Compact, modular interconnect platforms that help operators scale bandwidth for high-bandwidth interconnect applications.",
+      "deployment_context_hints": [
+        "datacenter interconnect",
+        "space-constrained environments",
+        "edge-to-core interconnect"
+      ],
+      "technology_tag_hints": [
+        "optical interconnect",
+        "modular transport",
+        "high-capacity transport"
+      ],
+      "use_case_hints": [
+        "bandwidth scaling",
+        "datacenter connectivity",
+        "encrypted data transfer between data centers"
+      ],
+      "importance_note": "Waveserver is identified in the 10-K as a key Optical Networking product for high-bandwidth interconnect applications.",
+      "source_ids": [
+        "src_10k_2025",
+        "src_waveserver_product_page"
+      ]
+    },
+    {
+      "product_id": "ciena_waverouter",
+      "product_name": "WaveRouter family",
+      "product_family": "WaveRouter",
+      "segment_id": "seg_networking_platforms",
+      "description_source_id": "src_waverouter_product_page",
+      "description_fallback": "Scalable coherent-routing platforms designed to deliver WAN capacity where and when it is needed.",
+      "prefer_fallback_description": true,
+      "deployment_context_hints": [
+        "wide area networking",
+        "metro and edge",
+        "routing and switching environments"
+      ],
+      "technology_tag_hints": [
+        "coherent routing",
+        "IP routing",
+        "WAN transport",
+        "routing and switching"
+      ],
+      "use_case_hints": [
+        "WAN traffic scaling",
+        "metro and edge routing",
+        "cloud and service-provider transport"
+      ],
+      "importance_note": "WaveRouter represents Ciena's coherent-routing motion inside the Networking Platforms segment and complements the broader Routing and Switching portfolio.",
+      "source_ids": [
+        "src_10k_2025",
+        "src_waverouter_product_page",
+        "src_q1_2026_transcript"
+      ]
+    },
+    {
+      "product_id": "ciena_navigator_ncs",
+      "product_name": "Navigator Network Control Suite",
+      "product_family": "Navigator",
+      "segment_id": "seg_platform_software_and_services",
+      "description_source_id": "src_navigator_ncs_product_page",
+      "description_fallback": "Software that accelerates multi-vendor, multi-layer network operations from one point of control.",
+      "prefer_fallback_description": true,
+      "deployment_context_hints": [
+        "multi-vendor network operations",
+        "multi-layer network control",
+        "network planning and assurance workflows"
+      ],
+      "technology_tag_hints": [
+        "network control",
+        "multi-layer operations",
+        "planning",
+        "assurance"
+      ],
+      "use_case_hints": [
+        "centralized network control",
+        "planning and provisioning acceleration",
+        "operational efficiency"
+      ],
+      "importance_note": "Navigator NCS is a representative platform software product that supports Ciena's software-led transformation narrative.",
+      "source_ids": [
+        "src_10k_2025",
+        "src_navigator_ncs_product_page"
+      ]
+    },
+    {
+      "product_id": "ciena_blue_planet_orchestration",
+      "product_name": "Blue Planet Orchestration",
+      "product_family": "Blue Planet",
+      "segment_id": "seg_blue_planet_automation_software_and_services",
+      "description_source_id": "src_blue_planet_orchestration_product_page",
+      "description_fallback": "Intent-driven orchestration software for multi-domain service activation and management.",
+      "deployment_context_hints": [
+        "multi-domain service activation",
+        "service lifecycle automation",
+        "multi-vendor operating environments"
+      ],
+      "technology_tag_hints": [
+        "orchestration",
+        "service lifecycle management",
+        "OSS automation",
+        "intent-driven automation"
+      ],
+      "use_case_hints": [
+        "automate operations",
+        "deliver digital services faster",
+        "coordinate multi-domain service workflows"
+      ],
+      "importance_note": "Blue Planet is the dedicated automation software segment, so a representative orchestration product anchors that lane in the MVP model.",
+      "source_ids": [
+        "src_10k_2025",
+        "src_blue_planet_orchestration_product_page"
+      ]
+    },
+    {
+      "product_id": "ciena_services",
+      "product_name": "Ciena Services",
+      "product_family": "Global Services",
+      "segment_id": "seg_global_services",
+      "description_source_id": "src_ciena_services_product_page",
+      "description_fallback": "Services that help customers evolve networks, meet changing demands, and improve customer experience.",
+      "deployment_context_hints": [
+        "network build programs",
+        "network operations",
+        "optimization and transformation projects"
+      ],
+      "technology_tag_hints": [
+        "professional services",
+        "implementation",
+        "support",
+        "enablement"
+      ],
+      "use_case_hints": [
+        "network deployment",
+        "network optimization",
+        "customer-experience improvement",
+        "operational transformation"
+      ],
+      "importance_note": "Global Services is a named operating segment, and Ciena Services provides a concrete segment-level offering for the anchor-company record.",
+      "source_ids": [
+        "src_10k_2025",
+        "src_ciena_services_product_page"
+      ]
+    }
+  ]
+}

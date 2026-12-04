@@ -23,8 +23,8 @@ import pandas as pd
 
 BASE = Path(__file__).resolve().parent.parent
 DB = BASE / "product_intel.db"
-FORECAST_DIR = (BASE.parent / "Technology Full Pipeline/technology/forecasting/"
-                "technology_hardware_quarterly_revenue_424rows_20260520/data")
+FORECAST_RELEASE = Path("forecasting/technology_hardware_quarterly_revenue_424rows_20260520/data")
+FORECAST_DIR = BASE.parent / "Technology Full Pipeline" / "technology" / FORECAST_RELEASE
 TOTAL_CSV = FORECAST_DIR / "technology_hardware_5y_quarterly_total_revenue.csv"
 BREAKDOWN_CSV = FORECAST_DIR / "technology_hardware_revenue_breakdown_standardized.csv"
 
@@ -371,11 +371,14 @@ def annual_company_metrics(g: pd.DataFrame) -> dict | None:
     }
 
 
-def build(db_path: Path = DB) -> dict:
-    if not TOTAL_CSV.exists():
-        return {"status": "skipped", "reason": f"missing {TOTAL_CSV}"}
+def build(db_path: Path = DB, *, forecast_dir: Path = FORECAST_DIR) -> dict:
+    total_csv = forecast_dir / TOTAL_CSV.name
+    breakdown_csv = forecast_dir / BREAKDOWN_CSV.name
+    for csv in (total_csv, breakdown_csv):
+        if not csv.is_file():
+            return {"status": "skipped", "reason": f"missing {csv}"}
 
-    totals = pd.read_csv(TOTAL_CSV, dtype={"fiscal_year": "Int64"})
+    totals = pd.read_csv(total_csv, dtype={"fiscal_year": "Int64"})
     totals = totals.dropna(subset=["ticker"])
     ext = load_sec_extension()
     if not ext.empty:
@@ -384,7 +387,7 @@ def build(db_path: Path = DB) -> dict:
         totals = pd.concat([totals, ext], ignore_index=True)
         print(f"SEC extension: +{ext['ticker'].nunique()} tickers, "
               f"{len(ext)} quarterly rows")
-    breakdown = pd.read_csv(BREAKDOWN_CSV, dtype={"fiscal_year": "Int64"})
+    breakdown = pd.read_csv(breakdown_csv, dtype={"fiscal_year": "Int64"})
 
     con = sqlite3.connect(db_path)
     con.executescript(SCHEMA)

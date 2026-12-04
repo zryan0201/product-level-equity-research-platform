@@ -1,0 +1,12 @@
+revenue_concepts:
+  - RevenueFromContractWithCustomerExcludingAssessedTax
+  - Revenues
+  - SalesRevenueNet
+  - SalesRevenueGoodsNet
+  - SalesRevenueServicesNet
+  - SalesRevenueGoodsAfterReturnsAndAllowances
+  - SalesRevenueServicesAfterReturnsAndAllowances
+  - ProductRevenue
+  - ServiceRevenue
+  - SubscriptionRevenue
+  - LicenseRevenue

@@ -1,0 +1,12 @@
+labels:
+  high: 0.80
+  medium: 0.60
+  low: 0.40
+
+adjustments:
+  official_company_filing: 0.05
+  two_or_more_independent_sources: 0.05
+  high_product_evidence: 0.05
+  one_weak_source: -0.10
+  validation_failed: -0.15
+  uncertain_anchor_classification: -0.20

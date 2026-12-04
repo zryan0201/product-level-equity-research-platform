@@ -1,0 +1,44 @@
+{
+  "products": [
+    {"scope_id": "U:unity_vector_derived", "name": "Unity Vector"},
+    {"scope_id": "U:ironsource_ad_network_derived", "name": "IronSource Ad Network"},
+    {"scope_id": "U:unity_ad_network_derived", "name": "Unity Ad Network"}
+  ],
+  "sources": [
+    {
+      "ticker": "U", "official_host": "investors.unity.com", "issuer_phrase": "Unity (NYSE: U)",
+      "source_url": "https://investors.unity.com/news/news-details/2026/Unity-Reports-Fourth-Quarter-and-Fiscal-Year-2025-Financial-Results/default.aspx",
+      "period_start": "2025-10-01", "period_end": "2025-12-31",
+      "period_phrase": "fourth quarter and fiscal year ended December 31, 2025",
+      "section_heading": "Fourth Quarter 2025 Results:", "parent_name": "Grow Solutions"
+    },
+    {
+      "ticker": "U", "official_host": "investors.unity.com", "issuer_phrase": "Unity (NYSE: U)",
+      "source_url": "https://investors.unity.com/news/news-details/2025/Unity-Reports-Second-Quarter-2025-Financial-Results/default.aspx",
+      "period_start": "2025-04-01", "period_end": "2025-06-30",
+      "period_phrase": "second quarter ended June 30, 2025",
+      "section_heading": "Second Quarter 2025 Results:", "parent_name": "Grow Solutions"
+    },
+    {
+      "ticker": "U", "official_host": "investors.unity.com", "issuer_phrase": "Unity (NYSE: U)",
+      "source_url": "https://investors.unity.com/news/news-details/2025/Unity-Reports-Third-Quarter-2025-Financial-Results/default.aspx",
+      "period_start": "2025-07-01", "period_end": "2025-09-30",
+      "period_phrase": "third quarter ended September 30, 2025",
+      "section_heading": "Third Quarter 2025 Results:", "parent_name": "Grow Solutions"
+    },
+    {
+      "ticker": "U", "official_host": "investors.unity.com", "issuer_phrase": "Unity (NYSE: U)",
+      "source_url": "https://investors.unity.com/news/news-details/2026/Unity-Reports-First-Quarter-2026-Financial-Results/default.aspx",
+      "period_start": "2026-01-01", "period_end": "2026-03-31",
+      "period_phrase": "first quarter ended March 31, 2026",
+      "section_heading": "First Quarter 2026 Results:", "parent_name": "Grow Solutions"
+    },
+    {
+      "ticker": "U", "official_host": "investors.unity.com", "issuer_phrase": "Unity (NYSE: U)",
+      "source_url": "https://investors.unity.com/news/news-details/2026/Unity-Reports-Second-Quarter-2026-Financial-Results/default.aspx",
+      "period_start": "2026-04-01", "period_end": "2026-06-30",
+      "period_phrase": "second quarter ended June 30, 2026",
+      "section_heading": "Second Quarter 2026 Results:", "parent_name": "Grow Solutions"
+    }
+  ]
+}

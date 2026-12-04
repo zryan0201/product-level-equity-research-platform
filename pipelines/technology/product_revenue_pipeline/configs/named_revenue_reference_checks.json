@@ -1,0 +1,13 @@
+{
+  "purpose": "Agent-inspected primary-source regression fixtures, NOT a blind independently human-labeled precision/recall evaluation. Amounts are assertions only and are never inputs to extraction.",
+  "cases": [
+    {"scope_id":"BLZE:b2_cloud_storage","period_start":"2025-01-01","period_end":"2025-12-31","field":"revenue_amount","expected":79897000,"grain":"branded_service_suite"},
+    {"scope_id":"BLZE:b2_cloud_storage","period_start":"2026-01-01","period_end":"2026-03-31","field":"revenue_amount","expected":22428000,"grain":"branded_service_suite"},
+    {"scope_id":"BLZE:b2_cloud_storage","period_start":"2026-04-01","period_end":"2026-06-30","field":"revenue_amount","expected":26600000,"grain":"branded_service_suite"},
+    {"scope_id":"BLZE:computer_backup","period_start":"2026-04-01","period_end":"2026-06-30","field":"revenue_amount","expected":16100000,"grain":"branded_service_suite"},
+    {"scope_id":"ADSK:autocad_and_lt","period_start":"2025-02-01","period_end":"2026-01-31","field":"revenue_amount","expected":1787000000,"grain":"bundled_portfolio"},
+    {"scope_id":"ADSK:autocad_and_lt","period_start":"2026-05-01","period_end":"2026-07-31","field":"revenue_amount","expected":500000000,"grain":"bundled_portfolio"},
+    {"scope_id":"SMSI:commsuite","period_start":"2025-01-01","period_end":"2025-12-31","field":"revenue_amount","expected":3100000,"grain":"product_family"},
+    {"scope_id":"MSFT:azure","period_start":"2024-07-01","period_end":"2025-06-30","field":"reported_lower_bound","expected":75000000000,"grain":"platform_family"}
+  ]
+}

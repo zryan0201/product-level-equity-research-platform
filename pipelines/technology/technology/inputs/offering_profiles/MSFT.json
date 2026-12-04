@@ -1,0 +1,466 @@
+{
+  "catalog_scope": "Selected important offerings, not an exhaustive company catalog.",
+  "changes": [
+    {
+      "description": "Use Microsoft Foundry as the current documentation name; Azure AI Foundry remains a search alias. No historical rename date is asserted.",
+      "effective_date": null,
+      "offering_id": "MSFT:foundry",
+      "source_id": "foundry",
+      "type": "name_alias"
+    }
+  ],
+  "commercial_models": [
+    {
+      "id": "cloud",
+      "monetization": "Cloud services include consumption-based and subscription arrangements.",
+      "name": "Cloud consumption and subscriptions",
+      "offering_type": "cloud_service",
+      "recognition": "Revenue recognition follows the relevant service and performance obligation, not total contract value at signing.",
+      "source_id": "annual"
+    },
+    {
+      "id": "licenses",
+      "monetization": "Commercial and consumer software licenses and subscriptions.",
+      "name": "Software licensing and subscriptions",
+      "offering_type": "software",
+      "recognition": "Microsoft 365 category revenue is not a Copilot-only revenue disclosure.",
+      "source_id": "annual"
+    }
+  ],
+  "company_name": "Microsoft Corporation",
+  "comparables": [
+    {
+      "anchor_component": "Foundry Agent Service",
+      "anchor_id": "MSFT:foundry",
+      "basis": "Analyst inference from both vendors' official capability descriptions, not proof of customer substitution.",
+      "difference": "The services belong to different cloud ecosystems; provider integrations, model access and operating controls differ.",
+      "overlap": "Creating managed agents connected to enterprise tools and knowledge.",
+      "peer_company": "Amazon Web Services",
+      "peer_product": "Amazon Bedrock Agents",
+      "peer_ticker": "AMZN",
+      "relationship": "partial_functional_overlap",
+      "similarity_score": null,
+      "source_ids": [
+        "foundry",
+        "bedrock"
+      ],
+      "substitutability": "Not validated"
+    }
+  ],
+  "ecosystem_relationships": [],
+  "filing_extraction": {
+    "cik": "789019",
+    "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "mode": "explicit_scopes",
+    "scopes": [
+      {
+        "dimension": "company",
+        "dimensions": [
+          {}
+        ],
+        "id": "MSFT:total",
+        "name": "Total revenue"
+      },
+      {
+        "dimension": "segment",
+        "dimensions": [
+          {
+            "us-gaap:StatementBusinessSegmentsAxis": "msft:ProductivityAndBusinessProcessesMember"
+          }
+        ],
+        "id": "MSFT:productivity",
+        "name": "Productivity and Business Processes"
+      },
+      {
+        "dimension": "segment",
+        "dimensions": [
+          {
+            "us-gaap:StatementBusinessSegmentsAxis": "msft:IntelligentCloudMember"
+          }
+        ],
+        "id": "MSFT:cloud",
+        "name": "Intelligent Cloud"
+      },
+      {
+        "dimension": "segment",
+        "dimensions": [
+          {
+            "us-gaap:StatementBusinessSegmentsAxis": "msft:MorePersonalComputingMember"
+          }
+        ],
+        "id": "MSFT:personal",
+        "name": "More Personal Computing"
+      },
+      {
+        "dimension": "product_service_category",
+        "dimensions": [
+          {
+            "srt:ProductOrServiceAxis": "msft:MicrosoftThreeSixFiveCommercialProductsAndCloudServicesMember"
+          }
+        ],
+        "id": "MSFT:m365_commercial",
+        "name": "Microsoft 365 Commercial products and cloud services"
+      },
+      {
+        "dimension": "product_service_category",
+        "dimensions": [
+          {
+            "srt:ProductOrServiceAxis": "msft:MicrosoftThreeSixFiveConsumerProductsAndCloudServicesMember"
+          }
+        ],
+        "id": "MSFT:m365_consumer",
+        "name": "Microsoft 365 Consumer products and cloud services"
+      },
+      {
+        "dimension": "product_service_category",
+        "dimensions": [
+          {
+            "srt:ProductOrServiceAxis": "msft:LinkedInCorporationMember"
+          }
+        ],
+        "id": "MSFT:linkedin",
+        "name": "LinkedIn"
+      },
+      {
+        "dimension": "product_service_category",
+        "dimensions": [
+          {
+            "srt:ProductOrServiceAxis": "msft:DynamicsProductsAndCloudServicesMember"
+          }
+        ],
+        "id": "MSFT:dynamics",
+        "name": "Dynamics products and cloud services"
+      },
+      {
+        "dimension": "product_service_category",
+        "dimensions": [
+          {
+            "srt:ProductOrServiceAxis": "msft:ServerProductsAndCloudServicesMember"
+          }
+        ],
+        "id": "MSFT:server",
+        "name": "Server products and cloud services"
+      }
+    ]
+  },
+  "geography_definition": "Reporting scopes follow the cited filing; they are not platform or SKU revenue.",
+  "limitations": [
+    "Selected named offerings and components are reviewed; this is not exhaustive catalog coverage.",
+    "Company, segment, market and service-type revenue are separate scopes, not interchangeable product revenue.",
+    "Existing named revenue is preserved at its original precision, date and scope; there are no component allocations or forecasts.",
+    "Financial evidence is limited to the configured cached filings, not a claim of latest-filing discovery.",
+    "Current documentation does not establish that a feature existed in every historical financial period.",
+    "Function-level comparisons are uncalibrated analyst inferences. Existing candidates remain separately labeled."
+  ],
+  "offerings": [
+    {
+      "aliases": [
+        "Azure"
+      ],
+      "audience": "Developers, IT teams and enterprise cloud customers.",
+      "components": [
+        {
+          "description": "Virtual compute instances for application workloads.",
+          "id": "vm",
+          "kind": "named_cloud_service",
+          "name": "Azure Virtual Machines",
+          "source_id": "azure"
+        },
+        {
+          "description": "Managed Kubernetes service for containerized workloads.",
+          "id": "aks",
+          "kind": "named_cloud_service",
+          "name": "Azure Kubernetes Service",
+          "source_id": "azure"
+        },
+        {
+          "description": "Event-driven execution for application functions.",
+          "id": "functions",
+          "kind": "named_cloud_service",
+          "name": "Azure Functions",
+          "source_id": "azure"
+        }
+      ],
+      "customer_scope_basis": "Reported-business context supported by the cited materials; association is not a revenue allocation or exclusive segment assignment.",
+      "customer_scope_source_id": "annual",
+      "customer_scopes": [
+        "Intelligent Cloud",
+        "Server products and cloud services"
+      ],
+      "deployment": "Cloud services; deployment and billing depend on the selected service.",
+      "deployment_source_id": "azure",
+      "description": "Cloud service portfolio covering compute, storage, data and AI workloads.",
+      "granularity": "named_product_or_platform",
+      "id": "MSFT:azure_platform",
+      "name": "Microsoft Azure",
+      "offering_type": "cloud_service_family",
+      "pricing": "Representative realized pricing and offering-level contract allocations are not established by these sources.",
+      "revenue_context_scope_ids": [
+        "MSFT:cloud",
+        "MSFT:server"
+      ],
+      "revenue_link_note": "Named-scope evidence remains at its reported family/period. It is never distributed to components.",
+      "revenue_reference_scope_ids": [
+        "MSFT:azure"
+      ],
+      "source_id": "azure",
+      "use_cases": [
+        "Virtual compute instances for application workloads.",
+        "Managed Kubernetes service for containerized workloads."
+      ]
+    },
+    {
+      "aliases": [],
+      "audience": "Microsoft 365 users in licensed organizational environments.",
+      "components": [
+        {
+          "description": "Assists drafting, rewriting and summarizing documents.",
+          "id": "word",
+          "kind": "application_capability",
+          "name": "Copilot in Word",
+          "source_id": "copilot"
+        },
+        {
+          "description": "Assists spreadsheet analysis, formulas and visuals.",
+          "id": "excel",
+          "kind": "application_capability",
+          "name": "Copilot in Excel",
+          "source_id": "copilot"
+        },
+        {
+          "description": "Assists meeting summaries and action capture.",
+          "id": "teams",
+          "kind": "application_capability",
+          "name": "Copilot in Teams",
+          "source_id": "copilot"
+        }
+      ],
+      "customer_scope_basis": "Reported-business context supported by the cited materials; association is not a revenue allocation or exclusive segment assignment.",
+      "customer_scope_source_id": "annual",
+      "customer_scopes": [
+        "Productivity and Business Processes",
+        "Microsoft 365 Commercial products and cloud services"
+      ],
+      "deployment": "Capabilities and data grounding vary by license and tenant configuration.",
+      "deployment_source_id": "copilot",
+      "description": "AI assistance integrated into Microsoft productivity applications and organizational workflows.",
+      "granularity": "named_product_or_platform",
+      "id": "MSFT:m365_copilot",
+      "name": "Microsoft 365 Copilot",
+      "offering_type": "software_service",
+      "pricing": "Representative realized pricing and offering-level contract allocations are not established by these sources.",
+      "revenue_context_scope_ids": [
+        "MSFT:productivity",
+        "MSFT:m365_commercial"
+      ],
+      "revenue_link_note": "Named-scope evidence remains at its reported family/period. It is never distributed to components.",
+      "revenue_reference_scope_ids": [],
+      "source_id": "copilot",
+      "use_cases": [
+        "Assists drafting, rewriting and summarizing documents.",
+        "Assists spreadsheet analysis, formulas and visuals."
+      ]
+    },
+    {
+      "aliases": [
+        "Azure AI Foundry"
+      ],
+      "audience": "AI application developers and platform teams.",
+      "components": [
+        {
+          "description": "Managed tools for developing and operating AI agents.",
+          "id": "agents",
+          "kind": "named_cloud_service",
+          "name": "Foundry Agent Service",
+          "source_id": "foundry"
+        },
+        {
+          "description": "Model access and deployment capabilities within Foundry.",
+          "id": "models",
+          "kind": "named_service_family",
+          "name": "Foundry Models",
+          "source_id": "foundry"
+        }
+      ],
+      "customer_scope_basis": "Reported-business context supported by the cited materials; association is not a revenue allocation or exclusive segment assignment.",
+      "customer_scope_source_id": "annual",
+      "customer_scopes": [
+        "Intelligent Cloud"
+      ],
+      "deployment": "Azure-based AI platform; individual capabilities have their own availability and billing terms.",
+      "deployment_source_id": "foundry",
+      "description": "Environment for building, deploying and governing AI applications and agents.",
+      "granularity": "named_product_or_platform",
+      "id": "MSFT:foundry",
+      "name": "Microsoft Foundry",
+      "offering_type": "ai_development_platform",
+      "pricing": "Representative realized pricing and offering-level contract allocations are not established by these sources.",
+      "revenue_context_scope_ids": [
+        "MSFT:cloud"
+      ],
+      "revenue_link_note": "Named-scope evidence remains at its reported family/period. It is never distributed to components.",
+      "revenue_reference_scope_ids": [],
+      "source_id": "foundry",
+      "use_cases": [
+        "Managed tools for developing and operating AI agents.",
+        "Model access and deployment capabilities within Foundry."
+      ]
+    },
+    {
+      "aliases": [],
+      "audience": "Business application builders, automation teams and enterprise developers.",
+      "components": [
+        {
+          "description": "Low-code business application development.",
+          "id": "apps",
+          "kind": "named_software_product",
+          "name": "Power Apps",
+          "source_id": "power"
+        },
+        {
+          "description": "Workflow and process automation.",
+          "id": "automate",
+          "kind": "named_software_product",
+          "name": "Power Automate",
+          "source_id": "power"
+        },
+        {
+          "description": "Tools for authoring and extending conversational agents.",
+          "id": "studio",
+          "kind": "named_software_product",
+          "name": "Microsoft Copilot Studio",
+          "source_id": "studio"
+        }
+      ],
+      "customer_scope_basis": "Reported-business context supported by the cited materials; association is not a revenue allocation or exclusive segment assignment.",
+      "customer_scope_source_id": "annual",
+      "customer_scopes": [
+        "Productivity and Business Processes"
+      ],
+      "deployment": "Cloud-based business tools with service-specific licensing.",
+      "deployment_source_id": "power",
+      "description": "Low-code applications, automation, analytics and agent-building tools.",
+      "granularity": "named_product_or_platform",
+      "id": "MSFT:power_platform",
+      "name": "Microsoft Power Platform",
+      "offering_type": "software_suite",
+      "pricing": "Representative realized pricing and offering-level contract allocations are not established by these sources.",
+      "revenue_context_scope_ids": [
+        "MSFT:productivity"
+      ],
+      "revenue_link_note": "Named-scope evidence remains at its reported family/period. It is never distributed to components.",
+      "revenue_reference_scope_ids": [],
+      "source_id": "power",
+      "use_cases": [
+        "Low-code business application development.",
+        "Workflow and process automation."
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "description": "Foundry is included in Azure's AI product portfolio.",
+      "from": "MSFT:foundry",
+      "source_id": "azure",
+      "to": "MSFT:azure_platform",
+      "type": "within_cloud_portfolio"
+    },
+    {
+      "description": "Copilot Studio can extend Microsoft 365 Copilot; this does not imply identical licensing or revenue.",
+      "from": "MSFT:power_platform",
+      "source_id": "studio",
+      "to": "MSFT:m365_copilot",
+      "type": "agent_extension_tools"
+    }
+  ],
+  "reporting_context_label": "Reporting context",
+  "revenue_tree_config": {
+    "children": {
+      "MSFT:productivity": [
+        "MSFT:m365_commercial",
+        "MSFT:m365_consumer",
+        "MSFT:linkedin",
+        "MSFT:dynamics"
+      ],
+      "MSFT:total": [
+        "MSFT:productivity",
+        "MSFT:cloud",
+        "MSFT:personal"
+      ]
+    },
+    "root": "MSFT:total"
+  },
+  "revenue_tree_label": "Reported revenue hierarchy",
+  "review_method": "source_backed_editorial_selection_with_automated_contract_checks",
+  "reviewed_at": "2026-09-28",
+  "schema_version": 1,
+  "serving_policy": {
+    "catalog_mode": "augment",
+    "legacy_peer_policy": "retain_labeled"
+  },
+  "sources": [
+    {
+      "anchor": "Productivity and Business Processes",
+      "filed_at": "2025-07-30",
+      "id": "annual",
+      "kind": "filing",
+      "local_path": "data/raw/sec/filings/MSFT/10-K_2025-07-30_000095017025100235.htm",
+      "title": "Microsoft FY2025 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm"
+    },
+    {
+      "anchor": "Intelligent Cloud",
+      "filed_at": "2026-04-29",
+      "id": "quarter",
+      "kind": "filing",
+      "local_path": "data/raw/sec/filings/MSFT/10-Q_2026-04-29_000119312526191507.htm",
+      "title": "Microsoft quarter ended March 31 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/"
+    },
+    {
+      "anchor": "Azure Kubernetes Service",
+      "id": "azure",
+      "kind": "official_documentation",
+      "title": "Azure product catalog",
+      "url": "https://azure.microsoft.com/en-us/products/"
+    },
+    {
+      "anchor": "Microsoft 365 Copilot",
+      "id": "copilot",
+      "kind": "official_documentation",
+      "title": "Microsoft Copilot overview",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-overview"
+    },
+    {
+      "anchor": "Foundry Agent Service",
+      "id": "foundry",
+      "kind": "official_documentation",
+      "title": "Microsoft Foundry overview",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"
+    },
+    {
+      "anchor": "Power Automate",
+      "id": "power",
+      "kind": "official_documentation",
+      "title": "Microsoft Power Platform",
+      "url": "https://learn.microsoft.com/en-us/power-platform/"
+    },
+    {
+      "anchor": "Copilot Studio",
+      "id": "studio",
+      "kind": "official_documentation",
+      "title": "Microsoft Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio"
+    },
+    {
+      "anchor": "Amazon Bedrock Agents",
+      "id": "bedrock",
+      "kind": "official_documentation",
+      "title": "Amazon Bedrock Agents",
+      "url": "https://aws.amazon.com/bedrock/agents/"
+    }
+  ],
+  "subsector_code": "10101015",
+  "subsector_label": "Software",
+  "ticker": "MSFT"
+}

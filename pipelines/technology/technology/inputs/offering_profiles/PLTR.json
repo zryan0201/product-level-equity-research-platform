@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "ticker": "PLTR",
+  "company_name": "Palantir Technologies Inc.",
+  "subsector_code": "10101015",
+  "subsector_label": "Software",
+  "geography_definition": "Customer headquarters or agency location at the time of sale, not user location or deployment location.",
+  "reviewed_at": "2026-09-28",
+  "review_method": "source_backed_editorial_review_with_automated_contract_checks",
+  "revenue_tree_config": {
+    "root": "PLTR:company:total_revenue",
+    "children": {
+      "PLTR:company:total_revenue": ["PLTR:geography:united_states", "PLTR:geography_rollup:international"],
+      "PLTR:geography:united_states": ["PLTR:customer_geography:us_government", "PLTR:customer_geography:us_commercial"]
+    },
+    "unavailable_notes": {
+      "PLTR:geography:united_states": "U.S. Government / Commercial amounts are not verified for this period.",
+      "PLTR:geography_rollup:international": "An international Government / Commercial split has not been verified; no split is inferred."
+    }
+  },
+  "sources": [
+    {"id":"annual","title":"Palantir FY2025 Form 10-K","url":"https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm","local_path":"data/raw/sec/filings/PLTR/10-K_2026-02-17_000132165526000011.htm","filed_at":"2026-02-17","anchor":"four principal software platforms","kind":"filing"},
+    {"id":"quarter","title":"Palantir Q1 2026 Form 10-Q","url":"https://www.sec.gov/Archives/edgar/data/1321655/000132165526000028/pltr-20260331.htm","local_path":"data/raw/sec/filings/PLTR/10-Q_2026-05-05_000132165526000028.htm","filed_at":"2026-05-05","anchor":"Government","kind":"filing"},
+    {"id":"architecture","title":"Palantir integrated platform architecture","url":"https://www.palantir.com/docs/foundry/architecture-center/platforms","anchor":"Foundry-managed Ontology","kind":"official_documentation"},
+    {"id":"aip","title":"AIP overview","url":"https://www.palantir.com/docs/foundry/aip/overview","anchor":"formerly known as AIP Agent Studio","kind":"official_documentation"},
+    {"id":"logic","title":"AIP Logic","url":"https://www.palantir.com/docs/foundry/logic/overview","anchor":"AIP Logic","kind":"official_documentation"},
+    {"id":"evals","title":"AIP Evals","url":"https://www.palantir.com/docs/foundry/aip-evals/overview","anchor":"AIP Evals","kind":"official_documentation"},
+    {"id":"chatbot","title":"AIP Chatbot Studio","url":"https://www.palantir.com/docs/foundry/chatbot-studio/overview","anchor":"AIP Chatbot Studio","kind":"official_documentation"},
+    {"id":"ontology","title":"The Ontology system","url":"https://www.palantir.com/docs/foundry/architecture-center/ontology-system","anchor":"Ontology","kind":"official_documentation"},
+    {"id":"pipeline","title":"Foundry Pipeline Builder","url":"https://www.palantir.com/docs/foundry/pipeline-builder/overview","anchor":"Pipeline Builder","kind":"official_documentation"},
+    {"id":"apollo","title":"How Apollo works","url":"https://www.palantir.com/docs/apollo/core/how-apollo-works","anchor":"Orchestration Engine","kind":"official_documentation"},
+    {"id":"gotham","title":"Gotham security documentation","url":"https://www.palantir.com/docs/gotham","anchor":"Security","kind":"official_documentation"},
+    {"id":"ms_agents","title":"Microsoft Foundry Agent Service","url":"https://learn.microsoft.com/en-us/azure/foundry/agents/overview?view=foundry","anchor":"Agent Service","kind":"peer_official_documentation"},
+    {"id":"databricks","title":"Databricks Lakeflow data engineering","url":"https://www.databricks.com/product/data-engineering","anchor":"Lakeflow","kind":"peer_official_documentation"},
+    {"id":"codedeploy","title":"AWS CodeDeploy overview","url":"https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html","anchor":"CodeDeploy","kind":"peer_official_documentation"}
+  ],
+  "filing_extraction": {"cik":"1321655","concept":"us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax","axis":"us-gaap:StatementBusinessSegmentsAxis","members":{"pltr:GovernmentOperatingSegmentMember":"Government","pltr:CommercialOperatingSegmentMember":"Commercial","pltr:CommercialMember":"Commercial"},"geography_axis":"srt:StatementGeographicalAxis","geography_members":{"country:US":"United States","country:GB":"United Kingdom","pltr:RestOfWorldMember":"Rest of world"}},
+  "commercial_models": [
+    {"id":"cloud_subscription","name":"Palantir Cloud","offering_type":"hosted_software_and_operations","monetization":"Subscription with ongoing operations and maintenance","recognition":"Generally recognized over the contract term, rather than treating contract value as current revenue.","source_id":"annual"},
+    {"id":"customer_environment","name":"On-Premises Software","offering_type":"software_license_and_operations","monetization":"Primarily term licenses with ongoing operations and maintenance","recognition":"The filing treats the interdependent license and maintenance as one performance obligation, generally recognized over the term.","source_id":"annual"},
+    {"id":"professional_services","name":"Professional services","offering_type":"professional_service","monetization":"Contracted on-demand support, configuration, training and modeling assistance","recognition":"Recognized over the service period. These services are not a fifth software platform.","source_id":"annual"}
+  ],
+  "offerings": [
+    {"id":"PLTR:aip","name":"AIP","aliases":["Artificial Intelligence Platform"],"offering_type":"software_platform","granularity":"named_platform","description":"Connects generative AI to organizational data and operations to build governed agents, workflows and applications.","source_id":"aip","audience":"Developers and operational users in commercial and government organizations.","use_cases":["Build AI-assisted operational workflows","Connect language models to governed business data"],"customer_scopes":["Government","Commercial"],"customer_scope_basis":"Company filing explicitly describes AIP for both sectors; no platform revenue allocation is disclosed.","customer_scope_source_id":"annual","deployment":"Integrated with Foundry data and Ontology; delivered through Apollo-managed infrastructure.","deployment_source_id":"architecture","pricing":"Platform-specific realized prices, paid units and revenue split are not established by the reviewed sources.","components":[
+      {"id":"aip_logic","name":"AIP Logic","kind":"named_tool","description":"Authors AI-backed functions and workflows using models and enterprise context.","source_id":"logic"},
+      {"id":"aip_chatbot","name":"AIP Chatbot Studio","kind":"named_tool","description":"Builds conversational assistants with data context and callable tools.","source_id":"chatbot"},
+      {"id":"aip_evals","name":"AIP Evals","kind":"named_tool","description":"Tests and compares AI workflow behavior before and during production use.","source_id":"evals"}
+    ]},
+    {"id":"PLTR:foundry","name":"Foundry","aliases":["Palantir Foundry"],"offering_type":"software_platform","granularity":"named_platform","description":"Integrates data, business logic and operational workflows around an organization-specific Ontology.","source_id":"ontology","audience":"Data engineers, analysts, application builders and operational teams.","use_cases":["Build governed data pipelines","Model business objects and actions for operational applications"],"customer_scopes":["Government","Commercial"],"customer_scope_basis":"Cross-sector architecture context, not an exclusive customer assignment or a revenue split.","customer_scope_source_id":"architecture","deployment":"The shared data and Ontology foundation for AIP and integrated applications, managed through Apollo.","deployment_source_id":"architecture","pricing":"No standalone Foundry revenue or realized unit price is established by this review.","components":[
+      {"id":"foundry_pipeline","name":"Pipeline Builder","kind":"named_tool","description":"Creates data transformations and pipelines through a visual authoring workflow.","source_id":"pipeline"},
+      {"id":"foundry_ontology","name":"Ontology system","kind":"shared_capability","description":"Represents business data, logic and actions for connected operational workflows.","source_id":"ontology"}
+    ]},
+    {"id":"PLTR:apollo","name":"Apollo","aliases":["Palantir Apollo","Apollo for enterprise customers"],"offering_type":"software_platform","granularity":"named_platform","description":"Coordinates software delivery, configuration and updates across managed environments.","source_id":"apollo","audience":"Platform engineering and software operations teams.","use_cases":["Promote releases across deployment environments","Apply health constraints and roll back failed changes"],"customer_scopes":["Government","Commercial"],"customer_scope_basis":"Infrastructure for the shared architecture; no exclusive sector assignment or separate revenue is established.","customer_scope_source_id":"architecture","deployment":"A hub and agents orchestrate changes in managed environments subject to health and deployment constraints.","deployment_source_id":"apollo","pricing":"The reviewed sources do not establish Apollo-specific prices or standalone revenue.","components":[
+      {"id":"apollo_release","name":"Release Channels","kind":"platform_concept","description":"Organizes release promotion between deployment stages.","source_id":"apollo"},
+      {"id":"apollo_plans","name":"Plans and Constraints","kind":"platform_concept","description":"Controls when proposed changes can safely execute.","source_id":"apollo"},
+      {"id":"apollo_engine","name":"Orchestration Engine","kind":"platform_component","description":"Issues deployment plans and responds to reported health and execution results.","source_id":"apollo"}
+    ]},
+    {"id":"PLTR:gotham","name":"Gotham","aliases":["Palantir Gotham"],"offering_type":"software_platform","granularity":"named_platform","description":"Supports defense and intelligence operations through applications integrated with Palantir's wider platform architecture.","source_id":"annual","audience":"Defense, intelligence and other mission-oriented organizations.","use_cases":["Support mission analysis and operational decisions","Work with sensitive data under access controls"],"customer_scopes":["Government"],"customer_scope_basis":"Documented defense and intelligence focus; this tag does not assert government exclusivity.","customer_scope_source_id":"annual","deployment":"Its applications integrate with the standard architecture and the Foundry-managed Ontology.","deployment_source_id":"architecture","pricing":"No standalone Gotham revenue or representative realized contract price is established.","components":[
+      {"id":"gotham_multimodal","name":"Multimodal applications","kind":"capability_not_sku","description":"Operational applications connected to the shared Ontology.","source_id":"architecture"},
+      {"id":"gotham_security","name":"Security and access controls","kind":"capability_not_sku","description":"Controls access to sensitive data and third-party applications.","source_id":"gotham"}
+    ]}
+  ],
+  "relationships": [
+    {"from":"PLTR:aip","to":"PLTR:foundry","type":"uses_data_and_ontology","description":"AIP operates on governed data and Ontology capabilities provided by Foundry.","source_id":"aip"},
+    {"from":"PLTR:apollo","to":"PLTR:aip","type":"delivers_and_operates","description":"Apollo manages infrastructure and software delivery for AIP.","source_id":"architecture"},
+    {"from":"PLTR:apollo","to":"PLTR:foundry","type":"delivers_and_operates","description":"Apollo manages infrastructure and software delivery for Foundry.","source_id":"architecture"},
+    {"from":"PLTR:gotham","to":"PLTR:foundry","type":"integrates_with_ontology","description":"Gotham applications connect to the Foundry-managed Ontology.","source_id":"architecture"}
+  ],
+  "comparables": [
+    {"anchor_id":"PLTR:aip","anchor_component":"AIP Chatbot Studio","peer_company":"Microsoft","peer_ticker":"MSFT","peer_product":"Microsoft Foundry Agent Service","relationship":"partial_functional_overlap","basis":"Analyst inference from the two vendors' official documentation, not a vendor-confirmed competitive relationship.","overlap":"Building and deploying agents with enterprise context and tools.","difference":"The cited Microsoft service is an Azure agent platform; the Palantir tool is embedded in the AIP/Foundry Ontology environment. No whole-platform equivalence is asserted.","source_ids":["chatbot","ms_agents"],"substitutability":"Not validated","similarity_score":null},
+    {"anchor_id":"PLTR:foundry","anchor_component":"Pipeline Builder","peer_company":"Databricks","peer_ticker":null,"peer_product":"Lakeflow","relationship":"partial_functional_overlap","basis":"Analyst inference from official capability descriptions. No public-stock ticker is assigned by this profile.","overlap":"Data ingestion, transformation and pipeline operations.","difference":"This compares data-engineering functions only, not Foundry's entire operational application stack.","source_ids":["pipeline","databricks"],"substitutability":"Not validated","similarity_score":null},
+    {"anchor_id":"PLTR:apollo","anchor_component":"Orchestration Engine","peer_company":"Amazon Web Services","peer_ticker":"AMZN","peer_product":"AWS CodeDeploy","relationship":"partial_functional_overlap","basis":"Analyst inference from the vendors' deployment documentation, not demonstrated customer switching.","overlap":"Automated application deployment and rollout management.","difference":"CodeDeploy supports specified deployment targets; Apollo describes a broader managed-environment orchestration architecture. This is not proof of a drop-in replacement.","source_ids":["apollo","codedeploy"],"substitutability":"Not validated","similarity_score":null}
+  ],
+  "changes": [
+    {"type":"documented_name_change","offering_id":"PLTR:aip","description":"Current documentation calls the tool AIP Chatbot Studio and identifies AIP Agent Studio as its former name. Effective rename date not established.","source_id":"aip","effective_date":null},
+    {"type":"catalog_correction","offering_id":"PLTR:foundry","description":"Treat Palantir Foundry as a named platform, not generic foundry services; no semiconductor-fabrication interpretation.","source_id":"annual","effective_date":null},
+    {"type":"catalog_correction","offering_id":"PLTR:apollo","description":"Normalize Apollo for enterprise customers to Apollo; preserve the former string as an alias, not a second platform.","source_id":"annual","effective_date":null}
+  ],
+  "limitations": [
+    "Financial evidence is limited to the cached FY2025 10-K and Q1 2026 10-Q; later filings have not been reviewed in this profile.",
+    "Current product documentation is a retrieval-time snapshot, not proof that a feature existed in every historical revenue period.",
+    "Customer segments, commercial models and platforms are different dimensions; there is no verified numeric bridge between them.",
+    "No product revenue allocation or forecast is released. Contract value, bookings and remaining performance obligations are not substituted for recognized platform revenue.",
+    "Gotham has capability-level detail but fewer public named-module sources; no comparable is forced where evidence is insufficient."
+  ]
+}

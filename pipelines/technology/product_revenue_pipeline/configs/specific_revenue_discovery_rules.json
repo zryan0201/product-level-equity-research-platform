@@ -1,0 +1,30 @@
+{
+  "version": "named_revenue_discovery_v2",
+  "note": "Name/grain rules only; contains no revenue amounts. Each numeric fact must be replayed against issuer, dates, USD units, dimensions and source bytes. Bundles must never be allocated to their children.",
+  "scopes": [
+    {"ticker":"BLZE","scope_id":"BLZE:b2_cloud_storage","product_name":"B2 Cloud Storage","granularity":"branded_service_suite","aliases":["B2 Cloud Storage"],"narrative_aliases":["B2 Cloud Storage"]},
+    {"ticker":"BLZE","scope_id":"BLZE:computer_backup","product_name":"Backblaze Computer Backup","granularity":"branded_service_suite","aliases":["Computer Backup"],"narrative_aliases":["Computer Backup"]},
+    {"ticker":"SMSI","scope_id":"SMSI:commsuite","product_name":"CommSuite","granularity":"product_family","aliases":["Commsuite"]},
+    {"ticker":"SMSI","scope_id":"SMSI:viewspot","product_name":"ViewSpot","granularity":"product_family","aliases":["Viewspot"]},
+    {"ticker":"VTIX","scope_id":"VTIX:omni_one","product_name":"Omni One","granularity":"product_family","aliases":["Omni One"],"scope_note":"Preserve company human-reviewed out-of-subsector status. Not a per-configuration SKU estimate."},
+    {"ticker":"VTIX","scope_id":"VTIX:omni_arena","product_name":"Omni Arena","granularity":"product_family","aliases":["Omni Arena"]},
+    {"ticker":"VTIX","scope_id":"VTIX:omni_care","product_name":"Omni Care Program","granularity":"branded_service_suite","aliases":["Omni Care Program"]},
+    {"ticker":"VTIX","scope_id":"VTIX:omni_pro_bundle","product_name":"Omni Pro units and accessories","granularity":"bundled_portfolio","aliases":["Omni Pro Units And Accessories"]},
+    {"ticker":"VTIX","scope_id":"VTIX:omniverse_credits","product_name":"Virtuix Omniverse Credits","granularity":"branded_service_suite","aliases":["Omniverse Credits"],"scope_note":"Virtuix product, not NVIDIA Omniverse; ticker-scoped identity required."},
+    {"ticker":"ADSK","scope_id":"ADSK:autocad_and_lt","product_name":"AutoCAD and AutoCAD LT","granularity":"bundled_portfolio","aliases":["Auto CA Dand Auto CADLT Family","AutoCAD And AutoCAD LT"],"scope_note":"Combined product family, excludes collections as defined by issuer. Never assign total to AutoCAD or LT individually."},
+    {"ticker":"MSFT","scope_id":"MSFT:linkedin","product_name":"LinkedIn","granularity":"platform_family","aliases":["Linked In Corporation","LinkedIn"],"scope_note":"Whole LinkedIn platform, not an individual subscription product."},
+    {"ticker":"MSFT","scope_id":"MSFT:microsoft_cloud","product_name":"Microsoft Cloud","granularity":"bundled_portfolio","aliases":["Microsoft Cloud"],"scope_note":"Overlaps Azure, M365 and other cloud scopes; all scopes are non-additive unless a partition is separately proven."},
+    {"ticker":"MSFT","scope_id":"MSFT:windows_devices","product_name":"Windows and Devices","granularity":"bundled_portfolio","aliases":["Windows And Devices"]},
+    {"ticker":"MSFT","scope_id":"MSFT:azure","product_name":"Microsoft Azure","granularity":"platform_family","aliases":["Microsoft Azure","Azure"],"narrative_aliases":["Azure"],"scope_note":"Official lower bound is not an exact revenue point. Overlaps Microsoft Cloud."}
+  ],
+  "ir_seeds": [
+    {"ticker":"BLZE","source_url":"https://ir.backblaze.com/news/news-details/2026/Backblaze-Announces-Second-Quarter-2026-Financial-Results/default.aspx"},
+    {"ticker":"BLZE","source_url":"https://ir.backblaze.com/news/"},
+    {"ticker":"MSFT","source_url":"https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q4/press-release-webcast"},
+    {"ticker":"ADSK","source_url":"https://investors.autodesk.com/news-events/press-releases"}
+  ],
+  "narrative_sources": [
+    {"source_id":"MSFT_FY2025_Azure_release","ticker":"MSFT","source_url":"https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q4/press-release-webcast","source_type":"official_earnings_release","filing_date":"2025-07-30","period_type":"FY","fiscal_year":"2025","fiscal_period":"FY","period_start":"2024-07-01","period_end":"2025-06-30","period_phrases":["July 30, 2025","June 30, 2025"],"claim_period_terms":["this year"],"scope_ids":["MSFT:azure"]},
+    {"source_id":"BLZE_Q22026_release","ticker":"BLZE","source_url":"https://ir.backblaze.com/news/news-details/2026/Backblaze-Announces-Second-Quarter-2026-Financial-Results/default.aspx","source_type":"official_earnings_release","filing_date":"2026-08-03","period_type":"Q","fiscal_year":"2026","fiscal_period":"Q2","period_start":"2026-04-01","period_end":"2026-06-30","period_phrases":["second quarter ended June 30, 2026","August 3, 2026"],"claim_period_terms":["Second Quarter 2026"],"results_section_heading":"Second Quarter 2026 Financial Highlights","scope_ids":["BLZE:b2_cloud_storage","BLZE:computer_backup"],"total_table_period_header":"Three Months Ended June 30, Six Months Ended June 30, 2026 2025 2026 2025","total_table_unit":"in thousands","total_table_currency_basis":"USD verified from issuer SEC annual reporting currency"}
+  ]
+}

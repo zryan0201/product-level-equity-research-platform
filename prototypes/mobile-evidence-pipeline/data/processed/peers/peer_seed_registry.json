@@ -1,0 +1,492 @@
+[
+  {
+    "company_id": "nokia",
+    "name": "Nokia",
+    "ticker": "NOK",
+    "exchange": "NYSE",
+    "company_status": "active",
+    "prefer_fallback_description": true,
+    "description_fallback": "Nokia provides network infrastructure and optical networking solutions for service providers, webscalers, enterprises, and mission-critical networks.",
+    "primary_market_focus_hints": [
+      "optical networking",
+      "coherent optics",
+      "cloud networking"
+    ],
+    "company_source_ids": [
+      "src_nokia_networks_page"
+    ],
+    "sources": [
+      {
+        "source_id": "src_nokia_networks_page",
+        "title": "Solutions | Nokia.com",
+        "type": "company_page",
+        "url": "https://www.nokia.com/networks/",
+        "date": "2026-04-09",
+        "notes": "Official Nokia networks page used for company-level context.",
+        "required": true,
+        "fetch_strategy": "direct_html"
+      },
+      {
+        "source_id": "src_nokia_pse6s_page",
+        "title": "PSE-6s: A new frontier in scale, performance and sustainability",
+        "type": "product_page",
+        "url": "https://www.nokia.com/optical-networks/pse-6s/",
+        "date": "2026-04-09",
+        "notes": "Official Nokia PSE-6s product page.",
+        "required": true,
+        "fetch_strategy": "direct_html"
+      }
+    ],
+    "products": [
+      {
+        "product_id": "nokia_pse6s",
+        "product_name": "PSE-6s",
+        "product_family": "Coherent Optics",
+        "segment_id": "peer_optical_networking",
+        "source_ids": [
+          "src_nokia_pse6s_page"
+        ],
+        "description_fallback": "A 1.2 Tb/s high-performance coherent optics platform focused on scale, performance, and network power efficiency.",
+        "prefer_fallback_description": false,
+        "deployment_context_hints": [
+          "metro",
+          "long haul",
+          "service provider networks"
+        ],
+        "technology_tag_hints": [
+          "coherent optics",
+          "optical transport"
+        ],
+        "use_case_hints": [
+          "capacity expansion",
+          "AI-driven networking"
+        ],
+        "importance_note": "PSE-6s is a flagship coherent-optics product family and a strong direct optical peer for Ciena's coherent networking products."
+      }
+    ]
+  },
+  {
+    "company_id": "cisco",
+    "name": "Cisco",
+    "ticker": "CSCO",
+    "exchange": "NASDAQ",
+    "company_status": "active",
+    "prefer_fallback_description": true,
+    "description_fallback": "Cisco provides networking infrastructure including optical transceivers and coherent optics across service-provider, cloud, and enterprise environments.",
+    "primary_market_focus_hints": [
+      "optical networking",
+      "routing",
+      "cloud networking"
+    ],
+    "company_source_ids": [
+      "src_cisco_optics_page"
+    ],
+    "sources": [
+      {
+        "source_id": "src_cisco_optics_page",
+        "title": "Cisco Optics | Transform Your Network",
+        "type": "company_page",
+        "url": "https://www.cisco.com/site/us/en/products/networking/optics-transceiver-modules/index.html",
+        "date": "2026-04-09",
+        "notes": "Official Cisco optics page used for company and product context.",
+        "required": true,
+        "fetch_strategy": "direct_html"
+      }
+    ],
+    "products": [
+      {
+        "product_id": "cisco_coherent_optics",
+        "product_name": "Cisco Coherent Optics",
+        "product_family": "Coherent Optics",
+        "segment_id": "peer_optical_networking",
+        "source_ids": [
+          "src_cisco_optics_page"
+        ],
+        "description_fallback": "Cisco optical transceiver and coherent optics offerings provide high-performance optical connectivity across network architectures.",
+        "prefer_fallback_description": true,
+        "deployment_context_hints": [
+          "datacenter interconnect",
+          "service provider networks",
+          "cloud and AI infrastructure"
+        ],
+        "technology_tag_hints": [
+          "coherent optics",
+          "pluggable optics",
+          "optical transport"
+        ],
+        "use_case_hints": [
+          "datacenter interconnect",
+          "capacity expansion"
+        ],
+        "importance_note": "Cisco's coherent optics and transceiver portfolio makes it a broad but important peer in optical interconnect and transport workflows."
+      }
+    ]
+  },
+  {
+    "company_id": "arista",
+    "name": "Arista Networks",
+    "ticker": "ANET",
+    "exchange": "NYSE",
+    "company_status": "active",
+    "prefer_fallback_description": true,
+    "description_fallback": "Arista provides data-driven client-to-cloud networking platforms for large data center, AI, campus, and routing environments.",
+    "primary_market_focus_hints": [
+      "routing",
+      "switching",
+      "cloud networking",
+      "network automation"
+    ],
+    "company_source_ids": [
+      "src_arista_company_page"
+    ],
+    "sources": [
+      {
+        "source_id": "src_arista_company_page",
+        "title": "About Arista Networks - Arista",
+        "type": "company_page",
+        "url": "https://www.arista.com/en/company",
+        "date": "2026-04-23",
+        "notes": "Official Arista company page used for company-level context.",
+        "required": true,
+        "fetch_strategy": "direct_html"
+      },
+      {
+        "source_id": "src_arista_7800r4_page",
+        "title": "Arista 7800R4 Series - Arista",
+        "type": "product_page",
+        "url": "https://www.arista.com/en/products/7800r4-series",
+        "date": "2026-04-23",
+        "notes": "Official Arista 7800R4 Series product page.",
+        "required": true,
+        "fetch_strategy": "direct_html"
+      },
+      {
+        "source_id": "src_arista_cloudvision_page",
+        "title": "Arista EOS CloudVision - Arista",
+        "type": "product_page",
+        "url": "https://www.arista.com/en/products/eos/eos-cloudvision",
+        "date": "2026-04-23",
+        "notes": "Official Arista CloudVision product page.",
+        "required": false,
+        "fetch_strategy": "direct_html"
+      }
+    ],
+    "products": [
+      {
+        "product_id": "arista_7800r4_series",
+        "product_name": "Arista 7800R4 Series",
+        "product_family": "7800R4",
+        "segment_id": "peer_routing_and_switching",
+        "source_ids": [
+          "src_arista_7800r4_page"
+        ],
+        "description_fallback": "A universal spine platform designed for accelerated computing, large-scale cloud networks, and service-provider backbones.",
+        "prefer_fallback_description": true,
+        "deployment_context_hints": [
+          "cloud and AI infrastructure",
+          "service provider networks",
+          "wide area networking"
+        ],
+        "technology_tag_hints": [
+          "routing",
+          "switching"
+        ],
+        "use_case_hints": [
+          "wan scaling",
+          "capacity expansion",
+          "network transformation"
+        ],
+        "importance_note": "Arista 7800R4 represents Arista's high-performance routing and switching infrastructure and is a useful peer for Ciena's routing-oriented and backbone networking lanes."
+      },
+      {
+        "product_id": "arista_cloudvision",
+        "product_name": "Arista CloudVision",
+        "product_family": "CloudVision",
+        "segment_id": "peer_network_automation",
+        "source_ids": [
+          "src_arista_cloudvision_page"
+        ],
+        "description_fallback": "A modern multi-domain management platform for simplified network operations, visibility, automation, and observability.",
+        "prefer_fallback_description": true,
+        "deployment_context_hints": [
+          "multi-vendor operations",
+          "cloud and AI infrastructure"
+        ],
+        "technology_tag_hints": [
+          "orchestration",
+          "automation software"
+        ],
+        "use_case_hints": [
+          "service automation",
+          "network transformation"
+        ],
+        "importance_note": "CloudVision adds a software and operations peer that is relevant for Ciena's Navigator and Blue Planet product lanes."
+      }
+    ]
+  },
+  {
+    "company_id": "extreme",
+    "name": "Extreme Networks",
+    "ticker": "EXTR",
+    "exchange": "NASDAQ",
+    "company_status": "active",
+    "prefer_fallback_description": true,
+    "description_fallback": "Extreme Networks provides enterprise networking and automation solutions spanning cloud management, fabric, campus, branch, and data center environments.",
+    "primary_market_focus_hints": [
+      "switching",
+      "network automation",
+      "cloud networking"
+    ],
+    "company_source_ids": [
+      "src_extreme_company_page"
+    ],
+    "sources": [
+      {
+        "source_id": "src_extreme_company_page",
+        "title": "Company | Extreme Networks",
+        "type": "company_page",
+        "url": "https://www.extremenetworks.com/about-extreme-networks/company",
+        "date": "2026-04-23",
+        "notes": "Official Extreme Networks company page used for company-level context.",
+        "required": true,
+        "fetch_strategy": "direct_html"
+      },
+      {
+        "source_id": "src_extreme_fabric_page",
+        "title": "Network Fabric - Extreme Networks",
+        "type": "product_page",
+        "url": "https://www.extremenetworks.com/solutions/network-fabric",
+        "date": "2026-04-23",
+        "notes": "Official Extreme Fabric solution page used as the canonical product source for the MVP.",
+        "required": true,
+        "fetch_strategy": "direct_html"
+      }
+    ],
+    "products": [
+      {
+        "product_id": "extreme_fabric",
+        "product_name": "Extreme Fabric",
+        "product_family": "Fabric",
+        "segment_id": "peer_network_automation",
+        "source_ids": [
+          "src_extreme_fabric_page"
+        ],
+        "description_fallback": "An end-to-end network fabric offering that unifies, automates, and secures networks across data center, campus, and branch environments.",
+        "prefer_fallback_description": false,
+        "deployment_context_hints": [
+          "multi-vendor operations",
+          "cloud and AI infrastructure"
+        ],
+        "technology_tag_hints": [
+          "orchestration",
+          "automation software",
+          "switching"
+        ],
+        "use_case_hints": [
+          "service automation",
+          "network transformation"
+        ],
+        "importance_note": "Extreme Fabric strengthens the peer universe on the automation and operational-simplification side, complementing Ciena's software and control product lanes."
+      }
+    ]
+  },
+  {
+    "company_id": "juniper",
+    "name": "Juniper Networks",
+    "ticker": "JNPR",
+    "exchange": "NYSE",
+    "company_status": "active",
+    "prefer_fallback_description": true,
+    "description_fallback": "Juniper provides scalable and secure routers and networking systems for enterprise and service provider networks.",
+    "primary_market_focus_hints": [
+      "routing",
+      "switching",
+      "cloud networking"
+    ],
+    "company_source_ids": [
+      "src_juniper_routers_page"
+    ],
+    "sources": [
+      {
+        "source_id": "src_juniper_routers_page",
+        "title": "Network Routers | HPE Juniper Networking US",
+        "type": "company_page",
+        "url": "https://www.juniper.net/us/en/products/routers.html",
+        "date": "2026-04-09",
+        "notes": "Official Juniper routers page used for company-level context.",
+        "required": true,
+        "fetch_strategy": "direct_html"
+      },
+      {
+        "source_id": "src_juniper_mx_series_page",
+        "title": "MX Series Routers | HPE Juniper Networking US",
+        "type": "product_page",
+        "url": "https://www.juniper.net/us/en/products/routers/mx-series.html",
+        "date": "2026-04-09",
+        "notes": "Official MX Series product page.",
+        "required": true,
+        "fetch_strategy": "direct_html"
+      }
+    ],
+    "products": [
+      {
+        "product_id": "juniper_mx_series",
+        "product_name": "MX Series Routers",
+        "product_family": "Routing Platforms",
+        "segment_id": "peer_routing_and_switching",
+        "source_ids": [
+          "src_juniper_mx_series_page"
+        ],
+        "description_fallback": "Universal routers that provide high system capacity, density, automation, and performance for large-scale networking environments.",
+        "prefer_fallback_description": false,
+        "deployment_context_hints": [
+          "wide area networking",
+          "metro",
+          "service provider networks"
+        ],
+        "technology_tag_hints": [
+          "routing",
+          "switching"
+        ],
+        "use_case_hints": [
+          "wan scaling",
+          "network transformation"
+        ],
+        "importance_note": "MX Series is a representative Juniper routing platform and an appropriate peer for Ciena's routing- and edge-oriented product lanes."
+      }
+    ]
+  },
+  {
+    "company_id": "lumentum",
+    "name": "Lumentum",
+    "ticker": "LITE",
+    "exchange": "NASDAQ",
+    "company_status": "active",
+    "prefer_fallback_description": true,
+    "description_fallback": "Lumentum develops optical and photonic technologies used across cloud networking, telecom, industrial, and sensing markets.",
+    "primary_market_focus_hints": [
+      "optical components",
+      "optical networking",
+      "cloud networking"
+    ],
+    "company_source_ids": [
+      "src_lumentum_homepage"
+    ],
+    "sources": [
+      {
+        "source_id": "src_lumentum_homepage",
+        "title": "Homepage | Lumentum",
+        "type": "company_page",
+        "url": "https://www.lumentum.com/",
+        "date": "2026-04-09",
+        "notes": "Official Lumentum homepage for company context.",
+        "required": true,
+        "fetch_strategy": "direct_html"
+      },
+      {
+        "source_id": "src_lumentum_products_page",
+        "title": "Products | Lumentum",
+        "type": "product_page",
+        "url": "https://www.lumentum.com/en/products",
+        "date": "2026-04-09",
+        "notes": "Official Lumentum products page used as the canonical product source for the MVP.",
+        "required": true,
+        "fetch_strategy": "direct_html"
+      }
+    ],
+    "products": [
+      {
+        "product_id": "lumentum_optical_components",
+        "product_name": "Lumentum Optical Components",
+        "product_family": "Optical Components",
+        "segment_id": "peer_optical_components",
+        "source_ids": [
+          "src_lumentum_products_page"
+        ],
+        "description_fallback": "Optical and photonic technologies supporting AI, cloud, telecom, industrial, and sensing applications.",
+        "prefer_fallback_description": true,
+        "deployment_context_hints": [
+          "cloud and AI infrastructure",
+          "service provider networks"
+        ],
+        "technology_tag_hints": [
+          "optical components",
+          "photonics"
+        ],
+        "use_case_hints": [
+          "AI-driven networking",
+          "capacity expansion"
+        ],
+        "importance_note": "Lumentum is more of an ecosystem and component-layer peer than a direct platform peer, but it remains relevant for optical supply-chain comparisons."
+      }
+    ]
+  },
+  {
+    "company_id": "infinera",
+    "name": "Infinera",
+    "ticker": "INFN",
+    "exchange": "NASDAQ",
+    "company_status": "legacy_acquired_by_nokia",
+    "description_fallback": "Infinera was an optical networking company with coherent optical engines, transport systems, software, and services before its acquisition by Nokia.",
+    "prefer_fallback_description": true,
+    "primary_market_focus_hints": [
+      "optical networking",
+      "coherent optics",
+      "cloud networking"
+    ],
+    "company_source_ids": [
+      "src_infinera_fy24_results_pdf",
+      "src_infinera_legacy_notice_page"
+    ],
+    "sources": [
+      {
+        "source_id": "src_infinera_fy24_results_pdf",
+        "title": "Infinera Corporation Fourth Quarter and Fiscal 2024 Financial Results",
+        "type": "investor_pdf",
+        "url": "https://www.infinera.com/pdfs/pr20250227-Infinera-Corporation-Fourth-Quarter-and-Fiscal-2024-Financial-Results.pdf",
+        "date": "2025-02-27",
+        "notes": "Official Infinera FY24 results PDF used as a legacy peer source.",
+        "required": true,
+        "fetch_strategy": "proxy_markdown"
+      },
+      {
+        "source_id": "src_infinera_legacy_notice_page",
+        "title": "Infinera Terms and Conditions for Suppliers",
+        "type": "legacy_notice_page",
+        "url": "https://www.infinera.com/terms-and-conditions/",
+        "date": "2026-04-09",
+        "notes": "Official Infinera page confirming legacy status after acquisition by Nokia.",
+        "required": false,
+        "fetch_strategy": "direct_html"
+      }
+    ],
+    "products": [
+      {
+        "product_id": "infinera_ice_x",
+        "product_name": "ICE-X coherent optics",
+        "product_family": "Coherent Optics",
+        "segment_id": "peer_optical_networking",
+        "source_ids": [
+          "src_infinera_fy24_results_pdf"
+        ],
+        "description_fallback": "Infinera coherent optical engine and pluggables family referenced in FY24 results, including ICE-X 400G and 800G pluggables.",
+        "prefer_fallback_description": true,
+        "deployment_context_hints": [
+          "datacenter interconnect",
+          "service provider networks",
+          "cloud and AI infrastructure"
+        ],
+        "technology_tag_hints": [
+          "coherent optics",
+          "pluggable optics",
+          "optical transport"
+        ],
+        "use_case_hints": [
+          "capacity expansion",
+          "AI-driven networking"
+        ],
+        "importance_note": "Infinera remains a useful legacy optical peer, but the registry marks it explicitly as acquired so you can handle historical and current peers separately."
+      }
+    ]
+  }
+]

@@ -1,0 +1,87 @@
+{
+  "workspace": "technology",
+  "standard_name": "ICB",
+  "standard_version": "v5.0",
+  "publication_date": "2026-03",
+  "industry_code": "10",
+  "industry_label": "Technology",
+  "master_config_path": "technology/master/master_config.json",
+  "sector_count": 2,
+  "subsector_count": 8,
+  "sectors": [
+    {
+      "sector_code": "101010",
+      "sector_label": "Software and Computer Services",
+      "sector_dir": "technology/sectors/101010_software_and_computer_services",
+      "sector_config_path": "technology/sectors/101010_software_and_computer_services/sector_config.json",
+      "subsector_count": 3,
+      "subsectors": [
+        {
+          "subsector_code": "10101010",
+          "subsector_label": "Computer Services",
+          "subsector_dir": "technology/sectors/101010_software_and_computer_services/subsectors/10101010_computer_services",
+          "pipeline_config_path": "technology/sectors/101010_software_and_computer_services/subsectors/10101010_computer_services/pipeline_config.json",
+          "status": "scaffolded"
+        },
+        {
+          "subsector_code": "10101015",
+          "subsector_label": "Software",
+          "subsector_dir": "technology/sectors/101010_software_and_computer_services/subsectors/10101015_software",
+          "pipeline_config_path": "technology/sectors/101010_software_and_computer_services/subsectors/10101015_software/pipeline_config.json",
+          "status": "scaffolded"
+        },
+        {
+          "subsector_code": "10101020",
+          "subsector_label": "Consumer Digital Services",
+          "subsector_dir": "technology/sectors/101010_software_and_computer_services/subsectors/10101020_consumer_digital_services",
+          "pipeline_config_path": "technology/sectors/101010_software_and_computer_services/subsectors/10101020_consumer_digital_services/pipeline_config.json",
+          "status": "scaffolded"
+        }
+      ]
+    },
+    {
+      "sector_code": "101020",
+      "sector_label": "Technology Hardware and Equipment",
+      "sector_dir": "technology/sectors/101020_technology_hardware_and_equipment",
+      "sector_config_path": "technology/sectors/101020_technology_hardware_and_equipment/sector_config.json",
+      "subsector_count": 5,
+      "subsectors": [
+        {
+          "subsector_code": "10102010",
+          "subsector_label": "Semiconductors",
+          "subsector_dir": "technology/sectors/101020_technology_hardware_and_equipment/subsectors/10102010_semiconductors",
+          "pipeline_config_path": "technology/sectors/101020_technology_hardware_and_equipment/subsectors/10102010_semiconductors/pipeline_config.json",
+          "status": "scaffolded"
+        },
+        {
+          "subsector_code": "10102015",
+          "subsector_label": "Electronic Components",
+          "subsector_dir": "technology/sectors/101020_technology_hardware_and_equipment/subsectors/10102015_electronic_components",
+          "pipeline_config_path": "technology/sectors/101020_technology_hardware_and_equipment/subsectors/10102015_electronic_components/pipeline_config.json",
+          "status": "scaffolded"
+        },
+        {
+          "subsector_code": "10102020",
+          "subsector_label": "Production Technology Equipment",
+          "subsector_dir": "technology/sectors/101020_technology_hardware_and_equipment/subsectors/10102020_production_technology_equipment",
+          "pipeline_config_path": "technology/sectors/101020_technology_hardware_and_equipment/subsectors/10102020_production_technology_equipment/pipeline_config.json",
+          "status": "scaffolded"
+        },
+        {
+          "subsector_code": "10102030",
+          "subsector_label": "Computer Hardware",
+          "subsector_dir": "technology/sectors/101020_technology_hardware_and_equipment/subsectors/10102030_computer_hardware",
+          "pipeline_config_path": "technology/sectors/101020_technology_hardware_and_equipment/subsectors/10102030_computer_hardware/pipeline_config.json",
+          "status": "scaffolded"
+        },
+        {
+          "subsector_code": "10102035",
+          "subsector_label": "Electronic Office Equipment",
+          "subsector_dir": "technology/sectors/101020_technology_hardware_and_equipment/subsectors/10102035_electronic_office_equipment",
+          "pipeline_config_path": "technology/sectors/101020_technology_hardware_and_equipment/subsectors/10102035_electronic_office_equipment/pipeline_config.json",
+          "status": "scaffolded"
+        }
+      ]
+    }
+  ]
+}

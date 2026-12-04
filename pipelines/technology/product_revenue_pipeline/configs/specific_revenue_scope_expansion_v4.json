@@ -1,0 +1,22 @@
+{
+  "note": "Official-source-checked names and period rules only; no hard-coded revenue amounts. Broader named suites remain distinct from individual SKUs.",
+  "scopes": [
+    {"ticker":"BSY","scope_id":"BSY:els_e365","product_name":"Bentley ELS and E365 subscriptions","granularity":"bundled_portfolio","aliases":["Enterprise License Subscriptions E365 Subscriptions"],"scope_note":"Combined enterprise licensing/subscription programs. Not revenue for any underlying Bentley software application."},
+    {"ticker":"BSY","scope_id":"BSY:select","product_name":"Bentley SELECT subscriptions","granularity":"branded_service_suite","aliases":["SELECT Subscriptions"],"scope_note":"Named maintenance/subscription program spanning multiple software products."},
+    {"ticker":"TWLO","scope_id":"TWLO:segment","product_name":"Twilio Segment","granularity":"platform_family","aliases":["Segment"],"scope_note":"Twilio's named customer-data platform reporting category, not a generic company segment or individual CDP SKU."},
+    {"ticker":"U","scope_id":"U:create_solutions","product_name":"Unity Create Solutions","granularity":"bundled_portfolio","aliases":["Create Solutions"],"scope_note":"Issuer's named product/service portfolio. Not Unity 6 engine revenue."},
+    {"ticker":"U","scope_id":"U:grow_solutions","product_name":"Unity Grow Solutions","granularity":"bundled_portfolio","aliases":["Grow Solutions"],"scope_note":"Combined advertising portfolio. Does not equal Unity Vector or any ad network individually."},
+    {"ticker":"MU","scope_id":"MU:hbm_family","product_name":"Micron HBM family","granularity":"product_family","aliases":["Micron HBM"],"narrative_aliases":["Micron HBM"],"scope_note":"All Micron high-bandwidth-memory products in the stated period, not any HBM generation or model. A reported milestone is retained as a lower bound."}
+  ],
+  "ir_seeds": [
+    {"ticker":"MU","source_url":"https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Second-Quarter-of-Fiscal-2025-03-20-2025/default.aspx"},
+    {"ticker":"U","source_url":"https://investors.unity.com/news/news-details/2026/Unity-Reports-Fourth-Quarter-and-Fiscal-Year-2025-Financial-Results/default.aspx"},
+    {"ticker":"U","source_url":"https://investors.unity.com/news/news-details/2025/Unity-Reports-Second-Quarter-2025-Financial-Results/default.aspx"},
+    {"ticker":"U","source_url":"https://investors.unity.com/news/news-details/2025/Unity-Reports-Third-Quarter-2025-Financial-Results/default.aspx"},
+    {"ticker":"U","source_url":"https://investors.unity.com/news/news-details/2026/Unity-Reports-First-Quarter-2026-Financial-Results/default.aspx"},
+    {"ticker":"U","source_url":"https://investors.unity.com/news/news-details/2026/Unity-Reports-Second-Quarter-2026-Financial-Results/default.aspx"}
+  ],
+  "narrative_sources": [
+    {"source_id":"MU_FQ22025_HBM","ticker":"MU","source_url":"https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Second-Quarter-of-Fiscal-2025-03-20-2025/default.aspx","source_type":"official_earnings_release","filing_date":"2025-03-20","period_type":"Q","fiscal_year":"2025","fiscal_period":"Q2","period_start":"2024-11-29","period_end":"2025-02-27","period_phrases":["March 20, 2025","second quarter of fiscal 2025","February 27, 2025"],"claim_period_terms":["fiscal Q2"],"scope_ids":["MU:hbm_family"]}
+  ]
+}

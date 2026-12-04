@@ -33,3 +33,7 @@ fly.toml
 *.db-journal
 *.db-wal
 *.sqlite
+frontend/
+pipelines/
+prototypes/
+docs/

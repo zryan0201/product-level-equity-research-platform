@@ -18,3 +18,22 @@ venv/
 
 # Scratch SEC-fetch chunk lists (regenerated on demand)
 data/sec_ext/sw_chunks/
+
+# Local settings, credentials and generated artifacts
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.coverage
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+*.log
+pipelines/technology/data/raw/
+pipelines/technology/technology/outputs/
+prototypes/mobile-evidence-pipeline/data/raw/
+prototypes/mobile-evidence-pipeline/data/processed/mobile_api/
+prototypes/mobile-evidence-pipeline/flutter_app/assets/data/
+**/Generated.xcconfig
+**/flutter_export_environment.sh

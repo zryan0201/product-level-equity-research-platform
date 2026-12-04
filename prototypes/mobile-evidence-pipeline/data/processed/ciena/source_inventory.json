@@ -1,0 +1,200 @@
+[
+  {
+    "source_id": "src_company_home_2026",
+    "title": "Ciena Official Website",
+    "type": "company_homepage",
+    "url": "https://www.ciena.com/",
+    "date": "2026-04-09",
+    "notes": "Official corporate homepage used for company context and validation.",
+    "roles": [
+      "company_header"
+    ],
+    "required": true,
+    "fetch_strategy": "direct_html"
+  },
+  {
+    "source_id": "src_investor_relations_home_2026",
+    "title": "Investor Relations - Ciena Corporation",
+    "type": "investor_relations_homepage",
+    "url": "https://investor.ciena.com/",
+    "date": "2026-04-09",
+    "notes": "Official investor relations landing page.",
+    "roles": [
+      "company_header"
+    ],
+    "required": false,
+    "fetch_strategy": "proxy_markdown"
+  },
+  {
+    "source_id": "src_annual_reports_page_2026",
+    "title": "Latest Annual Reports - Ciena Corporation",
+    "type": "annual_reports_index",
+    "url": "https://investor.ciena.com/financials/latest-annual-reports",
+    "date": "2026-04-09",
+    "notes": "Official annual reports index page on Ciena investor relations.",
+    "roles": [
+      "company_header"
+    ],
+    "required": false,
+    "fetch_strategy": "proxy_markdown"
+  },
+  {
+    "source_id": "src_10k_2025",
+    "title": "2025 Form 10-K",
+    "type": "sec_filing_10k",
+    "url": "https://www.sec.gov/Archives/edgar/data/936395/000162828025056698/cien-20251101.htm",
+    "date": "2025-12-12",
+    "notes": "Primary operating-segment and product reference for the anchor-company build.",
+    "roles": [
+      "company_header",
+      "segment_extraction",
+      "product_extraction"
+    ],
+    "required": true,
+    "fetch_strategy": "direct_html"
+  },
+  {
+    "source_id": "src_investor_presentation_2026",
+    "title": "2026 Investor Presentation",
+    "type": "investor_presentation",
+    "url": "https://investor.ciena.com/static-files/0dec04bf-c85a-4c6b-ac09-54fe5b51da70",
+    "date": "2026-01-30",
+    "notes": "Official investor presentation for current business framing.",
+    "roles": [
+      "company_header",
+      "product_extraction"
+    ],
+    "required": false,
+    "fetch_strategy": "proxy_markdown"
+  },
+  {
+    "source_id": "src_q1_2026_earnings_presentation",
+    "title": "Fiscal Q1 2026 Earnings Presentation",
+    "type": "earnings_presentation",
+    "url": "https://investor.ciena.com/static-files/9c9f7be4-4b16-4506-904f-b4269a5716e6",
+    "date": "2026-03-05",
+    "notes": "Official earnings presentation with current performance and product commentary.",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": false,
+    "fetch_strategy": "proxy_markdown"
+  },
+  {
+    "source_id": "src_q1_2026_transcript",
+    "title": "Q1 2026 Earnings Call Transcript",
+    "type": "earnings_call_transcript",
+    "url": "https://investor.ciena.com/static-files/16b070cb-daaf-422c-a580-b2bdc4d4e673",
+    "date": "2026-03-05",
+    "notes": "Official transcript for management and analyst commentary.",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": false,
+    "fetch_strategy": "proxy_markdown"
+  },
+  {
+    "source_id": "src_ai_networking_press_release_2026",
+    "title": "Ciena Solidifies AI Networking Leadership, Unveils New Innovations for High-Speed Connectivity",
+    "type": "press_release",
+    "url": "https://www.ciena.com/about/newsroom/press-releases/ciena-solidifies-ai-networking-leadership-unveils-new-innovations-for-high-speed-connectivity",
+    "date": "2026-03-10",
+    "notes": "Official press release highlighting current innovations such as pluggables, optical engines, and automation.",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": false,
+    "fetch_strategy": "direct_html"
+  },
+  {
+    "source_id": "src_wavelogic_product_page",
+    "title": "WaveLogic—Advancing the Adaptive Network",
+    "type": "product_page",
+    "url": "https://www.ciena.com/products/wavelogic",
+    "date": "2026-04-09",
+    "notes": "Official WaveLogic family product page.",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": true,
+    "fetch_strategy": "direct_html"
+  },
+  {
+    "source_id": "src_6500_product_page",
+    "title": "6500 Family of Packet-Optical Platforms",
+    "type": "product_page",
+    "url": "https://www.ciena.com/products/6500",
+    "date": "2026-04-09",
+    "notes": "Official 6500 product page.",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": true,
+    "fetch_strategy": "direct_html"
+  },
+  {
+    "source_id": "src_waveserver_product_page",
+    "title": "Waveserver high-capacity, compact modular transport devices",
+    "type": "product_page",
+    "url": "https://www.ciena.com/products/waveserver",
+    "date": "2026-04-09",
+    "notes": "Official Waveserver product page.",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": true,
+    "fetch_strategy": "direct_html"
+  },
+  {
+    "source_id": "src_waverouter_product_page",
+    "title": "WaveRouter family",
+    "type": "product_page",
+    "url": "https://www.ciena.com/products/waverouter",
+    "date": "2026-04-09",
+    "notes": "Official WaveRouter family product page.",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": true,
+    "fetch_strategy": "direct_html"
+  },
+  {
+    "source_id": "src_navigator_ncs_product_page",
+    "title": "Navigator Network Control Suite",
+    "type": "product_page",
+    "url": "https://www.ciena.com/products/navigator-ncs",
+    "date": "2026-04-09",
+    "notes": "Official Navigator NCS product page.",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": true,
+    "fetch_strategy": "direct_html"
+  },
+  {
+    "source_id": "src_blue_planet_orchestration_product_page",
+    "title": "Intent-driven orchestration",
+    "type": "product_page",
+    "url": "https://www.blueplanet.com/products/orchestration.html",
+    "date": "2026-04-09",
+    "notes": "Official Blue Planet orchestration page used as a representative Blue Planet product source.",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": true,
+    "fetch_strategy": "direct_html"
+  },
+  {
+    "source_id": "src_ciena_services_product_page",
+    "title": "Ciena Services",
+    "type": "product_page",
+    "url": "https://www.ciena.com/products/ciena-services",
+    "date": "2026-04-09",
+    "notes": "Official Ciena Services page used as a representative Global Services source.",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": true,
+    "fetch_strategy": "direct_html"
+  }
+]
