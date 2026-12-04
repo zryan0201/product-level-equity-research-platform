@@ -169,7 +169,7 @@ export default function CompanyPage() {
         </InsightFrame>
 
         {/* REVENUE MIX (drill-down) — the page ends here; everything else is one click in */}
-        {offerings?.status === "available" && offerings.serving_policy?.catalog_mode !== "augment" ? null : revSources.length > 0 ? (
+        {offerings?.status === "available" && offerings.serving_policy?.catalog_mode !== "augment" ? null : revSources.length > 0 || !!profile.market_revenue_quality?.excluded_periods.length ? (
           <RevenueMix
             key={`mix:${t}`}
             sources={revSources}
@@ -178,6 +178,7 @@ export default function CompanyPage() {
             secCik={c.sec_cik}
             breakdownSource={profile.revenue_breakdown_source ?? null}
             breakdownCurrency={profile.revenue_breakdown_currency ?? "USD"}
+            marketQuality={profile.market_revenue_quality}
             onPickCompany={(x) => navigate(`/company/${x}`)}
           />
         ) : (

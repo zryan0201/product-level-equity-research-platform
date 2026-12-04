@@ -3,15 +3,14 @@ import fs from "node:fs";
 import path from "node:path";
 import {createHash} from "node:crypto";
 import {createRequire} from "node:module";
+import {protectedSnapshotPaths} from "./backend-fixtures.mjs";
 
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const base=process.env.UI_BASE || "http://127.0.0.1:5175";
 const api=process.env.API_BASE || "http://127.0.0.1:8011";
 const out=path.resolve(process.env.VERIFY_OUT || "verification/research"); fs.mkdirSync(out,{recursive:true});
-const protectedFiles=["../app_backend/product_intel.db",...['company_information','offering_profiles','product_revenue'].flatMap(dir=>{
-  const root=`../app_backend/data/${dir}`;const p=JSON.parse(fs.readFileSync(`${root}/current.json`));return [`${root}/current.json`,`${root}/${p.file}`];
-})];
+const protectedFiles=protectedSnapshotPaths();
 const hashes=()=>Object.fromEntries(protectedFiles.map(f=>[f,createHash("sha256").update(fs.readFileSync(f)).digest("hex")]));
 const before=hashes();
 const browser=await chromium.launch({headless:true,channel:process.env.BROWSER_CHANNEL || "chrome"});

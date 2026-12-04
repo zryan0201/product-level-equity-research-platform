@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import type { RevenueSource, Comparable, SegmentSeries } from "../api/types";
+import type { CompanyProfile, RevenueSource, Comparable, SegmentSeries } from "../api/types";
 import { money } from "../lib/format";
 import RevenueChart from "./RevenueChart";
 
@@ -33,10 +33,11 @@ interface Props {
   secCik?: number | null;
   breakdownSource?: string | null;
   breakdownCurrency?: string;
+  marketQuality?: CompanyProfile["market_revenue_quality"];
   onPickCompany: (t: string) => void;
 }
 
-export default function RevenueMix({ sources, matches, segments = [], secCik, breakdownSource, breakdownCurrency = "USD", onPickCompany }: Props) {
+export default function RevenueMix({ sources, matches, segments = [], secCik, breakdownSource, breakdownCurrency = "USD", marketQuality, onPickCompany }: Props) {
   const [open, setOpen] = useState<number | null>(0);
   const total = useMemo(
     () => sources.reduce((s, r) => s + (r.revenue_usd_millions || 0), 0),
@@ -45,6 +46,8 @@ export default function RevenueMix({ sources, matches, segments = [], secCik, br
   const sec = breakdownSource?.startsWith("market_platform") ?? false;
   const secLatestQ = breakdownSource === "market_platform_latest_quarter";
   const fxConverted = sec && breakdownCurrency !== "USD";
+  const listedShares = sec && marketQuality?.share_basis === "listed_segments_only";
+  const held = marketQuality?.excluded_periods.length ?? 0;
 
   return (
     <section className="card p-5">
@@ -54,11 +57,12 @@ export default function RevenueMix({ sources, matches, segments = [], secCik, br
           {sec && (
             <span className="chip !py-0 !text-[10px] !border-good/50 !text-good normal-case tracking-normal"
               title={secLatestQ
-                ? "Extracted verbatim from SEC filings; fewer than 4 quarters disclosed, so shares are from the latest disclosed quarter"
-                : "Extracted verbatim from SEC 10-Q/10-K segment disclosures; segments sum to reported total revenue (TTM of latest 4 quarters)"}>
-              {secLatestQ ? "SEC-disclosed · latest quarter" : "SEC-disclosed · TTM"}
+                ? "Filing-based segment amounts from the latest usable quarter"
+                : "Filing-based segment amounts from four consecutive, comparable quarters"}>
+              {secLatestQ ? "Filing-based · latest usable quarter" : "Filing-based · TTM"}
             </span>
           )}
+          {sec && marketQuality?.period_end && <span>Ended {marketQuality.period_end}</span>}
           {fxConverted && (
             <span className="chip !py-0 !text-[10px] !border-accent2/50 !text-accent2 normal-case tracking-normal"
               title={`Filed in ${breakdownCurrency}; converted to USD at the quarterly-average exchange rate (Yahoo Finance). Shares are currency-neutral; USD totals are approximate.`}>
@@ -68,19 +72,22 @@ export default function RevenueMix({ sources, matches, segments = [], secCik, br
         </div>
         {total > 0 && <div className="text-sm text-dim" title="Sum of listed categories; not necessarily an exhaustive, non-overlapping company total.">Listed amounts · <span className="text-ink font-semibold">{money(total * 1e6)}</span></div>}
       </div>
+      {listedShares && <p className="text-xs text-dim mt-2">Percentages are shares of the listed segments, not of company revenue.</p>}
+      {held > 0 && <p className="text-xs text-warn mt-2">Excluded {held} market breakdown period{held === 1 ? "" : "s"} pending data review.</p>}
+      {sources.length === 0 && <p className="text-sm text-dim mt-2">No usable revenue breakdown is available in this snapshot.</p>}
 
       {/* stacked total bar */}
       <div className="flex h-2.5 rounded-full overflow-hidden bg-panel2 my-3">
         {sources.map((s, i) => (
-          <div key={s.id} title={`${s.name} · ${s.percent?.toFixed(1)}%`}
-            style={{ width: `${Math.max(0.5, s.percent ?? 0)}%`, background: SEG_COLORS[i % SEG_COLORS.length] }} />
+          <div key={s.id} title={s.name}
+            style={{ width: `${(listedShares ? s.share_of_disclosed_pct : s.percent) ?? 0}%`, background: SEG_COLORS[i % SEG_COLORS.length] }} />
         ))}
       </div>
 
       <div className="divide-y divide-edge/40">
         {sources.map((s, i) => (
           <SegmentRow
-            key={s.id} source={s} color={SEG_COLORS[i % SEG_COLORS.length]}
+            key={s.id} source={s} share={listedShares ? s.share_of_disclosed_pct : s.percent} color={SEG_COLORS[i % SEG_COLORS.length]}
             matches={matches}
             series={segments.find((g) => g.name.toLowerCase() === s.name.toLowerCase()) ?? null}
             secCik={secCik ?? null}
@@ -93,16 +100,16 @@ export default function RevenueMix({ sources, matches, segments = [], secCik, br
 }
 
 function SegmentRow({
-  source, color, matches, series, secCik, isOpen, onToggle, onPickCompany,
+  source, share, color, matches, series, secCik, isOpen, onToggle, onPickCompany,
 }: {
-  source: RevenueSource; color: string; matches: Comparable[];
+  source: RevenueSource; share: number | null; color: string; matches: Comparable[];
   series: SegmentSeries | null; secCik: number | null;
   isOpen: boolean; onToggle: () => void; onPickCompany: (t: string) => void;
 }) {
   const segTok = useMemo(() => new Set([...tokens(source.name), ...tokens(source.products)]), [source]);
   // Allocations and company-level forecasts are not segment observations.
   const verifiedPoints = useMemo(() => series?.breakdown_type === "market_platform" && series.unit === "usd_millions"
-    ? series.quarterly.filter(q => ["disclosed", "derived"].includes(q.method ?? "") &&
+    ? series.quarterly.filter(q => ["disclosed", "reported", "derived"].includes(q.method ?? "") &&
         q.source_accession && Number.isFinite(q.revenue) && q.revenue >= 0) : [], [series]);
   const real = verifiedPoints.length ? series : null;
   const segCurrency = real?.currency && real.currency !== "USD" ? real.currency : null;
@@ -142,11 +149,11 @@ function SegmentRow({
           </span>
           <span className="text-dim shrink-0 tabular-nums">
             {source.revenue_usd_millions != null && <span className="text-ink">{money(source.revenue_usd_millions * 1e6)}</span>}
-            <span className="text-faint"> · {source.percent != null ? source.percent.toFixed(1) + "%" : "—"}</span>
+            <span className="text-faint"> · {share != null ? share.toFixed(1) + "%" : "—"}</span>
           </span>
         </div>
         <div className="h-2 rounded-full bg-panel2 overflow-hidden">
-          <div className="h-full rounded-full transition-all" style={{ width: `${Math.min(100, source.percent ?? 0)}%`, background: color }} />
+          <div className="h-full rounded-full transition-all" style={{ width: `${Math.min(100, share ?? 0)}%`, background: color }} />
         </div>
         {!isOpen && (
           <span className="text-xs text-accent2/80 group-hover:text-accent2 transition mt-1.5 inline-block">find peers →</span>

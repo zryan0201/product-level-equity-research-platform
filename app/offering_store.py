@@ -21,11 +21,16 @@ def _load(path, sha, modified_ns, size):
     if hashlib.sha256(raw).hexdigest()!=sha:raise ValueError("Offering checksum mismatch")
     def invalid(value):raise ValueError("Nonfinite offering value")
     data = json.loads(raw,parse_constant=invalid)
-    if data.get("schema_version")!=1 or not isinstance(data.get("companies"),dict):
+    if not isinstance(data, dict) or data.get("schema_version")!=1 or not isinstance(data.get("companies"),dict):
         raise ValueError("Unsupported offering schema")
     for ticker,profile in data["companies"].items():
-        if ticker!=profile.get("ticker") or not isinstance(profile.get("offerings"),list):
+        if not isinstance(profile, dict) or ticker!=profile.get("ticker") or not isinstance(profile.get("offerings"),list):
             raise ValueError("Offering identity mismatch")
+        policy = profile.get("serving_policy", {})
+        if not isinstance(policy, dict) or policy.get("legacy_peer_policy", "quarantine") not in (
+            "quarantine", "retain_labeled",
+        ):
+            raise ValueError("Unknown legacy comparison policy")
         ids={o["id"] for o in profile["offerings"]}
         if len(ids)!=len(profile["offerings"]):raise ValueError("Duplicate offering")
         for o in profile["offerings"]:
@@ -41,6 +46,8 @@ def snapshot():
     pointer_path=directory/"current.json"
     if not pointer_path.exists():return {},{}
     pointer=json.loads(pointer_path.read_text())
+    if not isinstance(pointer, dict):
+        raise ValueError("Invalid offering manifest")
     filename=pointer.get("file","")
     if pointer.get("schema_version")!=1 or not re.fullmatch(r"offerings-[a-f0-9]{20}\.json",filename):
         raise ValueError("Invalid offering manifest")

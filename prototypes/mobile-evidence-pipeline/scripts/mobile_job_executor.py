@@ -16,7 +16,7 @@ from scripts.build_company_anchor import build_company_anchor
 from scripts.build_full_pipeline import run_full_pipeline
 from scripts.build_mobile_agent_state import build_mobile_agent_state
 from scripts.build_robinhood_anchor import build_robinhood_anchor
-from scripts.config import company_fetch_cache_dir, company_source_inventory_path
+from scripts.config import company_fetch_cache_dir, reusable_company_inventory
 from scripts.mobile_job_store import job_template_for_company, update_job_record
 # The local runners publish to shared output paths.
 _EXECUTOR = ThreadPoolExecutor(max_workers=1, thread_name_prefix="mobile-job")
@@ -136,7 +136,7 @@ def _execute_cisco(job_id: str) -> None:
         company_name="Cisco Systems",
         ticker="CSCO",
         official_domains=["cisco.com"],
-        source_inventory_path=company_source_inventory_path("cisco"),
+        source_inventory_path=reusable_company_inventory("cisco"),
         fetch_cache_dir=company_fetch_cache_dir("cisco"),
         refresh=False,
         fail_fast=False,

@@ -3,6 +3,23 @@ from collections import Counter
 import hashlib
 import json
 
+from fastapi import HTTPException
+
+from app import offering_store
+
+
+def require_comparison_policy():
+    """Do not fall back to unquarantined legacy data when policy cannot be read."""
+    try:
+        profiles, release = offering_store.snapshot()
+        if not release:
+            raise ValueError("Missing comparison serving policy")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise HTTPException(
+            503, "Comparison policy unavailable; legacy status cannot be safely resolved",
+        ) from exc
+    return profiles, release
+
 
 def normalized(value):
     return " ".join((value or "").casefold().split())

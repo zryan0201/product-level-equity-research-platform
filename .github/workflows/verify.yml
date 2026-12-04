@@ -1,0 +1,53 @@
+name: Verify release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            pipelines/technology/requirements.txt
+            pipelines/technology/product_revenue_pipeline/requirements.txt
+            prototypes/mobile-evidence-pipeline/requirements.txt
+      - name: Install Python dependencies
+        run: >-
+          python -m pip install -r requirements.txt
+          -r pipelines/technology/requirements.txt
+          -r pipelines/technology/product_revenue_pipeline/requirements.txt
+          -r prototypes/mobile-evidence-pipeline/requirements.txt
+      - name: Serving API and ETL
+        run: python -m pytest -q
+      - name: Technology extraction and revenue
+        working-directory: pipelines/technology
+        run: python -m pytest -q
+      - name: Mobile evidence prototype
+        working-directory: prototypes/mobile-evidence-pipeline
+        run: python -m unittest discover -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Web application
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run typecheck
+          npm run test:research
+          npm run build

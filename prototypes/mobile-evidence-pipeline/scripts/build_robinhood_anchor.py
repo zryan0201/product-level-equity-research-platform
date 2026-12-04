@@ -21,6 +21,7 @@ from scripts.config import (
     company_segments_path,
     company_source_inventory_path,
     company_sources_path,
+    reusable_company_inventory,
 )
 
 
@@ -34,7 +35,7 @@ def build_robinhood_anchor(*, refresh: bool = False, fail_fast: bool = False) ->
         official_domains=["robinhood.com", "aboutrobinhood.com", "investors.robinhood.com"],
         refresh=refresh,
         fail_fast=fail_fast,
-        source_inventory_path=company_source_inventory_path(company_id),
+        source_inventory_path=reusable_company_inventory(company_id),
         fetch_cache_dir=company_fetch_cache_dir(company_id),
         output_paths={
             "company_profile": company_profile_path(company_id),

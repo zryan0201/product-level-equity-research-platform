@@ -108,6 +108,8 @@ GENERIC_PRODUCT_NAMES = {
 COMPANY_DESCRIPTION_POSITIVE_HINTS = {
     "company",
     "technology",
+    "technologies",
+    "designs and sells",
     "leader",
     "provider",
     "platform",
@@ -137,6 +139,9 @@ COMPANY_DESCRIPTION_NEGATIVE_HINTS = {
     "auditor",
     "audit committee",
     "risk factors",
+    "beliefs and assumptions",
+    "forward-looking statements",
+    "safe harbor",
     "page not found",
     "cookies",
     "cookie preferences",
@@ -493,6 +498,18 @@ def extract_company_description(
 ) -> str:
     """Extract a generic company description from 10-K or homepage text."""
     candidates: list[tuple[int, str]] = []
+    for heading in re.finditer(r"\bitem\s+1\s*[.:\-]?\s*business\b", ten_k_text, re.IGNORECASE):
+        excerpt = ten_k_text[heading.end():heading.end() + 1500]
+        excerpt = re.split(r"\bitem\s+1a\b", excerpt, maxsplit=1, flags=re.IGNORECASE)[0]
+        excerpt = re.sub(r"^\s*(?:general|business overview|overview)\b[\s:]+", "", excerpt, flags=re.IGNORECASE)
+        company_prefix = next(iter(company_name.casefold().split()), "")
+        for sentence in candidate_sentences(excerpt, limit=8):
+            candidate = replace_first_person(sentence, company_name)
+            if (
+                company_prefix and candidate.casefold().startswith(company_prefix)
+                and score_company_description(candidate, company_name) >= 35
+            ):
+                return candidate
 
     for source in source_inventory:
         if source.get("type") != "company_homepage":
@@ -544,8 +561,9 @@ def extract_company_description(
                     normalize_text(match.group(1)),
                     company_name,
                 )
-                score = score_company_description(candidate, company_name) + 20
-                candidates.append((score, candidate))
+                score = score_company_description(candidate, company_name)
+                if score >= 25:
+                    candidates.append((score + 20, candidate))
 
         candidate = select_best_company_description_candidate(
             ten_k_text,
@@ -941,8 +959,8 @@ def write_outputs(
     write_json(output_paths["products"], products)
     write_json(output_paths["sources"], source_inventory)
     write_json(output_paths["master"], master_record)
-    write_json(output_paths["source_inventory"], source_inventory)
     if discovery_report is not None:
+        write_json(output_paths["source_inventory"], source_inventory)
         write_json(output_paths["discovery_report"], discovery_report)
 
 

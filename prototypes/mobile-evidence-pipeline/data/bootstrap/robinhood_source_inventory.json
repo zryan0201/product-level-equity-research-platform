@@ -1,0 +1,134 @@
+[
+  {
+    "source_id": "src_sec_filing_10k_20260218",
+    "title": "2026-02-18 Form 10-K - Robinhood Markets, Inc. (10-K)",
+    "type": "sec_filing_10k",
+    "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/hood-20251231.htm",
+    "date": "2026-02-18",
+    "roles": [
+      "company_header",
+      "segment_extraction",
+      "product_extraction"
+    ],
+    "required": true,
+    "fetch_strategy": "proxy_markdown",
+    "notes": "Discovered from SEC submissions feed for ticker HOOD. Prompt explicitly requested 10-K."
+  },
+  {
+    "source_id": "src_company_homepage_go_home",
+    "title": "Go Home",
+    "type": "company_homepage",
+    "url": "https://robinhood.com/",
+    "date": "2026-04-21",
+    "roles": [
+      "company_header"
+    ],
+    "required": true,
+    "fetch_strategy": "direct_html",
+    "notes": "Prompt requested company_homepage. Found in official sitemap. Found by crawling an official listing page."
+  },
+  {
+    "source_id": "src_investor_relations_homepage_investor_relations",
+    "title": "Investor Relations",
+    "type": "investor_relations_homepage",
+    "url": "https://investors.robinhood.com/",
+    "date": "2026-04-21",
+    "roles": [
+      "company_header"
+    ],
+    "required": false,
+    "fetch_strategy": "proxy_markdown",
+    "notes": "Prompt requested investor_relations_homepage. Matched prompt terms: investor. Found by crawling an official listing page."
+  },
+  {
+    "source_id": "src_product_page_robinhood_wallet_self_custody_crypto_wallet",
+    "title": "Robinhood Wallet | Self-custody crypto wallet",
+    "type": "product_page",
+    "url": "https://robinhood.com/us/en/wallet/",
+    "date": "2026-04-21",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": false,
+    "fetch_strategy": "direct_html",
+    "notes": "Prompt requested product_page. Found by crawling an official listing page."
+  },
+  {
+    "source_id": "src_product_page_robinhood_strategies_this_is_more_than_a_robo_advisor",
+    "title": "Robinhood Strategies | This Is More Than a \"Robo Advisor\"",
+    "type": "product_page",
+    "url": "https://robinhood.com/us/en/strategies/",
+    "date": "2026-04-21",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": false,
+    "fetch_strategy": "direct_html",
+    "notes": "Prompt requested product_page. Found by crawling an official listing page."
+  },
+  {
+    "source_id": "src_product_page_predict",
+    "title": "Predict",
+    "type": "product_page",
+    "url": "https://robinhood.com/us/en/prediction-markets/",
+    "date": "2026-04-21",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": false,
+    "fetch_strategy": "direct_html",
+    "notes": "Prompt requested product_page. Found by crawling an official listing page."
+  },
+  {
+    "source_id": "src_product_page_platinum_card",
+    "title": "Platinum Card",
+    "type": "product_page",
+    "url": "https://robinhood.com/us/en/creditcard/platinum/",
+    "date": "2026-04-21",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": false,
+    "fetch_strategy": "direct_html",
+    "notes": "Prompt requested product_page. Found by crawling an official listing page."
+  },
+  {
+    "source_id": "src_product_page_legend",
+    "title": "Legend",
+    "type": "product_page",
+    "url": "https://robinhood.com/us/en/legend/",
+    "date": "2026-04-21",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": false,
+    "fetch_strategy": "direct_html",
+    "notes": "Prompt requested product_page. Found by crawling an official listing page."
+  },
+  {
+    "source_id": "src_product_page_gold_card",
+    "title": "Gold Card",
+    "type": "product_page",
+    "url": "https://robinhood.com/creditcard/",
+    "date": "2026-04-21",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": false,
+    "fetch_strategy": "direct_html",
+    "notes": "Prompt requested product_page. Found by crawling an official listing page."
+  },
+  {
+    "source_id": "src_product_page_gold",
+    "title": "Gold",
+    "type": "product_page",
+    "url": "https://robinhood.com/us/en/gold/",
+    "date": "2026-04-21",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": false,
+    "fetch_strategy": "direct_html",
+    "notes": "Prompt requested product_page. Found by crawling an official listing page."
+  }
+]

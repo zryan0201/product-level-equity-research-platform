@@ -1,4 +1,5 @@
 import json
+import pytest
 from fastapi.testclient import TestClient
 from app.main import app
 from app.revenue_store import snapshot as revenue_snapshot
@@ -94,6 +95,21 @@ def test_missing_or_corrupt_optional_profile_keeps_base_endpoints(monkeypatch,tm
     assert client.get("/companies/PLTR/offerings").status_code==503
     assert client.get("/companies/PLTR").status_code==200
     assert client.get("/companies/PLTR/product-revenue").status_code==200
+
+
+@pytest.mark.parametrize("manifest", [None, "[]", '{"schema_version":1,"file":"../incorrect.json"}'])
+def test_unavailable_comparison_policy_fails_closed_on_all_peer_routes(monkeypatch, tmp_path, manifest):
+    monkeypatch.setenv("OFFERING_PROFILE_DIR", str(tmp_path))
+    if manifest is not None:
+        (tmp_path / "current.json").write_text(manifest)
+    for route in (
+        "/companies/PLTR/peers", "/companies/PLTR/comparables",
+        "/companies/PLTR/comparison-library", "/graph?ticker=PLTR",
+    ):
+        response = client.get(route)
+        assert response.status_code == 503, (route, response.text)
+        assert "Comparison policy unavailable" in response.json()["detail"]
+    assert client.get("/companies/PLTR").status_code == 200
 
 
 def test_profile_public_payload_has_no_private_paths_or_numeric_product_claims():

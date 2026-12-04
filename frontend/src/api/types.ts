@@ -65,6 +65,11 @@ export interface CompanyProfile {
   revenue_breakdown_source?: string;
   /** ISO code of the breakdown's native filing currency (USD unless a foreign filer) */
   revenue_breakdown_currency?: string;
+  market_revenue_quality?: {
+    period_end?: string;
+    share_basis?: "company_total" | "listed_segments_only";
+    excluded_periods: { period_end: string | null; reason: string }[];
+  };
   tags: Tag[];
   counts: { products: number; peers: number; product_matches: number };
 }
@@ -72,7 +77,7 @@ export interface CompanyProfile {
 export interface SegmentPoint {
   period_end: string;
   revenue: number; // in the series' unit (usd_millions for market_platform)
-  method?: string; // disclosed | derived
+  method?: string; // disclosed | reported | derived
   source_accession?: string | null;
   revenue_native_m?: number; // present for FX-converted foreign filers
   currency?: string; // native ISO code when FX-converted

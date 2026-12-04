@@ -220,8 +220,7 @@ def verify_revenue_lane_llm_promotions(
     }
     final = classifier_mappings.copy()
     for column in MAPPING_COLUMNS:
-        if column in final:
-            final[column] = final[column].astype(object)
+        final[column] = final[column].astype(object) if column in final else ""
     verifier_columns = {
         "llm_verifier_decision": [],
         "llm_verifier_confidence": [],

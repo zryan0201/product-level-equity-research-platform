@@ -28,9 +28,29 @@ In the Ciena proof of concept, the FY2025 Form 10-K disclosed four operating seg
 
 The audit rebuilt the serving database from the 888-row Technology release
 table and generated a separate test snapshot. It did not replace the hosted
-dataset. The segment-market stage reported 16 sum-check exceptions of 1,817
-checks. These are review items, not a reason to infer product revenue from
-an unreconciled segment breakdown.
+dataset. The segment-market stage reported 16 sum-check exceptions out of 1,817
+checks. The API now holds these periods out of the market revenue mix and
+history, and reports the affected period ends without altering the stored
+source rows. Unmatched currency or missing company totals do not become company
+revenue shares: the UI labels those percentages as shares of listed segments.
+TTM requires four consecutive quarters with the same displayed segment scope and
+currency; otherwise the mix uses the latest usable quarter.
+
+Comparison routes also fail closed when the policy snapshot is unavailable.
+The company profile can still load, but the API does not restore quarantined
+legacy relationships as default peers, comparables, or graph edges.
+
+For a browser walkthrough, install Playwright separately and run the
+verification scripts in the frontend directory with Chrome. They default to
+Vite on port 5175 and the API on port 8011. The comparison and scenario scripts
+test filtering, saved views, exports, and small screens. The universe script
+checks the four research tabs across every ticker in the committed database.
+
+The release sweep passed for all 768 tickers (3,072 research views and 3,840 API
+checks). That is functional coverage, not evidence coverage. The snapshot
+included named offerings for 162 companies, four editorial profiles, and
+named-revenue references for six companies. The reference figures are tied to
+this snapshot and will change as the catalog grows.
 
 ## Next Evaluation
 

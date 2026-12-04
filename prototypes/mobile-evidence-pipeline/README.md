@@ -15,12 +15,16 @@ python -m scripts.mobile_job_api --host 127.0.0.1 --port 8010
 ~~~
 
 The rebuild reads the committed source inventory and curated seed registry.
-It downloads uncached public documents, so network access is needed. Three
-optional Ciena investor-material URLs failed in the audited run; the current
-inventory marks failed fetches on each run, and comparison evidence cannot point
-to an unavailable source. The SEC FY2025 Form 10-K is a required source. That
-historical filing is pinned for reproducibility, not presented as the latest
-filing.
+It downloads uncached public documents, so network access is needed. Ciena
+does not depend on prebuilt Robinhood or Cisco artifacts. Once Ciena is built,
+submit HOOD or CSCO to the local job API to extract those anchors from their
+included source inventories. They do not have comparison-ready workspaces.
+
+The published Ciena earnings presentation uses the SEC exhibit. Some other
+optional investor-site sources remain unavailable. Fetch results are recorded
+in the generated sources.json so the seed inventory stays unchanged, and a
+comparison cannot cite an unavailable source. The required SEC FY2025 Form 10-K
+is pinned for reproducibility, not presented as the latest filing.
 
 The full audit evaluated 42 candidate Ciena pairs and retained 14 across five
 eligible peers. The pipeline records technology, deployment, and use-case

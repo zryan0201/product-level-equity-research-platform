@@ -12,6 +12,7 @@ if __package__ in {None, ""}:
 
 from scripts.config import (
     APP_PAYLOAD_PATH,
+    BASE_DIR,
     MOBILE_AGENT_STATE_PATH,
     company_master_path,
     company_routing_path,
@@ -98,11 +99,14 @@ def _build_anchor_only_job(
     }
 
 
-def _load_company_anchor_job(company_id: str) -> dict:
+def _load_company_anchor_job(company_id: str) -> dict | None:
     master_path = company_master_path(company_id)
     routing_path = company_routing_path(company_id)
-    master = load_json(master_path)
-    routing = load_json(routing_path)
+    try:
+        master = load_json(master_path)
+        routing = load_json(routing_path)
+    except FileNotFoundError:
+        return None
     return _build_anchor_only_job(
         company_id=master["company_id"],
         company_name=master["name"],
@@ -120,11 +124,11 @@ def build_mobile_agent_state(
     """Aggregate current pipeline outputs into a mobile-app-ready state payload."""
     app_payload = load_json(APP_PAYLOAD_PATH)
     featured_job = _build_completed_job_from_payload(app_payload)
-    recent_jobs = [
-        featured_job,
-        _load_company_anchor_job("robinhood"),
-        _load_company_anchor_job("cisco"),
-    ]
+    recent_jobs = [featured_job]
+    for company_id in ("robinhood", "cisco"):
+        job = _load_company_anchor_job(company_id)
+        if job is not None:
+            recent_jobs.append(job)
 
     validate_records(recent_jobs, AGENT_JOB_SCHEMA, collection_name="recent_jobs")
 
@@ -161,7 +165,7 @@ def build_mobile_agent_state(
                 "support_level"
             ],
             "summary": app_payload["company_snapshot"]["description"],
-            "active_payload_path": str(APP_PAYLOAD_PATH),
+            "active_payload_path": APP_PAYLOAD_PATH.relative_to(BASE_DIR).as_posix(),
             "app_payload": app_payload,
         },
         "recent_jobs": recent_jobs,

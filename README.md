@@ -75,6 +75,10 @@ VITE_API_BASE=http://127.0.0.1:8000 npm run dev
 
 Open the Vite URL printed in the terminal. API docs are at [localhost:8000/docs](http://127.0.0.1:8000/docs). To regenerate the database from the separate upstream release, see the [rebuild notes](docs/research-methodology.md#rebuilding-and-testing).
 
+The [release checks](https://github.com/zryan0201/product-level-equity-research-platform/actions/workflows/verify.yml)
+run the serving, extraction, and mobile backend suites, then type-check, test, and build the web app.
+They use the committed snapshot and do not depend on a live crawl.
+
 ## Scope and Limits
 
 The production demo serves **historical snapshots for a Technology-focused universe**, not live filings or all industries. Evidence and revenue depth vary by company. The Ciena prototype exercises the full matching path and the Robinhood case demonstrates extraction portability; neither establishes cross-industry match accuracy. See the [research methodology](docs/research-methodology.md) and [historical serving notes](docs/serving-backend-notes.md) for algorithms and caveats.

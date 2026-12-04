@@ -5,6 +5,7 @@ import {createHash} from "node:crypto";
 import {execFileSync} from "node:child_process";
 import {createRequire} from "node:module";
 import ts from "typescript";
+import {databasePath, protectedSnapshotPaths} from "./backend-fixtures.mjs";
 
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || "playwright");
@@ -13,12 +14,10 @@ const api=process.env.API_BASE || "http://127.0.0.1:8011";
 const out=path.resolve(process.env.VERIFY_OUT || "verification/research-universe");fs.mkdirSync(out,{recursive:true});
 const compiled=ts.transpileModule(fs.readFileSync("src/lib/research.ts","utf8"),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2020}}).outputText;
 const {buildOfferings,buildAnchors,scenarioBlockReason,matchResearchCompanies}=await import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
-const protectedFiles=["../app_backend/product_intel.db",...["company_information","offering_profiles","product_revenue"].flatMap(dir=>{
-  const root=`../app_backend/data/${dir}`,p=JSON.parse(fs.readFileSync(`${root}/current.json`));return [`${root}/current.json`,`${root}/${p.file}`];
-})];
+const protectedFiles=protectedSnapshotPaths();
 const hashes=()=>Object.fromEntries(protectedFiles.map(f=>[f,createHash("sha256").update(fs.readFileSync(f)).digest("hex")]));
 const before=hashes();
-const canonical=JSON.parse(execFileSync("sqlite3",["-readonly","-json","../app_backend/product_intel.db","SELECT ticker FROM companies ORDER BY ticker"],{encoding:"utf8"})).map(r=>r.ticker).sort();
+const canonical=JSON.parse(execFileSync("sqlite3",["-readonly","-json",databasePath,"SELECT ticker FROM companies ORDER BY ticker"],{encoding:"utf8"})).map(r=>r.ticker).sort();
 const coverageResponse=await fetch(`${api}/company-information/coverage`);assert(coverageResponse.ok);
 const coverage=await coverageResponse.json();
 assert.deepEqual(coverage.companies.map(c=>c.ticker).sort(),canonical,"Directory must match the canonical database, not just the evidence subset");

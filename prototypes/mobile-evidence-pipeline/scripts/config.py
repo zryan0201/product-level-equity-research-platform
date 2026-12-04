@@ -66,6 +66,12 @@ def company_source_inventory_path(company_id: str) -> Path:
     return company_processed_dir(company_id) / "source_inventory.json"
 
 
+def reusable_company_inventory(company_id: str) -> Path | None:
+    seed = BOOTSTRAP_DIR / f"{company_id}_source_inventory.json"
+    cached = company_source_inventory_path(company_id)
+    return next((path for path in (cached, seed) if path.is_file()), None)
+
+
 def company_discovery_report_path(company_id: str) -> Path:
     return company_processed_dir(company_id) / "source_discovery_report.json"
 

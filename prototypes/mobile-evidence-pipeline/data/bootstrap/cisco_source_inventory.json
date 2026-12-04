@@ -1,0 +1,96 @@
+[
+  {
+    "source_id": "src_sec_filing_10k_20250903",
+    "title": "2025-09-03 Form 10-K - Cisco Systems, Inc. (10-K)",
+    "type": "sec_filing_10k",
+    "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887725000111/csco-20250726.htm",
+    "date": "2025-09-03",
+    "roles": [
+      "company_header",
+      "segment_extraction",
+      "product_extraction"
+    ],
+    "required": true,
+    "fetch_strategy": "proxy_markdown",
+    "notes": "Official SEC annual filing for Cisco Systems."
+  },
+  {
+    "source_id": "src_company_home_2026",
+    "title": "Cisco homepage",
+    "type": "company_homepage",
+    "url": "https://www.cisco.com/",
+    "date": "2026-04-21",
+    "roles": [
+      "company_header"
+    ],
+    "required": true,
+    "fetch_strategy": "direct_html",
+    "notes": "Primary corporate homepage for Cisco Systems."
+  },
+  {
+    "source_id": "src_investor_relations_home_2026",
+    "title": "Cisco investor relations",
+    "type": "investor_relations_homepage",
+    "url": "https://investor.cisco.com/financial-information/financial-results/",
+    "date": "2026-04-21",
+    "roles": [
+      "company_header",
+      "product_extraction"
+    ],
+    "required": false,
+    "fetch_strategy": "direct_html",
+    "notes": "Official investor relations financial results page."
+  },
+  {
+    "source_id": "src_optical_networking_products_page",
+    "title": "Cisco optical networking products",
+    "type": "product_page",
+    "url": "https://www.cisco.com/c/en/us/products/optical-networking/product-listing.html",
+    "date": "2026-04-21",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": false,
+    "fetch_strategy": "direct_html",
+    "notes": "Official optical networking product listing page."
+  },
+  {
+    "source_id": "src_cisco_8000_routers_page",
+    "title": "Cisco 8000 Series Routers",
+    "type": "product_page",
+    "url": "https://www.cisco.com/site/us/en/products/networking/routers/8000-series/index.html",
+    "date": "2026-04-21",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": false,
+    "fetch_strategy": "direct_html",
+    "notes": "Official Cisco 8000 Series Router product page."
+  },
+  {
+    "source_id": "src_network_automation_orchestration_page",
+    "title": "Cisco network automation orchestration",
+    "type": "product_page",
+    "url": "https://www.cisco.com/site/us/en/solutions/service-provider/network-automation-orchestration/index.html",
+    "date": "2026-04-21",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": false,
+    "fetch_strategy": "direct_html",
+    "notes": "Official Cisco network automation and orchestration page."
+  },
+  {
+    "source_id": "src_services_support_page",
+    "title": "Cisco services and support",
+    "type": "product_page",
+    "url": "https://www.cisco.com/c/en/us/services/support.html",
+    "date": "2026-04-21",
+    "roles": [
+      "product_extraction"
+    ],
+    "required": false,
+    "fetch_strategy": "direct_html",
+    "notes": "Official Cisco services and support page."
+  }
+]

@@ -18,7 +18,8 @@ import sqlite3
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.db import get_db
-from app.offering_store import optional_profiles, quarantine_legacy
+from app.comparison_library import require_comparison_policy
+from app.offering_store import quarantine_legacy
 
 router = APIRouter(tags=["graph"])
 
@@ -116,7 +117,8 @@ def galaxy_graph(
     max_edges: int = Query(400, ge=10, le=2000),
     db: sqlite3.Connection = Depends(get_db),
 ):
-    curated={t for t,p in optional_profiles().items() if quarantine_legacy(p)}
+    profiles, _ = require_comparison_policy()
+    curated = {ticker for ticker, profile in profiles.items() if quarantine_legacy(profile)}
     # Reviewed function-level relationships have no calibrated graph strength.
     edges = [e for e in _all_edges(db) if e["strength"] >= min_strength
              and e["source"] not in curated and e["target"] not in curated]

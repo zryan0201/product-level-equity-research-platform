@@ -6,6 +6,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.db import get_db, rows_to_dicts
 from app import offering_store
+from app.comparison_library import build_library, require_comparison_policy
+from app.segment_market import market_breakdown, market_periods
 
 router = APIRouter(prefix="/companies", tags=["companies"])
 
@@ -56,15 +58,8 @@ def _company_or_404(db, ticker: str) -> dict:
 @router.get("/{ticker}/comparison-library")
 def company_comparison_library(ticker: str, db: sqlite3.Connection = Depends(get_db)):
     from app import company_information_store
-    from app.comparison_library import build_library
-
     company = _company_or_404(db, ticker)
-    try:
-        profiles, release = offering_store.snapshot()
-        if not release:
-            raise ValueError("Missing comparison serving policy")
-    except (OSError, ValueError, KeyError, TypeError) as exc:
-        raise HTTPException(503, "Comparison policy unavailable; legacy status cannot be safely resolved") from exc
+    profiles, release = require_comparison_policy()
     information, info_release = company_information_store.optional_snapshot()
     return build_library(db, company["ticker"], profiles.get(company["ticker"]),
         information["companies"].get(company["ticker"]) if information else None,
@@ -93,17 +88,15 @@ def company_profile(ticker: str, db: sqlite3.Connection = Depends(get_db)):
     _seen: set = set()
     revenue = [r for r in revenue
                if not (r["name"] in _seen or _seen.add(r["name"]))]
-    # Prefer the finer SEC market-platform breakdown when we've extracted it
-    # (e.g. NVDA -> Data Center / Gaming / Pro Viz / Automotive / OEM). TTM of the
-    # latest 4 quarters per segment. Falls back to the segment-reporting revenue.
-    market, market_basis, market_currency = _market_breakdown(db, t)
+    periods, held_periods = market_periods(db, t)
+    market, market_details = market_breakdown(periods)
     breakdown_source = "segment_reporting"
     breakdown_currency = "USD"
-    if market and len(market) >= 2:
+    if market:
         revenue = market
-        breakdown_source = ("market_platform" if market_basis == "ttm"
+        breakdown_source = ("market_platform" if market_details["basis"] == "ttm"
                             else "market_platform_latest_quarter")
-        breakdown_currency = market_currency or "USD"
+        breakdown_currency = market_details["currency"]
     tags = rows_to_dicts(db.execute(
         "SELECT kind, tag FROM tags WHERE ticker = ?", (t,)).fetchall())
     counts = db.execute(
@@ -122,47 +115,8 @@ def company_profile(ticker: str, db: sqlite3.Connection = Depends(get_db)):
     return {"company": company, "listings": listings, "revenue_sources": revenue,
             "canonical_listing_id": canonical, "revenue_breakdown_source": breakdown_source,
             "revenue_breakdown_currency": breakdown_currency,
+            "market_revenue_quality": {**market_details, "excluded_periods": held_periods},
             "tags": tags, "counts": counts}
-
-
-def _market_breakdown(db, ticker: str) -> tuple[list[dict] | None, str | None]:
-    """Finer revenue breakdown from segment_market_revenue, shaped like
-    revenue_sources so the company page renders it as-is.
-
-    Basis: TTM (latest 4 quarters) when we have them; otherwise the latest
-    disclosed quarter alone (honestly labeled) — sparse filers (new issuers,
-    Q1/Q4-only disclosures) shouldn't lose their SEC breakdown entirely."""
-    rows = db.execute(
-        """SELECT segment_name, period_end, revenue_usd_m, currency
-           FROM segment_market_revenue WHERE ticker = ?""", (ticker,)).fetchall()
-    if not rows:
-        return None, None, None
-    currency = next((r[3] for r in rows if r[3]), "USD")
-    periods = sorted({r[1] for r in rows}, reverse=True)[:4]
-    if len(periods) == 4:
-        basis, pset = "ttm", set(periods)
-    else:
-        basis, pset = "latest_quarter", {periods[0]}
-    seg: dict[str, float] = {}
-    for name, pe, amt, _cur in rows:
-        nl = (name or "").lower()
-        if "elimin" in nl or "intersegment" in nl or "reconcil" in nl:
-            continue  # reconciling lines aren't displayable revenue segments
-        if pe in pset and amt is not None and amt > 0:
-            seg[name] = seg.get(name, 0.0) + amt
-    total = sum(seg.values())
-    if total <= 0 or len(seg) < 2:
-        return None, None, None
-    out = []
-    fx = currency != "USD"
-    conf = ("sec_disclosed_fx_converted" if fx else
-            "sec_disclosed_ttm" if basis == "ttm" else "sec_disclosed_latest_quarter")
-    for i, (name, amt) in enumerate(sorted(seg.items(), key=lambda x: -x[1])):
-        out.append({"id": -(i + 1), "listing_id": None, "name": name,
-                    "revenue_text": None, "revenue_usd_millions": round(amt, 1),
-                    "percent": round(100.0 * amt / total, 1), "products": None,
-                    "confidence": conf, "share_of_disclosed_pct": None})
-    return out, basis, currency
 
 
 @router.get("/{ticker}/products")
@@ -227,7 +181,8 @@ def company_peers(
 ):
     """Peer companies; human-validated rows carry analyst notes."""
     company = _company_or_404(db, ticker)
-    if offering_store.quarantine_legacy(offering_store.profile_for(company["ticker"])):
+    profiles, _ = require_comparison_policy()
+    if offering_store.quarantine_legacy(profiles.get(company["ticker"])):
         return {"ticker":company["ticker"],"count":0,"peers":[],
                 "status":"legacy_candidates_quarantined_use_offering_functional_comparables"}
     sql = """SELECT p.peer_ticker, p.tier, p.score, p.method, p.source, p.note,
@@ -254,7 +209,8 @@ def company_comparables(
 ):
     """Product-to-product comparable matches across companies."""
     company = _company_or_404(db, ticker)
-    if offering_store.quarantine_legacy(offering_store.profile_for(company["ticker"])):
+    profiles, _ = require_comparison_policy()
+    if offering_store.quarantine_legacy(profiles.get(company["ticker"])):
         return {"ticker":company["ticker"],"count":0,"matches":[],
                 "status":"legacy_candidates_quarantined_use_offering_functional_comparables"}
     sql = """SELECT m.level, m.anchor_product, m.peer_ticker, m.peer_product,
@@ -279,13 +235,27 @@ def company_comparables(
 
 @router.get("/{ticker}/segments")
 def company_segments(ticker: str, db: sqlite3.Connection = Depends(get_db)):
-    """Per-segment quarterly revenue series (from segment_quarterly).
-
-    Powers the per-segment forecast chart. Series are revenue-share allocations
-    of the company's disclosed quarterly total (method='allocated') unless the
-    filing disclosed the segment quarterly directly.
-    """
+    """Serve historical filing observations first, with pilot allocation fallback."""
     company = _company_or_404(db, ticker)
+    periods, held_periods = market_periods(db, company["ticker"])
+    if periods:
+        segs = {}
+        for period in reversed(periods):
+            for r in period["rows"]:
+                currency = r["currency"]
+                s = segs.setdefault((r["segment_name"], currency), {
+                    "name": r["segment_name"], "breakdown_type": "market_platform",
+                    "unit": "usd_millions", "method": r["method"],
+                    "currency": currency, "quarterly": [],
+                })
+                pt = {"period_end": r["period_end"], "revenue": r["revenue_usd_m"],
+                      "method": r["method"], "source_accession": r["source_accession"]}
+                if currency != "USD":
+                    pt.update(currency=currency, revenue_native_m=r["revenue_native_m"], fx_rate=r["fx_rate"])
+                s["quarterly"].append(pt)
+        return {"ticker": company["ticker"], "count": len(segs), "segments": list(segs.values()),
+                "excluded_market_periods": held_periods}
+
     rows = rows_to_dicts(db.execute(
         """SELECT segment_name, breakdown_type, period_end, fiscal_year, amount, unit, method
            FROM segment_quarterly WHERE ticker = ? ORDER BY segment_name, period_end""",
@@ -296,31 +266,8 @@ def company_segments(ticker: str, db: sqlite3.Connection = Depends(get_db)):
             "name": r["segment_name"], "breakdown_type": r["breakdown_type"],
             "unit": r["unit"], "method": r["method"], "quarterly": []})
         s["quarterly"].append({"period_end": r["period_end"], "revenue": r["amount"]})
-    if not segs:
-        # Fall back to the SEC-extracted market/segment quarterly series
-        # (segment_market_revenue, USD millions, disclosed or Q4-derived).
-        for r in rows_to_dicts(db.execute(
-                """SELECT segment_name, period_end, revenue_usd_m, method,
-                          source_accession, currency, revenue_native_m, fx_rate
-                   FROM segment_market_revenue WHERE ticker = ?
-                   ORDER BY segment_name, period_end""",
-                (company["ticker"],)).fetchall()):
-            nl = (r["segment_name"] or "").lower()
-            if "elimin" in nl or "intersegment" in nl or "reconcil" in nl:
-                continue
-            s = segs.setdefault(r["segment_name"], {
-                "name": r["segment_name"], "breakdown_type": "market_platform",
-                "unit": "usd_millions", "method": r["method"],
-                "currency": r["currency"] or "USD", "quarterly": []})
-            pt = {"period_end": r["period_end"], "revenue": r["revenue_usd_m"],
-                  "method": r["method"], "source_accession": r["source_accession"]}
-            if (r["currency"] or "USD") != "USD":
-                pt["revenue_native_m"] = r["revenue_native_m"]
-                pt["currency"] = r["currency"]
-                pt["fx_rate"] = r["fx_rate"]
-            s["quarterly"].append(pt)
     return {"ticker": company["ticker"], "count": len(segs),
-            "segments": list(segs.values())}
+            "segments": list(segs.values()), "excluded_market_periods": held_periods}
 
 
 @router.get("/{ticker}/insight")

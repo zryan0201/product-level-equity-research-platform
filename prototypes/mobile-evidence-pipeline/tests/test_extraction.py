@@ -83,6 +83,18 @@ class SourceFetcherTests(unittest.TestCase):
 
 
 class ExtractionTests(unittest.TestCase):
+    def test_item_one_business_beats_safe_harbor_and_table_of_contents(self):
+        description = anchor.extract_company_description(
+            company_name="Example Systems",
+            ten_k_text=(
+                "Item 1. Business 4 Item 1A. Risk Factors 12 "
+                "Our statements reflect the industries in which we operate and the beliefs and assumptions of our management. "
+                "Item 1. Business General Example designs and sells networking products and enterprise security software."
+            ),
+            source_inventory=[], source_documents={}, description_fallback="",
+        )
+        self.assertEqual(description, "Example designs and sells networking products and enterprise security software.")
+
     def test_latest_unavailable_filing_does_not_hide_an_older_one(self):
         inventory = [
             {"source_id": "new", "type": "sec_filing_10k", "date": "2026-02-02"},

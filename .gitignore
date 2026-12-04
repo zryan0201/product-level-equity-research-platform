@@ -34,6 +34,14 @@ pipelines/technology/data/raw/
 pipelines/technology/technology/outputs/
 prototypes/mobile-evidence-pipeline/data/raw/
 prototypes/mobile-evidence-pipeline/data/processed/mobile_api/
+prototypes/mobile-evidence-pipeline/data/processed/*.json
+prototypes/mobile-evidence-pipeline/data/processed/companies/
+prototypes/mobile-evidence-pipeline/data/processed/discovery/
+prototypes/mobile-evidence-pipeline/data/processed/ciena/*
+!prototypes/mobile-evidence-pipeline/data/processed/ciena/source_inventory.json
+prototypes/mobile-evidence-pipeline/data/processed/peers/*
+!prototypes/mobile-evidence-pipeline/data/processed/peers/peer_seed_registry.json
+frontend/verification/
 prototypes/mobile-evidence-pipeline/flutter_app/assets/data/
 **/Generated.xcconfig
 **/flutter_export_environment.sh
