@@ -2,6 +2,7 @@ from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
+import pytest
 from fastapi.testclient import TestClient
 from app.main import app
 from app import company_information_store as store
@@ -45,7 +46,6 @@ def test_hash_and_allocation_claim_rejected(tmp_path):
     p["offerings"][0]["numeric_inheritance"]=True
     sample={"schema_version":1,"companies":{"ADBE":p},"coverage":[{"ticker":"ADBE"}]}
     raw=json.dumps(sample).encode();path=tmp_path/"bad.json";path.write_bytes(raw)
-    import pytest
     with pytest.raises(ValueError,match="checksum"):
         store._load(str(path),"a"*64,0,len(raw))
     with pytest.raises(ValueError,match="offering evidence"):
@@ -58,8 +58,20 @@ def test_curated_profiles_and_original_revenue_are_unchanged():
     for ticker in curated:
         assert client.get(f"/companies/{ticker}/offerings").json()["status"] == "available"
     body,_=store.snapshot()
+    backend_root = Path(__file__).resolve().parents[1]
     for path,digest in body["summary"]["protected_input_sha256"].items():
-        assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == digest
+        resolved = store.protected_input_path(backend_root, path)
+        assert hashlib.sha256(resolved.read_bytes()).hexdigest() == digest, resolved
+
+
+def test_protected_inputs_resolve_within_any_checkout(tmp_path):
+    expected = tmp_path / "data" / "product_revenue" / "current.json"
+    assert store.protected_input_path(tmp_path, "data/product_revenue/current.json") == expected
+    assert store.protected_input_path(
+        tmp_path, "/previous/machine/app_backend/data/product_revenue/current.json",
+    ) == expected
+    with pytest.raises(ValueError, match="escapes"):
+        store.protected_input_path(tmp_path, "../unrelated.json")
 
 
 def test_coverage_and_reconciliation_contract():

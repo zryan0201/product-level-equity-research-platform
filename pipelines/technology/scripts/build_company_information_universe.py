@@ -21,6 +21,8 @@ import company_information_evidence as ev
 from official_product_structure import exact_product_phrase, product_text
 
 BACKEND = BASE_DIR.parent / "app_backend"
+if (BASE_DIR.parents[1] / "product_intel.db").is_file():
+    BACKEND = BASE_DIR.parents[1]
 OUTPUT = BASE_DIR / "technology/outputs/company_information_universe"
 INPUTS = BASE_DIR / "technology/outputs/product_revenue_intelligence_v2_shadow/specific_product_revenue_v3/inputs"
 PARSER_HASH = hashlib.sha256(Path(ev.__file__).read_bytes() + Path(__file__).read_bytes()).hexdigest()
@@ -341,7 +343,8 @@ def main():
         "candidate_comparisons":sum(len(p["comparable_candidates"]) for p in profiles.values()),
         "selected_editorial_profiles_preserved":len(curated["companies"]),"full_chain_reviewed":0,
         "documents_checked":len(documents),"issue_counts":dict(Counter(i["reason"] for i in issues)),
-        "required_fail":len(failures),"failures":failures,"protected_inputs_unchanged":unchanged,"protected_input_sha256":guards,
+        "required_fail":len(failures),"failures":failures,"protected_inputs_unchanged":unchanged,
+        "protected_input_sha256":{Path(path).relative_to(BACKEND).as_posix():digest for path,digest in guards.items()},
         "meaning":"Full universe processing is not complete verified offering or SKU-revenue coverage. USD inline XBRL only; no live refresh or new numeric estimates."}
     for ticker,profile in profiles.items():write_json(args.output_dir / "companies" / f"{ticker}.json",profile)
     write_csv(args.output_dir / "company_coverage.csv",coverage,list(coverage[0]))

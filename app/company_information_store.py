@@ -4,10 +4,25 @@ import hashlib
 import json
 import logging
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 
 LOG = logging.getLogger(__name__)
+
+
+def protected_input_path(backend_root: Path, recorded_path: str) -> Path:
+    """Map old publisher paths and current relative manifest keys into this checkout."""
+    path = PurePosixPath(recorded_path)
+    if path.is_absolute():
+        _, marker, relative = recorded_path.rpartition("/app_backend/")
+        if not marker:
+            raise ValueError("Unrecognized absolute protected input path")
+        path = PurePosixPath(relative)
+    backend_root = backend_root.resolve()
+    target = (backend_root / path).resolve()
+    if not target.is_relative_to(backend_root) or target == backend_root:
+        raise ValueError("Protected input escapes the backend checkout")
+    return target
 
 
 def root():

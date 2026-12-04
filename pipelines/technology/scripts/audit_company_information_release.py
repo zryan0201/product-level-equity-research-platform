@@ -5,11 +5,10 @@ from pathlib import Path
 import sys
 
 from continuous_intelligence_common import BASE_DIR, read_csv, read_json, write_csv, write_json, sha256_file
-from build_company_information_universe import OUTPUT, INPUTS, validate
+from build_company_information_universe import BACKEND, OUTPUT, INPUTS, validate
 
-BACKEND = BASE_DIR.parent / "app_backend"
 sys.path.insert(0, str(BACKEND))
-from app.company_information_store import snapshot
+from app.company_information_store import protected_input_path, snapshot
 from app.offering_store import snapshot as reviewed_snapshot
 
 
@@ -19,7 +18,8 @@ def main():
     master = {r["ticker"]:r for r in read_csv(INPUTS / "canonical_company_universe.csv")}
     failures = validate(profiles, master)
     for path,digest in body["summary"]["protected_input_sha256"].items():
-        if sha256_file(Path(path)) != digest:failures.append("protected_file_changed:" + Path(path).name)
+        if sha256_file(protected_input_path(BACKEND, path)) != digest:
+            failures.append("protected_file_changed:" + Path(path).name)
     source_hashes = {s["id"]:s["sha256"] for p in profiles.values() for s in p["sources"]}
     for p in profiles.values():
         for r in p["revenue_observations"] + p["financial_highlights"]:
