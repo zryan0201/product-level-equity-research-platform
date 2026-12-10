@@ -4,6 +4,7 @@
 # ETL + raw data + caches (used only to rebuild the DB offline)
 etl/
 data/*
+!data/quarterly_filings.json
 !data/product_revenue/
 !data/product_revenue/**
 !data/offering_profiles/

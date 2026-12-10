@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Search } from "lucide-react";
 import { api } from "../api/client";
 import type { GraphResponse, Subsector } from "../api/types";
+import type { QuarterlyCoverage } from "../api/quarterly-filings";
 import LoadingHint from "../components/LoadingHint";
 import { pct, pctColor, subColor } from "../lib/format";
 import "./home.css";
@@ -26,16 +27,21 @@ export default function HomePage({ onSearch }: { onSearch: React.MouseEventHandl
   const [err, setErr] = useState<string | null>(null);
   const [leaders, setLeaders] = useState<Awaited<ReturnType<typeof api.leaders>>["leaders"] | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [release, setRelease] = useState<QuarterlyCoverage>();
 
   useEffect(() => {
     let active = true;
+    const controller = new AbortController();
+    api.quarterlyCoverage(controller.signal).then((r) => {
+      if (active) setRelease(r);
+    }).catch(() => {});
     api.subsectors().then((r) => {
       if (active) setSubsectors(r.subsectors.filter((s) => s.code !== "OUT_OF_SCOPE" && s.company_count >= 5));
     }).catch(() => {});
     api.leaders({ metric: "yoy_pct", limit: 12 }).then((r) => {
       if (active) setLeaders(r.leaders);
     }).catch(() => { if (active) setLeaders([]); });
-    return () => { active = false; };
+    return () => { active = false; controller.abort(); };
   }, [attempt]);
 
   useEffect(() => {
@@ -71,7 +77,9 @@ export default function HomePage({ onSearch }: { onSearch: React.MouseEventHandl
             <span>Search a company, ticker, or product</span>
             <kbd className="kbd hidden sm:inline">⌘ / Ctrl K</kbd>
           </button>
-          <p className="research-entry-status">Technology snapshot · No live prices</p>
+          <p className="research-entry-status">{release
+            ? <><strong>{release.quarter.replace("Q", " Q")} SEC update</strong> · {(release.counts.verified ?? 0).toLocaleString("en-US")}/{release.companies.toLocaleString("en-US")} issuers verified · No live prices</>
+            : "Technology snapshot · No live prices"}</p>
         </div>
         <div className="research-entry-cases">
           <h2>Start with a case</h2>

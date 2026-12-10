@@ -11,6 +11,8 @@ import { buildAnchors, buildOfferings, humanize, money, observedValue,
 import "./research.css";
 import ComparisonLibrary from "../components/ComparisonLibrary";
 import RevenueScenarios from "../components/RevenueScenarios";
+import { QuarterlyFilingCard, useQuarterlyFiling } from "../components/QuarterlyFilingCard";
+import LocalEvidenceAssistant from "../components/LocalEvidenceAssistant";
 
 interface Bundle {
   company: CompanyProfile; profile: OfferingProfile | null; info: CompanyInformationResponse | null;
@@ -113,13 +115,14 @@ export default function ResearchPage() {
       </div>
       <div className="research-shortcuts" aria-label="Research examples">{["PLTR","NVDA","MSFT","ACN","AAPL"].map(ticker => <Link key={ticker} to={`/research/${ticker}`} aria-current={ticker === t ? "page" : undefined}>{ticker}</Link>)}</div>
       {error ? <div className="research-empty" role="alert"><h1>{t}</h1><p>{error}</p><button className="research-command" onClick={() => setAttempt(v=>v+1)}><RefreshCw size={16}/> Retry</button></div> :
-        !bundle ? <div className="research-empty" role="status">Loading {t} research evidence...</div> : <Workspace key={`${t}:${attempt}`} ticker={t} bundle={bundle} retry={() => setAttempt(v=>v+1)}/>}
+        bundle?.company.company.ticker !== t ? <div className="research-empty" role="status">Loading {t} research evidence...</div> : <Workspace key={`${t}:${attempt}`} ticker={t} bundle={bundle} retry={() => setAttempt(v=>v+1)}/>}
     </div>
   </div>;
 }
 
 function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; retry:()=>void }) {
   const [params,setParams] = useSearchParams();
+  const quarter = useQuarterlyFiling(ticker);
   const offerings = useMemo(()=>buildOfferings(bundle.profile,bundle.info),[bundle]);
   const selected = params.get("offering");
   const offering = offerings.find(o=>o.id===selected) ?? offerings[0];
@@ -134,13 +137,16 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
   const peers = offering?.peers ?? [];
   const inferred = peers.filter(p=>p.status==="inferred").length;
   const libraryView = params.get("comparison")==="library" || !offering;
+  const update = quarter.status === "ready" ? quarter.update : undefined;
   return <>
     <header className="research-heading" data-research-ticker={ticker}>
       <div><p className="research-eyebrow">OFFERING RESEARCH</p><h1>{bundle.company.company.name}</h1><p className="research-muted">{ticker} · {bundle.company.company.subsector_label}</p></div>
       <div className="research-actions"><Link className="research-command" to={`/company/${ticker}`}>Company overview<ArrowUpRight size={16}/></Link>
-        <button className="research-command" onClick={()=>download(researchBrief(ticker,offering,anchors,null),`${ticker}-research-brief.json`)}><Download size={16}/> Export brief</button></div>
+        <button className="research-command" onClick={()=>download({...researchBrief(ticker,offering,anchors,null),
+          ...(update ? { quarterly_company_update: update } : {})},`${ticker}-research-brief.json`)}><Download size={16}/> Export brief</button></div>
     </header>
     <div className="research-snapshot"><ShieldCheck size={16}/><span>{reviewed ? "Selected editorial profile" : "Machine-checked partial catalog"} · Snapshot {snapshot ?? "not recorded"}</span><span>Not a live market feed</span></div>
+    <QuarterlyFilingCard state={quarter}/>
     {bundle.unavailable.length > 0 && <div className="research-warning" role="status">Temporarily unavailable: {bundle.unavailable.join(", ")}. This is not evidence of zero revenue or no products. <button className="research-icon" aria-label="Retry research sources" title="Retry sources" onClick={retry}><RefreshCw size={16}/></button></div>}
     <div className="research-layout">
       <aside className="research-sidebar"><div className="research-sidebar-inner"><h2>Offerings <span>{offerings.length}</span></h2>
@@ -159,6 +165,13 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
           <div><span>Competitive relationship</span><strong>{inferred ? `${inferred} analyst inference${inferred>1?"s":""}` : "Not established"}</strong></div><ArrowRight size={16}/>
           <div><span>Named revenue</span><strong>{named.length ? "Scoped references available" : "Not separately verified"}</strong></div>
         </div>
+        <LocalEvidenceAssistant key={offering?.id ?? "none"} ticker={ticker} offering={offering} anchors={anchors} update={update} onView={view => {
+          const next = new URLSearchParams(params);
+          next.set("view", view);
+          if (view === "compare" && offering) next.set("comparison", "offering");
+          setParams(next, { replace: true });
+          document.getElementById(`research-tab-${view}`)?.focus();
+        }}/>
         <div className="research-tabs" role="tablist" aria-label="Research views">{views.map(({id,label,Icon})=><button key={id} role="tab" aria-selected={tab===id} aria-controls="research-panel" id={`research-tab-${id}`} onClick={()=>choose("view",id)}><Icon size={16}/>{label}</button>)}</div>
         <div id="research-panel" role="tabpanel" aria-labelledby={`research-tab-${tab}`}>
           {tab==="compare" && <><div className="research-controls comparison-view-controls">

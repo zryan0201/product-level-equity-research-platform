@@ -16,6 +16,13 @@ We start with **company → segment → offering → comparable offering → evi
 - **Compare at the right level.** Retrieve candidates using technology, deployment, and use-case signals. Keep model candidates and historical or quarantined relationships visible for audit without promoting them to verified matches.
 - **Respect the revenue boundary.** Show reported amounts, scoped bounds or proxies, and assumptions separately. If an offering has no verified standalone disclosure, say so.
 - **Make reasoning inspectable.** Attach sources and evidence gaps to the comparison. Scenario outputs are conditional on user inputs, not predictions or investment advice.
+- **Review with a local evidence assistant.** Ask about filings, competitors, or missing evidence inside any research workspace. It ranks the current workspace's records in the browser and links to the evidence or the relevant tab. No API key, model download, or remote chat service is needed.
+
+## 2026 Q3 Data Update
+
+**517 of 768 Technology-universe issuers** have a reported consolidated revenue amount for a fiscal quarter ending **July 1–September 30, 2026**, with filings through **December 10, 2026**. This is a calendar **end-date window**, not a claim that companies share the same fiscal quarter. The app displays the actual start, end, currency, and EDGAR source. SEC Company Facts provided 516 records; one directly reported quarter was confirmed from an earnings exhibit.
+
+The other 251 issuers have an explicit missing-evidence state. Quarterly company totals do not update older offering reviews, product-level disclosures, or comparable relationships. See the [quarterly source rules and refresh command](docs/research-methodology.md#quarterly-company-revenue).
 
 ## What It Looks Like
 
@@ -28,6 +35,7 @@ We start with **company → segment → offering → comparable offering → evi
 | [Search for WaveLogic](docs/screenshots/local-search.png) | Product result, public company ticker, and company overview entry |
 | [Compare Palantir AIP](docs/screenshots/offering-comparison.png) | Functional overlap, differences, and the source behind the comparison |
 | [Check Azure revenue scope](docs/screenshots/revenue-boundary.png) | A dated disclosure, the lower-bound qualifier, and the associated evidence |
+| [Verify Palantir's Q3 filing with the local assistant](docs/screenshots/q3-evidence-assistant.png) | Actual fiscal dates, reported company revenue, an EDGAR link, and the distinction from AIP revenue |
 
 <details>
 <summary>More screenshots: mobile web and revenue scenarios</summary>
@@ -91,4 +99,4 @@ They use the committed snapshot and do not depend on a live crawl.
 
 ## Scope and Limits
 
-The production demo serves **historical snapshots for a Technology-focused universe**, not live filings or all industries. Evidence and revenue depth vary by company. The Ciena prototype exercises the full matching path and the Robinhood case demonstrates extraction portability; neither establishes cross-industry match accuracy. See the [research methodology](docs/research-methodology.md) and [historical serving notes](docs/serving-backend-notes.md) for algorithms and caveats.
+The project serves **versioned snapshots for a Technology-focused universe**, not real-time filings, prices, or all industries. Evidence and revenue depth vary by company. The Ciena prototype exercises the full matching path and the Robinhood case demonstrates extraction portability; neither establishes cross-industry match accuracy. See the [research methodology](docs/research-methodology.md) and [historical serving notes](docs/serving-backend-notes.md) for algorithms and caveats.

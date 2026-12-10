@@ -57,6 +57,10 @@ export class ApiError extends Error {
 }
 
 export const api = {
+  quarterlyCoverage: (signal?: AbortSignal) =>
+    get<import("./quarterly-filings").QuarterlyCoverage>("/quarterly-updates", undefined, signal),
+  quarterlyUpdate: (ticker: string, signal?: AbortSignal) =>
+    get<import("./quarterly-filings").QuarterlyUpdate>(`/companies/${encodeURIComponent(ticker)}/quarterly-update`, undefined, signal),
   comparisonLibrary: (ticker: string, signal?: AbortSignal) =>
     get<import("./comparison-library").ComparisonLibraryResponse>(`/companies/${encodeURIComponent(ticker)}/comparison-library`, undefined, signal),
   companyInformation: (ticker: string, signal?: AbortSignal) =>

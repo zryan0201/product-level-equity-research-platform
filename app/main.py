@@ -12,6 +12,7 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.db import DB_PATH, get_db
+from app import quarterly_store
 from app.routers import companies, graph, growth, search, subsectors, product_revenue, company_information
 
 app = FastAPI(
@@ -45,6 +46,12 @@ app.include_router(graph.router)
 app.include_router(growth.router)
 app.include_router(product_revenue.router)
 app.include_router(company_information.router)
+
+
+@app.get("/quarterly-updates", tags=["meta"])
+def quarterly_updates():
+    header, companies, counts = quarterly_store.require_snapshot()
+    return {**header, "companies": len(companies), "counts": counts, "scope": quarterly_store.SCOPE}
 
 
 @app.get("/health", tags=["meta"])

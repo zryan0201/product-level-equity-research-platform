@@ -10,6 +10,25 @@ const {buildOfferings,buildAnchors,scenarioBlockReason,calculateSensitivity,safe
 const profiles=load("offering_profiles").companies;
 const information=load("company_information").companies;
 const revenues=load("product_revenue").companies;
+const localSource=readFileSync(new URL("../src/lib/localResearch.ts",import.meta.url),"utf8");
+const localJs=ts.transpileModule(localSource,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2020}}).outputText;
+const {isTradeRequest,rankLocalEvidence}=await import(`data:text/javascript;base64,${Buffer.from(localJs).toString("base64")}`);
+
+test("local evidence retrieval separates company filings, product revenue and investment advice",()=>{
+  const entries=[
+    {id:"filing",topic:"filing",title:"Q3 SEC company revenue",text:"Consolidated company revenue, not product revenue"},
+    {id:"revenue",topic:"revenue",title:"Product revenue not separately verified",text:"No named revenue figure"},
+    {id:"offering",topic:"offering",title:"AIP",text:"Official description"},
+    {id:"compare",topic:"comparison",title:"Alternative offering",text:"Analyst inference"},
+  ];
+  assert.deepEqual(rankLocalEvidence("Product revenue",entries).map(x=>x.id),["revenue"]);
+  assert.equal(rankLocalEvidence("最近公司财报",entries)[0].id,"filing");
+  assert.equal(rankLocalEvidence("产品对比",entries)[0].id,"compare");
+  assert.equal(rankLocalEvidence("AIP",entries)[0].id,"offering");
+  assert.deepEqual(rankLocalEvidence("jupiter zxkwfj",entries),[]);
+  assert(isTradeRequest("这个股票可以买入吗"));
+  assert.deepEqual(rankLocalEvidence("Should I buy based on this revenue?",entries),[]);
+});
 function offering(ticker) {return buildOfferings({...profiles[ticker],status:"available"},information[ticker])[0];}
 function anchors(ticker,o=offering(ticker)) {return buildAnchors(o,{...profiles[ticker],status:"available"},information[ticker],revenues[ticker]);}
 

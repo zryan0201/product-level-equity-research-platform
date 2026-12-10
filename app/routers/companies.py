@@ -5,7 +5,7 @@ import sqlite3
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.db import get_db, rows_to_dicts
-from app import offering_store
+from app import offering_store, quarterly_store
 from app.comparison_library import build_library, require_comparison_policy
 from app.segment_market import market_breakdown, market_periods
 
@@ -53,6 +53,17 @@ def _company_or_404(db, ticker: str) -> dict:
     if not row:
         raise HTTPException(404, f"unknown ticker: {ticker}")
     return dict(row)
+
+
+@router.get("/{ticker}/quarterly-update")
+def company_quarterly_update(ticker: str, db: sqlite3.Connection = Depends(get_db)):
+    company = _company_or_404(db, ticker)
+    header, records, _ = quarterly_store.require_snapshot()
+    ticker = company["ticker"]
+    row = records.get(ticker)
+    if not row or row["cik"] != company["sec_cik"]:
+        row = {"status": "not_in_snapshot"}
+    return {**header, **row, "ticker": ticker, "scope": quarterly_store.SCOPE}
 
 
 @router.get("/{ticker}/comparison-library")

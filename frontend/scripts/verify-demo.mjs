@@ -23,6 +23,7 @@ async function screenshot(file) {
 try {
   await page.goto(base);
   await page.getByRole("heading", { name: /Start with what companies build/ }).waitFor();
+  await page.getByText(/issuers verified · No live prices/).waitFor();
   await page.getByText(/\d+ companies · \d+ links/).waitFor();
   await page.locator(".force-graph-container canvas").first().waitFor();
   await screenshot("01-home.png");
@@ -79,8 +80,40 @@ try {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   await screenshot("05-mobile-web.png");
 
+  const card = page.getByRole("region", { name: "Quarterly SEC update" });
+  await card.getByText("USD 2,313,411,000", { exact: true }).waitFor();
+  assert.match(await card.getByRole("link").getAttribute("href"), /^https:\/\/www\.sec\.gov\/Archives\//);
+  await page.getByText("Local evidence assistant", { exact: true }).click();
+  const assistant = page.locator(".research-assistant");
+  const assistantRequests = [];
+  const recordRequest = request => assistantRequests.push(request.url());
+  page.on("request", recordRequest);
+  await assistant.getByRole("button", { name: "Quarterly SEC filing" }).click();
+  await assistant.getByText(/USD 2,313,411,000 in consolidated company revenue/).waitFor();
+  assert.equal(assistantRequests.length, 0, "Local assistant must not call external or backend services");
+  page.off("request", recordRequest);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await page.setViewportSize({ width: 1440, height: 1100 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await screenshot("06-quarterly-assistant.png");
+  await assistant.getByRole("button", { name: "Product revenue", exact: true }).click();
+  await assistant.getByRole("heading", { name: "Product revenue not separately verified" }).waitFor();
+  await assistant.getByRole("button", { name: "Open research view" }).click();
+  await page.getByRole("heading", { name: "What the numbers actually cover" }).waitFor();
+  const localQuestion = assistant.getByRole("textbox", { name: "Ask the local evidence assistant" });
+  await localQuestion.fill("Should I buy PLTR?");
+  await localQuestion.press("Enter");
+  await assistant.getByText(/does not make trade recommendations/).waitFor();
+
+  await page.goto(`${base}/research/AAPL`);
+  await card.getByText("USD 114,477,000,000", { exact: true }).waitFor();
+  await card.getByText(/Reviewed exhibit/).waitFor();
+  await page.goto(`${base}/research/AGMH`);
+  await card.getByText(/Missing is not zero/).waitFor();
+  assert.equal(await card.getByRole("link").count(), 0);
+
   assert.deepEqual(pageErrors, []);
-  console.log(`Search, comparison, scoped revenue, and mobile checks passed. Screenshots: ${output}`);
+  console.log(`Search, comparison, scoped revenue, quarterly filings, local assistant and mobile checks passed. Screenshots: ${output}`);
 } finally {
   await browser.close();
 }

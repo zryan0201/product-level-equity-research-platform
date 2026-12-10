@@ -18,6 +18,7 @@ import ProductRevenue from "../components/ProductRevenue";
 import CompanyOfferings from "../components/CompanyOfferings";
 import FilingHighlights from "../components/FilingHighlights";
 import CompanyInformation from "../components/CompanyInformation";
+import { CompanyQuarterlyFiling } from "../components/QuarterlyFilingCard";
 import { GitCompareArrows } from "lucide-react";
 
 export default function CompanyPage() {
@@ -134,6 +135,7 @@ export default function CompanyPage() {
       </div>
 
       <div className="mx-auto max-w-[1100px] px-5 py-6 space-y-5">
+        <CompanyQuarterlyFiling ticker={t}/>
         <Link to={`/research/${encodeURIComponent(t)}`} className="revenue-text-link"><GitCompareArrows size={18}/> Offering research: comparisons, revenue boundaries & evidence</Link>
         <Link to={`/research/${encodeURIComponent(t)}?view=compare&comparison=library`} className="revenue-text-link"><GitCompareArrows size={18}/> Complete company & product comparable library</Link>
         {offerings?.status === "available" ? <FilingHighlights key={`filings:${t}`} ticker={t} reportingPeriod={reportingPeriod} onPeriodChange={setReportingPeriod}/> :

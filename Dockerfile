@@ -26,6 +26,7 @@ COPY product_intel.db ./product_intel.db
 COPY data/product_revenue/ ./data/product_revenue/
 COPY data/offering_profiles/ ./data/offering_profiles/
 COPY data/company_information/ ./data/company_information/
+COPY data/quarterly_filings.json ./data/quarterly_filings.json
 
 EXPOSE 8000
 

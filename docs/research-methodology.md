@@ -18,6 +18,20 @@ In the PLTR walkthrough, AIP Chatbot Studio and Microsoft Foundry Agent Service 
 
 In the Ciena proof of concept, the FY2025 Form 10-K disclosed four operating segments whose amounts reconcile to $4.769507 billion. That is a company-level figure for a specified fiscal year. It is not a WaveLogic revenue estimate. The audited comparison run evaluated 42 pairs and retained 14 for review. No accuracy percentage is implied.
 
+## Quarterly Company Revenue
+
+The quarterly layer is a separate, versioned release rather than a replacement for historical revenue or product records. The refresh checks the SQLite issuer registry by SEC CIK and extracts consolidated single-quarter revenue from standard US GAAP and IFRS tags in [SEC Company Facts](https://www.sec.gov/search-filings/edgar-application-programming-interfaces). It requires a fiscal period of 75–105 days ending inside the chosen calendar quarter and a filing available by the specified cutoff. It rejects annual or year-to-date totals, never converts currencies, and holds out conflicting top-ranked facts. When structured facts omit a quarter, a separately reviewed SEC earnings exhibit can supply an explicitly reported period and amount; the source and method travel with the record. The [reviewed exhibit inventory](../data/quarterly_filing_exhibits.json) is additive and cannot overwrite a structured fact.
+
+The current release is bundled in [data/quarterly_filings.json](../data/quarterly_filings.json). Check `/quarterly-updates` for coverage, or `/companies/{ticker}/quarterly-update` for a dated amount or a reason it is missing. For a new release, set `SEC_USER_AGENT` to your organization and contact email per [SEC fair access](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data), then run from the repository root:
+
+```sh
+python -m etl.refresh_quarterly_filings --quarter 2026Q3 --as-of 2026-12-10
+```
+
+The live refresh is throttled and refuses to publish after an SEC access restriction or too many source failures. Local demos and CI use the bundled snapshot and do not contact EDGAR. To apply reviewed exhibits to the same issuer registry, quarter, and cutoff without re-fetching all Company Facts, pass `--base-snapshot data/quarterly_filings.json`.
+
+The **local evidence assistant** normalizes common English and Chinese query terms and ranks only evidence already present for the selected company or offering. It returns evidence records, gaps and source links, not generated text, confidence probabilities, investment recommendations or a search of the whole web.
+
 ## Rebuilding and Testing
 
 - **Serving API:** From the root, run python -m pytest tests -q. The packaged database and versioned evidence snapshots are sufficient for local serving and contract tests.
