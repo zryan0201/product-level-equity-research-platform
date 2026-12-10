@@ -1,0 +1,29 @@
+{
+  "release_commit": "d579f12c74c9fb87337a7429b889a3664d0afb9a",
+  "browser_sweep_at_utc": "2026-12-10T16:45:58.762Z",
+  "browser_sweep": {
+    "companies_tested": 768,
+    "companies_passed": 768,
+    "view_checks": 3072,
+    "api_checks": 3840,
+    "failures": 0
+  },
+  "quarterly_consolidated_revenue": {
+    "label": "2026Q3",
+    "end_window_start": "2026-07-01",
+    "end_window_end": "2026-09-30",
+    "filing_cutoff": "2026-12-10",
+    "automatic_sec_company_facts": 516,
+    "reviewed_sec_exhibits": 1,
+    "no_eligible_quarter": 239,
+    "no_cik": 11,
+    "no_sec_facts": 1
+  },
+  "offering_evidence": {
+    "issuers_with_named_offerings": 162,
+    "issuers_with_editorial_profiles": 4,
+    "issuers_with_named_revenue_references": 6
+  },
+  "ci_run": "https://github.com/zryan0201/product-level-equity-research-platform/actions/runs/48597376737",
+  "interpretation": "Functional checks and disclosed-evidence coverage, not matching accuracy, live market data or traffic."
+}
