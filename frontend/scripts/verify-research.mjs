@@ -20,7 +20,10 @@ page.setDefaultTimeout(15000);
 const errors=[], checks=[]; page.on("pageerror",e=>errors.push(e.message));
 const heading=()=>page.locator(".research-offering-head h2");
 async function open(ticker,query="") {await page.goto(`${base}/research/${ticker}${query}`);await heading().waitFor();}
-async function tab(name) {await page.getByRole("tab",{name,exact:true}).click();}
+async function tab(name) {
+  await page.getByRole("tab",{name,exact:true}).click();
+  await page.getByRole("tab",{name,exact:true,selected:true}).waitFor();
+}
 async function overflow(label) {const w=await page.evaluate(()=>({viewport:innerWidth,page:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll("body *")].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>({tag:e.tagName,class:e.className,right:e.getBoundingClientRect().right}))}));assert(w.page<=w.viewport+1,`${label}: ${JSON.stringify(w)}`);}
 async function shot(name) {await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(out,`${name}.png`),fullPage:true});}
 async function check(name,fn) {await fn();checks.push({name,status:"pass"});console.log("PASS",name);}
@@ -37,7 +40,8 @@ try {
   await check("Offering selection, URL replay and private-company comparison",async()=>{
     await page.getByLabel("Filter research offerings").fill("Foundry");
     await page.getByRole("navigation",{name:"Research offerings"}).getByRole("button",{name:/Foundry/}).click();
-    assert((await page.locator(".research-comparison-head").textContent()).includes("Lakeflow"));
+    await page.waitForURL(url=>url.searchParams.get("offering")==="PLTR:foundry");
+    await page.locator(".research-comparison-head").getByRole("heading",{name:"Lakeflow",exact:true}).waitFor();
     assert(await page.getByText("No public ticker assigned in this profile").isVisible());
     assert(page.url().includes("PLTR%3Afoundry"));await page.reload();await heading().waitFor();
     assert.equal(await heading().textContent(),"Foundry");
@@ -62,6 +66,7 @@ try {
     assert.equal(await page.locator(".research-scenario-result").count(),0);
     await page.getByRole("checkbox").check();
     assert((await page.locator(".research-scenario-result").textContent()).includes("15.50%"));
+    await page.getByLabel("Scenario name",{exact:true}).fill("Research walkthrough");
     const [download]=await Promise.all([page.waitForEvent("download"),page.getByRole("button",{name:"Export scenario",exact:true}).click()]);
     const filename=path.join(out,download.suggestedFilename());await download.saveAs(filename);
     const brief=JSON.parse(fs.readFileSync(filename));
@@ -79,7 +84,7 @@ try {
     const options=await page.getByLabel("Sensitivity baseline").locator("option").evaluateAll(els=>els.map(e=>({value:e.value,label:e.textContent})));
     const bound=options.find(o=>o.label.includes("Microsoft Azure")&&o.label.includes(">"));assert(bound);
     await page.getByLabel("Sensitivity baseline").selectOption(bound.value);
-    assert((await page.getByRole("status").textContent()).includes("lower bound"));
+    await page.getByRole("tabpanel").getByRole("status").filter({hasText:"lower bound"}).waitFor();
     assert.equal(await page.locator(".research-assumptions").count(),0);
     await shot("desktop-lower-bound");
   });
