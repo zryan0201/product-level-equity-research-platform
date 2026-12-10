@@ -18,8 +18,9 @@ export default function LoadingHint({ label }: { label: string }) {
       </span>
       {slow && (
         <span className="text-xs text-faint max-w-xs text-center">
-          Waking the API from free-tier sleep — first load can take ~30s, then
-          everything is instant.
+          {import.meta.env.DEV
+            ? "Still waiting for the local API. Check that the backend terminal is running."
+            : "The hosted API may be waking up. The first request can take a little longer."}
         </span>
       )}
     </div>

@@ -1,7 +1,7 @@
 # ProductIntel — Frontend (Technology Galaxy)
 
-Deep-space themed React UI for the product-intelligence API. Wired to the live
-backend at `https://product-intel-api.onrender.com`.
+React UI for the product-intelligence API. Development uses the local
+snapshot server; the public web build uses the hosted API.
 
 ## Public demo
 
@@ -22,12 +22,12 @@ Deployment metadata and public-browser checks are in
 
 ```bash
 cd frontend
-npm install
-npm run dev        # http://localhost:5173
+npm ci
+npm run dev        # http://127.0.0.1:5173
 ```
 
-That's it — the app reads the live API by default, so you see real data
-immediately. (First request may take ~30s if the free-tier API was asleep.)
+Start the API on port 8000 using the repository README first. Local development
+uses that API by default and does not fall back silently to the hosted snapshot.
 
 To point at a different/local API, edit `.env`:
 ```
@@ -38,9 +38,11 @@ VITE_API_BASE=http://127.0.0.1:8000
 
 - **⌘K command palette** — instant search over companies & products (`/search`),
   keyboard navigation, product/category badges.
-- **Galaxy map** (`react-force-graph-2d`) — the home hero. Stars = companies,
+- **Research landing** — a search-first entry point with three examples linked
+  to real comparison, revenue, and evidence views.
+- **Galaxy map** (`react-force-graph-2d`) — below the landing search. Stars = companies,
   size = market cap, color = ICB subsector, halo = revenue growth, links =
-  product-level + peer similarity (cyan = human-validated, violet = model).
+  historical peer signals and product similarity (cyan = historical review, violet = model candidate).
   Switch subsector clusters; hover for a card; click a star to open the company.
 - **Company page** — AI insight card (each bullet shows its `basis`), revenue
   mix bars, growth & forecast with honest badges (annual-basis, reporting

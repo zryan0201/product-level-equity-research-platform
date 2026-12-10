@@ -92,7 +92,7 @@ export default function ResearchPage() {
   useEffect(() => {
     const controller = new AbortController();
     setBundle(null); setError("");
-    Promise.allSettled([api.company(t),api.offerings(t,controller.signal),api.companyInformation(t,controller.signal),api.productRevenue(t,controller.signal)])
+    Promise.allSettled([api.company(t,controller.signal),api.offerings(t,controller.signal),api.companyInformation(t,controller.signal),api.productRevenue(t,controller.signal)])
       .then(([company,profile,info,revenue]) => {
         if (controller.signal.aborted) return;
         if (company.status === "rejected") {
@@ -100,7 +100,9 @@ export default function ResearchPage() {
         }
         setBundle({company:company.value,profile:profile.status === "fulfilled" ? profile.value : null,
           info:info.status === "fulfilled" ? info.value : null,revenue:revenue.status === "fulfilled" ? revenue.value : null,
-          unavailable:[profile.status === "rejected" ? "reviewed offering profiles" : "",info.status === "rejected" ? "company evidence" : "",revenue.status === "rejected" ? "named revenue references" : ""].filter(Boolean)});
+          unavailable:[profile.status === "rejected" ? "reviewed offering profiles" : "",
+            info.status === "rejected" || info.value.status === "unavailable" ? "company evidence" : "",
+            revenue.status === "rejected" ? "named revenue references" : ""].filter(Boolean)});
       });
     return () => controller.abort();
   },[t,attempt]);
@@ -141,12 +143,12 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
     <div className="research-snapshot"><ShieldCheck size={16}/><span>{reviewed ? "Selected editorial profile" : "Machine-checked partial catalog"} · Snapshot {snapshot ?? "not recorded"}</span><span>Not a live market feed</span></div>
     {bundle.unavailable.length > 0 && <div className="research-warning" role="status">Temporarily unavailable: {bundle.unavailable.join(", ")}. This is not evidence of zero revenue or no products. <button className="research-icon" aria-label="Retry research sources" title="Retry sources" onClick={retry}><RefreshCw size={16}/></button></div>}
     <div className="research-layout">
-      <aside className="research-sidebar"><h2>Offerings <span>{offerings.length}</span></h2>
+      <aside className="research-sidebar"><div className="research-sidebar-inner"><h2>Offerings <span>{offerings.length}</span></h2>
         <label className="research-filter"><Search size={16}/><input aria-label="Filter research offerings" placeholder="Find an offering" value={filter} onChange={e=>setFilter(e.target.value)}/></label>
         <nav aria-label="Research offerings">{visible.map(o=><button key={o.id} aria-pressed={o.id===offering?.id} onClick={()=>choose("offering",o.id)}><span>{o.name}</span><small>{humanize(o.kind)}</small></button>)}</nav>
         {!visible.length && <p className="research-muted">{offerings.length ? "No matching offerings." : "No offering passed this evidence layer. The catalog is incomplete."}</p>}
         <Link className="research-source" to="/company-information">Coverage & missing evidence<ArrowUpRight size={14}/></Link>
-      </aside>
+      </div></aside>
       <div className="research-content">
         <div className="research-offering-head"><p className="research-eyebrow">{offering ? humanize(offering.kind) : "COMPANY CONTEXT"}</p><h2>{offering?.name ?? "Offering evidence not established"}</h2>
           <p className="research-description">{offering?.description ?? "Existing financial evidence is retained below. No product identity or revenue allocation has been inferred."}</p>

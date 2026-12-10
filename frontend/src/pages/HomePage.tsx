@@ -1,28 +1,42 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowUpRight, Search } from "lucide-react";
 import { api } from "../api/client";
 import type { GraphResponse, Subsector } from "../api/types";
-import GalaxyGraph from "../components/GalaxyGraph";
 import LoadingHint from "../components/LoadingHint";
 import { pct, pctColor, subColor } from "../lib/format";
+import "./home.css";
+
+const GalaxyGraph = lazy(() => import("../components/GalaxyGraph"));
 
 type Mode = { kind: "top"; n: number } | { kind: "sub"; code: string };
 
-export default function HomePage({ onSearch }: { onSearch: () => void }) {
+const examples = [
+  { ticker: "PLTR", name: "Palantir", topic: "Compare AIP with a peer offering", view: "compare" },
+  { ticker: "MSFT", name: "Microsoft", topic: "See what Azure revenue covers", view: "revenue" },
+  { ticker: "NVDA", name: "NVIDIA", topic: "Trace Blackwell claims to evidence", view: "evidence" },
+] as const;
+
+export default function HomePage({ onSearch }: { onSearch: React.MouseEventHandler<HTMLButtonElement> }) {
   const navigate = useNavigate();
   const [subsectors, setSubsectors] = useState<Subsector[]>([]);
   const [mode, setMode] = useState<Mode>({ kind: "top", n: 50 });
   const [graph, setGraph] = useState<GraphResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState<string | null>(null);
-  const [leaders, setLeaders] = useState<any[]>([]);
+  const [leaders, setLeaders] = useState<Awaited<ReturnType<typeof api.leaders>>["leaders"] | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    api.subsectors().then((r) =>
-      setSubsectors(r.subsectors.filter((s) => s.code !== "OUT_OF_SCOPE" && s.company_count >= 5))
-    );
-    api.leaders({ metric: "yoy_pct", limit: 12 }).then((r) => setLeaders(r.leaders)).catch(() => {});
-  }, []);
+    let active = true;
+    api.subsectors().then((r) => {
+      if (active) setSubsectors(r.subsectors.filter((s) => s.code !== "OUT_OF_SCOPE" && s.company_count >= 5));
+    }).catch(() => {});
+    api.leaders({ metric: "yoy_pct", limit: 12 }).then((r) => {
+      if (active) setLeaders(r.leaders);
+    }).catch(() => { if (active) setLeaders([]); });
+    return () => { active = false; };
+  }, [attempt]);
 
   useEffect(() => {
     let cancelled = false;
@@ -36,34 +50,45 @@ export default function HomePage({ onSearch }: { onSearch: () => void }) {
       .then((g) => !cancelled && setGraph(g))
       .catch((e) => {
         if (cancelled) return;
-        // backend may not have the ?top= mode deployed yet → fall back to a subsector
-        if (mode.kind === "top") {
-          setMode({ kind: "sub", code: "10102010" });
-        } else {
-          setErr(String(e.message || e));
-        }
+        setGraph(null);
+        setErr(e instanceof Error ? e.message : "Unknown error");
       })
       .finally(() => !cancelled && setLoading(false));
     return () => {
       cancelled = true;
     };
-  }, [mode]);
+  }, [mode, attempt]);
 
   return (
     <div className="mx-auto max-w-[1400px] px-5 py-7">
-      <section className="mb-6 animate-floatup">
-        <h1 className="text-3xl sm:text-[40px] font-bold tracking-tight leading-[1.1]">
-          The Technology universe,{" "}
-          <span className="bg-gradient-to-r from-accent2 to-accent bg-clip-text text-transparent">
-            mapped by what companies build
-          </span>
-        </h1>
-        <p className="mt-2 max-w-2xl text-dim">
-          Each star is a company — sized by market cap, colored by subsector, glowing by revenue
-          growth. Lines are product-level + peer similarity. Click a star to travel in.
-        </p>
+      <section className="research-entry animate-floatup" aria-labelledby="research-entry-title">
+        <div className="research-entry-main">
+          <p className="research-entry-label"><span /> Product-level equity research</p>
+          <h1 id="research-entry-title">Start with what<br className="hidden sm:inline"/> companies <em>build.</em></h1>
+          <p className="research-entry-copy">Find the product, see what competes with it, and check what the filings actually support.</p>
+          <button type="button" className="research-entry-search" onClick={onSearch} aria-haspopup="dialog">
+            <Search size={21} aria-hidden="true"/>
+            <span>Search a company, ticker, or product</span>
+            <kbd className="kbd hidden sm:inline">⌘ / Ctrl K</kbd>
+          </button>
+          <p className="research-entry-status">Technology snapshot · No live prices</p>
+        </div>
+        <div className="research-entry-cases">
+          <h2>Start with a case</h2>
+          {examples.map(({ ticker, name, topic, view }) => (
+            <Link key={ticker} to={`/research/${ticker}?view=${view}`} className="research-entry-case">
+              <span className="research-entry-ticker">{ticker}</span>
+              <span><strong>{name}</strong><small>{topic}</small></span>
+              <ArrowUpRight size={17} aria-hidden="true"/>
+            </Link>
+          ))}
+        </div>
       </section>
 
+      <section className="mb-4" aria-labelledby="galaxy-title">
+        <h2 id="galaxy-title" className="text-xl font-semibold tracking-tight">Technology Galaxy</h2>
+        <p className="mt-1 text-sm text-dim">Explore companies by subsector, product similarities, and historical peer signals.</p>
+      </section>
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-5">
         <div className="card p-3 relative">
           <div className="flex items-center gap-2 flex-wrap px-1 pb-3">
@@ -95,17 +120,22 @@ export default function HomePage({ onSearch }: { onSearch: () => void }) {
 
           <div className="relative rounded-xl overflow-hidden bg-[#070912]/60 border border-edge/60">
             {loading && <Centered><LoadingHint label="Charting the galaxy…" /></Centered>}
-            {err && <Centered>Couldn’t load the graph. {err}</Centered>}
+            {err && !loading && <Centered><div role="alert" className="space-y-3 p-6 text-center">
+              <p>The company map is temporarily unavailable.</p>
+              <button type="button" className="chip hover:text-ink" onClick={() => setAttempt((v) => v + 1)}>Retry map</button>
+            </div></Centered>}
             {!loading && !err && graph && (
-              <GalaxyGraph data={graph} onPick={(t) => navigate(`/company/${t}`)} height={580} />
+              <Suspense fallback={<Centered><LoadingHint label="Opening the galaxy…" /></Centered>}>
+                <GalaxyGraph data={graph} onPick={(t) => navigate(`/company/${t}`)} height={580} />
+              </Suspense>
             )}
           </div>
 
-          <div className="flex items-center justify-between px-1 pt-3 text-xs text-faint">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-3 text-xs text-faint">
             <span>{graph ? `${graph.node_count} companies · ${graph.edge_count} links` : ""}</span>
             <span className="flex items-center gap-3">
-              <Legend swatch="#38e8ff" label="human-validated" />
-              <Legend swatch="#7c5cff" label="model link" />
+              <Legend swatch="#38e8ff" label="historical review" />
+              <Legend swatch="#7c5cff" label="model candidate" />
               <span>halo = growth</span>
             </span>
           </div>
@@ -113,14 +143,14 @@ export default function HomePage({ onSearch }: { onSearch: () => void }) {
 
         <aside className="card p-4 h-fit">
           <div className="flex items-center justify-between mb-1">
-            <h2 className="font-semibold">Fastest growing</h2>
-            <span className="chip !py-0">TTM YoY</span>
+            <h2 className="font-semibold">Growth leaders</h2>
+            <span className="chip !py-0">Revenue YoY</span>
           </div>
           <p className="text-xs text-faint mb-3">
-            Near-zero-base micro-caps excluded. Baseline trend, not advice.
+            Historical snapshot. Near-zero-base micro-caps excluded.
           </p>
           <ol className="space-y-1">
-            {leaders.map((l, i) => (
+            {leaders?.map((l, i) => (
               <li key={l.ticker + i}>
                 <button
                   onClick={() => navigate(`/company/${l.ticker}`)}
@@ -137,7 +167,8 @@ export default function HomePage({ onSearch }: { onSearch: () => void }) {
                 </button>
               </li>
             ))}
-            {leaders.length === 0 && <li className="text-sm text-faint px-2">Loading…</li>}
+            {!leaders ? <li className="text-sm text-faint px-2">Loading…</li>
+              : !leaders.length && <li className="text-sm text-faint px-2">No growth leaders available.</li>}
           </ol>
           <button
             onClick={onSearch}

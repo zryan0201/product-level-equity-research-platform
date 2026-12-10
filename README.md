@@ -19,16 +19,22 @@ We start with **company → segment → offering → comparable offering → evi
 
 ## What It Looks Like
 
-![Product-level comparison showing functional overlap, revenue limits, and source evidence](docs/screenshots/offering-comparison.png)
+![Local home page showing case shortcuts, search, and the Technology Galaxy](docs/screenshots/local-home.png)
 
-*Example from the research workspace: two offerings can share a function without having validated substitution or comparable revenue.*
+*Actual local run using the committed snapshot and the setup below.*
+
+| Walkthrough | What to inspect |
+| --- | --- |
+| [Search for WaveLogic](docs/screenshots/local-search.png) | Product result, public company ticker, and company overview entry |
+| [Compare Palantir AIP](docs/screenshots/offering-comparison.png) | Functional overlap, differences, and the source behind the comparison |
+| [Check Azure revenue scope](docs/screenshots/revenue-boundary.png) | A dated disclosure, the lower-bound qualifier, and the associated evidence |
 
 <details>
-<summary>More screenshots: mobile layout and revenue scenarios</summary>
+<summary>More screenshots: mobile web and revenue scenarios</summary>
 
 [Mobile research workspace](docs/screenshots/mobile-research.png) · [Side-by-side revenue scenarios](docs/screenshots/revenue-scenarios.png)
 
-<img src="docs/screenshots/mobile-research.png" width="260" alt="Mobile view of the offering comparison and evidence">
+<img src="docs/screenshots/mobile-research.png" width="260" alt="Responsive web research workspace at a mobile width">
 
 ![User-defined revenue scenarios compared side by side](docs/screenshots/revenue-scenarios.png)
 
@@ -55,7 +61,7 @@ flowchart LR
 
 ## Run It
 
-The committed serving snapshot supports local exploration without rebuilding the upstream crawl. Start the API from the repository root:
+Use Python 3.11+ and Node.js 22.12 or newer. The committed serving snapshot supports local exploration without rebuilding the upstream crawl. Start the API from the repository root:
 
 ~~~sh
 python -m venv .venv
@@ -73,7 +79,11 @@ npm ci
 VITE_API_BASE=http://127.0.0.1:8000 npm run dev
 ~~~
 
-Open the Vite URL printed in the terminal. API docs are at [localhost:8000/docs](http://127.0.0.1:8000/docs). To regenerate the database from the separate upstream release, see the [rebuild notes](docs/research-methodology.md#rebuilding-and-testing).
+Open [127.0.0.1:5173](http://127.0.0.1:5173). The home page opens with company and product search, three research examples, and the Technology Galaxy. Search for **WaveLogic** to reach Ciena, or click the **Palantir** case to open the AIP comparison and expand its evidence.
+
+The local development server defaults to the local API even if you omit the environment variable. If port 5173 is in use, stop the other server or specify another local port in the 5100–5199 range. API docs are at [localhost:8000/docs](http://127.0.0.1:8000/docs). To regenerate the database from the separate upstream release, see the [rebuild notes](docs/research-methodology.md#rebuilding-and-testing).
+
+With both servers running and Google Chrome installed, run **npm run demo:screenshots** from the frontend directory. The Playwright replay validates the walkthrough and writes desktop and mobile-width browser captures to **frontend/verification/local-demo**. The mobile-width screenshot is the responsive web app, not the Flutter prototype.
 
 The [release checks](https://github.com/zryan0201/product-level-equity-research-platform/actions/workflows/verify.yml)
 run the serving, extraction, and mobile backend suites, then type-check, test, and build the web app.

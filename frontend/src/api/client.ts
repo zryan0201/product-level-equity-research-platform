@@ -16,7 +16,7 @@ import type {
 
 const BASE =
   (import.meta.env.VITE_API_BASE as string)?.replace(/\/$/, "") ||
-  "https://product-intel-api.onrender.com";
+  (import.meta.env.DEV ? "http://127.0.0.1:8000" : "https://product-intel-api.onrender.com");
 
 export const API_BASE = BASE;
 
@@ -24,8 +24,8 @@ export const API_BASE = BASE;
 // Fired once at module load so it warms while the user reads the page.
 let warm = false;
 export const warmupPromise: Promise<void> = fetch(BASE + "/health")
-  .then(() => { warm = true; })
-  .catch(() => { /* offline or waking — requests below will retry anyway */ });
+  .then((response) => { warm = response.ok; })
+  .catch(() => { /* The app reports failures from individual requests. */ });
 export const isWarm = () => warm;
 
 async function get<T>(path: string, params?: Record<string, any>, signal?: AbortSignal): Promise<T> {
@@ -70,9 +70,9 @@ export const api = {
   productRevenue: (ticker: string, signal?: AbortSignal) =>
     get<ProductRevenueResponse>(`/companies/${encodeURIComponent(ticker)}/product-revenue`, undefined, signal),
   revenueCoverage: (signal?: AbortSignal) => get<RevenueCoverageResponse>("/product-revenue/coverage", undefined, signal),
-  search: (q: string, opts?: { kind?: string; exclude_categories?: boolean; limit?: number }) =>
-    get<SearchResponse>("/search", { q, ...opts }),
-  company: (ticker: string) => get<CompanyProfile>(`/companies/${ticker}`),
+  search: (q: string, opts?: { kind?: string; exclude_categories?: boolean; limit?: number }, signal?: AbortSignal) =>
+    get<SearchResponse>("/search", { q, ...opts }, signal),
+  company: (ticker: string, signal?: AbortSignal) => get<CompanyProfile>(`/companies/${encodeURIComponent(ticker)}`, undefined, signal),
   growth: (ticker: string, include_history = false) =>
     get<GrowthResponse>(`/companies/${ticker}/growth`, { include_history }),
   products: (ticker: string, opts?: { name_class?: string; entities_only?: boolean }) =>

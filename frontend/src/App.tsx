@@ -1,27 +1,42 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Routes, Route, Link, useNavigate } from "react-router-dom";
 import Starfield from "./components/Starfield";
 import CommandPalette from "./components/CommandPalette";
 import HomePage from "./pages/HomePage";
-import CompanyPage from "./pages/CompanyPage";
-import RevenueCoveragePage from "./pages/RevenueCoveragePage";
-import CompanyInformationCoveragePage from "./pages/CompanyInformationCoveragePage";
-import ResearchPage from "./pages/ResearchPage";
+import LoadingHint from "./components/LoadingHint";
 import { GitCompareArrows, ListFilter } from "lucide-react";
+
+const CompanyPage = lazy(() => import("./pages/CompanyPage"));
+const RevenueCoveragePage = lazy(() => import("./pages/RevenueCoveragePage"));
+const CompanyInformationCoveragePage = lazy(() => import("./pages/CompanyInformationCoveragePage"));
+const ResearchPage = lazy(() => import("./pages/ResearchPage"));
 
 export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const searchTrigger = useRef<HTMLElement | null>(null);
   const navigate = useNavigate();
+
+  function openSearch(trigger?: HTMLElement) {
+    searchTrigger.current = trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    setPaletteOpen(true);
+  }
+
+  function closeSearch() {
+    const trigger = searchTrigger.current;
+    setPaletteOpen(false);
+    requestAnimationFrame(() => { if (trigger?.isConnected) trigger.focus(); });
+  }
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setPaletteOpen((v) => !v);
+        if (paletteOpen) closeSearch();
+        else openSearch();
       }
       if (e.key === "/" && !paletteOpen && document.activeElement === document.body) {
         e.preventDefault();
-        setPaletteOpen(true);
+        openSearch();
       }
     }
     window.addEventListener("keydown", onKey);
@@ -48,8 +63,9 @@ export default function App() {
             <Link to="/research/PLTR" aria-label="Research" title="Offering research" className="text-sm text-dim hover:text-ink p-1"><GitCompareArrows size={18} className="sm:hidden"/><span className="hidden sm:inline">Research</span></Link>
             <Link to="/revenue-coverage" aria-label="Coverage" title="Revenue coverage" className="text-sm text-dim hover:text-ink p-1"><ListFilter size={18} className="sm:hidden"/><span className="hidden sm:inline">Coverage</span></Link>
             <button
-              onClick={() => setPaletteOpen(true)}
+              onClick={(event) => openSearch(event.currentTarget)}
               aria-label="Search companies and products"
+              aria-haspopup="dialog"
               title="Search companies and products"
               className="flex items-center gap-3 rounded-xl border border-edge bg-panel/70 px-3 py-1.5 text-sm text-dim hover:text-ink hover:border-accent/50 transition"
             >
@@ -61,13 +77,15 @@ export default function App() {
         </header>
 
         <main className="flex-1">
+          <Suspense fallback={<div className="py-16" role="status"><LoadingHint label="Opening workspace…" /></div>}>
           <Routes>
-            <Route path="/" element={<HomePage onSearch={() => setPaletteOpen(true)} />} />
+            <Route path="/" element={<HomePage onSearch={(event) => openSearch(event.currentTarget)} />} />
             <Route path="/company/:ticker" element={<CompanyPage />} />
             <Route path="/revenue-coverage" element={<RevenueCoveragePage />} />
             <Route path="/company-information" element={<CompanyInformationCoveragePage />} />
             <Route path="/research/:ticker" element={<ResearchPage />} />
           </Routes>
+          </Suspense>
         </main>
 
         <footer className="border-t border-edge/50 py-4 text-center text-xs text-faint">
@@ -76,14 +94,13 @@ export default function App() {
         </footer>
       </div>
 
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
+      {paletteOpen && <CommandPalette
+        onClose={closeSearch}
         onPick={(ticker) => {
           setPaletteOpen(false);
-          navigate(`/company/${ticker}`);
+          navigate(`/company/${encodeURIComponent(ticker)}`);
         }}
-      />
+      />}
     </>
   );
 }

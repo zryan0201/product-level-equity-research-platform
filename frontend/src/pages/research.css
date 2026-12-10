@@ -46,6 +46,10 @@
 .research-sidebar nav button small { display:block; margin-top:4px; font-size:11px; }
 .research-sidebar nav button[aria-pressed=true] { border-color:#8ed3b4; background:#25372e; color:#b7efcf; }
 .research-sidebar nav button:hover { background:#242d28; }
+@media (min-width:601px) and (min-height:620px) {
+  .research-sidebar-inner { position:sticky; top:76px; }
+  .research-sidebar nav { max-height:min(570px, calc(100dvh - 250px)); }
+}
 .research-content { padding:25px 0 0 28px; }
 .research-offering-head { min-height:160px; }
 .research-description { color:#d3dad6; max-width:850px; }
