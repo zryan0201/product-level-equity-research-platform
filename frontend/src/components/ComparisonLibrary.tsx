@@ -36,7 +36,7 @@ function RecordDetail({record:r}:{record:ComparisonRecord}) {
   </div>;
 }
 
-export default function ComparisonLibrary({ticker, offering, expanded=true}:{ticker:string; offering?:{id:string; name:string}; expanded?:boolean}) {
+export default function ComparisonLibrary({ticker, offering}:{ticker:string; offering?:{id:string; name:string}}) {
   const [data,setData]=useState<ComparisonLibraryResponse | null>(null), [failed,setFailed]=useState(false), [attempt,setAttempt]=useState(0);
   const [query,setQuery]=useState(""), [level,setLevel]=useState("all"), [status,setStatus]=useState("all");
   const [anchor,setAnchor]=useState("all"), [scope,setScope]=useState("all"), [audit,setAudit]=useState(false), [page,setPage]=useState(0);
@@ -62,7 +62,7 @@ export default function ComparisonLibrary({ticker, offering, expanded=true}:{tic
   };
   return <section className="research-band comparison-library" id="comparable-library" aria-label="Complete comparison library" data-library-ticker={ticker}>
     <div className="research-section-heading"><h3>Company & product comparable library</h3>
-      {data && expanded && <button className="research-command" onClick={exportAll}><Download size={15}/> Export all records</button>}</div>
+      {data && <button className="research-command" onClick={exportAll}><Download size={15}/> Export all records</button>}</div>
     {failed ? <div role="alert" className="research-warning">Comparison library unavailable. This does not mean no peers exist.
       <button className="research-icon" title="Retry comparison library" aria-label="Retry comparison library" onClick={()=>setAttempt(v=>v+1)}><RefreshCw size={16}/></button></div>
       : !data ? <p role="status">Loading comparison library...</p> : <>
@@ -70,9 +70,9 @@ export default function ComparisonLibrary({ticker, offering, expanded=true}:{tic
           <div><strong>{data.summary.legacy_product_records}</strong><span>Legacy product records</span></div>
           <div><strong>{data.summary.all_records-data.summary.legacy_company_records-data.summary.legacy_product_records}</strong><span>New evidence-layer records</span></div>
           <div><strong>{data.summary.relationship_groups}</strong><span>Grouped relationships</span></div></div>
-        {expanded && <p className="research-muted">Company-wide relationships, separate from the selected offering above. Historical review labels are retained, not revalidated. Retrieval scores are not substitution probabilities; no peer revenue is attributed to a product.</p>}
+        <p className="research-muted">Company-wide relationships, separate from the selected offering above. Historical review labels are retained, not revalidated. Retrieval scores are not substitution probabilities; no peer revenue is attributed to a product.</p>
         {data.unavailable.length>0 && <p className="research-warning" role="status">Partial library: {data.unavailable.map(humanize).join(", ")} unavailable. Legacy records and serving restrictions remain intact.</p>}
-        {expanded && <><div className="comparison-filters">
+        <div className="comparison-filters">
           <label className="research-filter"><Search size={16}/><input aria-label="Search comparable library" placeholder="Company, ticker or product" value={query} onChange={e=>setQuery(e.target.value)}/></label>
           <label className="research-select-label">Relationship scope<select aria-label="Comparable relationship scope" value={level} onChange={e=>setLevel(e.target.value)}><option value="all">All scopes</option>{Object.entries(levels).map(([k,v])=><option value={k} key={k}>{v}</option>)}</select></label>
           <label className="research-select-label">Evidence status<select aria-label="Comparable evidence status" value={status} onChange={e=>{setStatus(e.target.value);if(["quarantined","rejected_or_review"].includes(e.target.value))setAudit(true);}}><option value="all">All evidence statuses</option>{Object.entries(labels).map(([k,v])=><option key={k} value={k}>{v} ({data.summary.status_records[k] ?? 0} records)</option>)}</select></label>
@@ -94,8 +94,7 @@ export default function ComparisonLibrary({ticker, offering, expanded=true}:{tic
         </details>)}
         {!shown.length && <p className="research-empty">{groups.length ? "No relationships match these filters. Audit-only records may be excluded." : "No comparison records are stored for this company. This is a coverage gap, not evidence of no competitors."}</p>}
         <div className="comparison-pagination"><button className="research-icon" title="Previous comparison page" aria-label="Previous comparison page" disabled={current===0} onClick={()=>setPage(current-1)}><ArrowLeft size={17}/></button>
-          <span>Page {current+1} of {pages}</span><button className="research-icon" title="Next comparison page" aria-label="Next comparison page" disabled={current>=pages-1} onClick={()=>setPage(current+1)}><ArrowRight size={17}/></button></div></>}
-        {!expanded && <p className="research-muted">Historical and new evidence records retained. {data.summary.audit_only_groups} grouped relationships are audit-only, not accepted peers.</p>}
+          <span>Page {current+1} of {pages}</span><button className="research-icon" title="Next comparison page" aria-label="Next comparison page" disabled={current>=pages-1} onClick={()=>setPage(current+1)}><ArrowRight size={17}/></button></div>
       </>}
   </section>;
 }

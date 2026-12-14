@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { ExternalLink, Layers3, Link2, FileCheck2, ChevronRight, X } from "lucide-react";
 import type { OfferingProfile, OfferingRevenue } from "../api/types";
@@ -79,7 +80,8 @@ export default function CompanyOfferings({data, reportingPeriod, onPeriodChange}
       {visibleOfferings.map(o => <button key={o.id} role="tab" aria-selected={o.id === offering.id} onClick={() => setSelected(o.id)}>{o.name}</button>)}
     </div>
     <article className="offering-detail">
-      <div className="offering-heading"><h3>{offering.name}</h3><span className="offering-label">{human(offering.offering_type)}</span></div>
+      <div className="offering-heading"><h3>{offering.name}</h3><span className="offering-label">{human(offering.offering_type)}</span>
+        <Link className="research-jump" to={`/research/${encodeURIComponent(data.ticker)}?offering=${encodeURIComponent(offering.id)}`}>Research {offering.name}<span aria-hidden="true">&nbsp;→</span></Link></div>
       <p className="offering-description">{offering.description} {citation(offering.source_id)}</p>
       <div className="offering-tabs" role="tablist" aria-label="Offering detail">
         {[["profile","Business profile"],["components","Components"],["relations","Relationships & comparables"],["revenue","Revenue evidence"]].map(([key,label]) =>

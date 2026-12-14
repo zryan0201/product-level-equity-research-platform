@@ -14,51 +14,33 @@ body,
 
 body {
   margin: 0;
-  background: #05060c;
-  color: #e8ecff;
-  font-family: Inter, system-ui, sans-serif;
+  background: radial-gradient(1000px 580px at 66% 0%, #0e2031 0%, transparent 100%), #080f19;
+  background-attachment: fixed;
+  color: #f1f6fa;
+  font-family: "Manrope Variable", sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-}
-
-/* Deep-space backdrop: layered radial nebulae + a fixed star field. */
-.space-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background:
-    radial-gradient(1100px 700px at 78% -8%, rgba(124, 92, 255, 0.16), transparent 60%),
-    radial-gradient(900px 600px at 8% 12%, rgba(56, 232, 255, 0.10), transparent 55%),
-    radial-gradient(1200px 900px at 50% 120%, rgba(61, 220, 151, 0.06), transparent 60%),
-    #05060c;
-}
-
-.star-layer {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
 }
 
 /* thin scrollbars that fit the theme */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #2a3358 transparent;
+  scrollbar-color: #31465b transparent;
 }
 *::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 *::-webkit-scrollbar-thumb {
-  background: #2a3358;
+  background: #31465b;
   border-radius: 8px;
 }
 
 .card {
-  background: linear-gradient(180deg, rgba(20, 26, 48, 0.7), rgba(15, 20, 38, 0.7));
-  border: 1px solid #1e2640;
+  background: #101b28;
+  border: 1px solid #233548;
   border-radius: 16px;
-  backdrop-filter: blur(8px);
+
 }
 
 .chip {
@@ -69,8 +51,8 @@ body {
   border-radius: 999px;
   font-size: 12px;
   line-height: 1.6;
-  border: 1px solid #28304e;
-  color: #aab3d8;
+  border: 1px solid #31465b;
+  color: #acc0d6;
   background: rgba(20, 26, 48, 0.6);
   white-space: nowrap;
 }
@@ -80,9 +62,9 @@ body {
   font-size: 11px;
   padding: 1px 6px;
   border-radius: 6px;
-  border: 1px solid #2a3358;
+  border: 1px solid #31465b;
   background: #0c1122;
-  color: #aab3d8;
+  color: #acc0d6;
 }
 
 a {
@@ -168,4 +150,56 @@ a {
   .revenue-evidence dl { grid-template-columns: minmax(80px, 100px) minmax(0,1fr); }
   .coverage-metrics { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .coverage-status { flex-wrap: wrap; }.coverage-table { min-width: 680px; }
+}
+
+.site-header { position:sticky; top:0; z-index:30; background:#080f19eb; backdrop-filter:blur(16px); border-bottom:1px solid #203142; }
+.site-header>div,.home-shell { width:min(100% - 9vw,1260px); margin:auto; }
+.site-header>div,.wordmark,.site-header nav,.site-header nav a,.site-header button,.search-field,.search-field button,.company-paths,.company-paths a { display:flex; align-items:center; }
+.site-header>div { height:68px; gap:clamp(24px,5vw,82px); }
+.wordmark { gap:9px; font-size:21px; font-weight:800; letter-spacing:-.05em; }
+.wordmark svg,.wordmark span span,.site-header nav a.active,.search-field>svg { color:#63e8cd; }
+.site-header nav { height:100%; gap:32px; }
+.site-header nav a,.site-header button { color:#a5b6c8; font-size:14px; font-weight:600; gap:8px; }
+.site-header nav a { height:100%; border-bottom:2px solid transparent; padding-top:2px; }
+.site-header nav a.active { border-color:#63e8cd; }
+.site-header button { margin-left:auto; border:1px solid #2b3b4a; background:#101b28; padding:7px 10px; border-radius:9px; }
+.site-header button kbd { margin-left:14px; background:transparent; }
+.site-header a:hover,.site-header button:hover,.search-field button:hover { color:white; }
+.inline-search,.modal-search { text-align:left; position:relative; }
+.inline-search { z-index:8; border:1px solid #426b72; background:#101f2c; border-radius:15px; box-shadow:0 8px 32px #0003,0 0 28px #37e2bf08; transition:border-color .2s,box-shadow .2s; }
+.inline-search:focus-within { border-color:#63e8cd; box-shadow:0 0 0 4px #63e8cd1c; }
+.search-field { gap:12px; padding:9px 10px 9px 20px; min-height:60px; }
+.search-field input { font-size:16px; min-width:0; background:none; outline:none; flex:1; height:42px; }
+.search-field input::placeholder { color:#99adc0; }
+.search-field button { justify-content:center; color:#b2c3d5; width:32px; height:40px; }
+.search-field button.search-go { color:#07191d; background:#64e6cd; height:44px; width:46px; border-radius:10px; }
+.search-field button.search-go:hover { background:#a1f9e8; }
+.search-field button:disabled { opacity:.55; }
+.search-results { border-top:1px solid #263748; }
+.inline-search .search-results { position:absolute; top:calc(100% + 8px); width:100%; background:#101b28; border:1px solid #344c63; box-shadow:0 18px 56px #0009; border-radius:14px; }
+.search-results li { min-height:58px; }
+.search-results li>svg { flex-shrink:0; }
+.company-paths { flex-wrap:wrap; gap:14px 24px; font-size:14px; color:#63e8cd; }
+.company-paths a:first-child { gap:8px; padding:11px 18px; font-weight:750; background:#63e8cd; color:#08121b; border-radius:10px; }
+.research-jump { display:inline-flex; align-items:center; color:#63e8cd; font-weight:650; font-size:13px; padding:9px 0; overflow-wrap:anywhere; }
+.research-jump:hover { text-decoration:underline; }
+.catalog-note { background:#182635; color:#b9cde2; border-left:3px solid #efbd77; font-size:14px; padding:12px 16px; margin-bottom:18px; }
+:where(button,a,summary,select):focus-visible { outline:2px solid #63e8cd; outline-offset:3px; }
+@media(max-width:800px){
+  .site-header>div { height:60px; gap:4px; }
+  .wordmark { font-size:18px; gap:5px; }
+  .wordmark svg { width:25px; }
+  .site-header nav { margin-left:auto; gap:0; }
+  .site-header button { margin-left:0; }
+  .site-header nav a,.site-header button { justify-content:center; width:40px; }
+  .site-header nav a span,.site-header button span,.site-header kbd { display:none; }
+  .search-field { gap:8px; padding:6px 6px 6px 12px; min-height:54px; }
+  .search-field button.search-go { width:38px; height:40px; }
+}
+@media(max-width:380px){
+  .site-header nav a,.site-header button { width:34px; }
+  .search-field>svg { display:none; }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
 }

@@ -4,27 +4,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        // deep-space palette
-        void: "#05060c",
+        // Research surfaces
+        void: "#080f19",
         nebula: "#0b0f1f",
-        panel: "#0f1426",
-        panel2: "#141a30",
-        edge: "#1e2640",
-        ink: "#e8ecff",
-        dim: "#8a93b8",
-        faint: "#5a6488",
-        accent: "#7c5cff",
-        accent2: "#38e8ff",
+        panel: "#101b28",
+        panel2: "#1a2d40",
+        edge: "#263748",
+        ink: "#f1f6fa",
+        dim: "#a3b4c7",
+        faint: "#859bb2",
+        accent: "#5c9eff",
+        accent2: "#63e8cd",
         good: "#3ddc97",
         warn: "#ffb454",
         danger: "#ff5d7a",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        sans: ["Manrope Variable", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 24px -4px rgba(124,92,255,0.45)",
+        glow: "0 0 24px -4px rgba(48,169,172,0.45)",
         glowcyan: "0 0 24px -4px rgba(56,232,255,0.4)",
       },
       keyframes: {

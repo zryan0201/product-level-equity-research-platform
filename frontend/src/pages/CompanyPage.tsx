@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import { api, ApiError } from "../api/client";
 import type {
   CompanyProfile,
@@ -25,6 +25,7 @@ export default function CompanyPage() {
   const { ticker = "" } = useParams();
   const t = ticker.toUpperCase();
   const navigate = useNavigate();
+  const catalogMatch = useLocation().state?.catalogMatch;
 
   const [profile, setProfile] = useState<CompanyProfile | null>(null);
   const [growth, setGrowth] = useState<GrowthResponse | null>(null);
@@ -98,9 +99,12 @@ export default function CompanyPage() {
       {/* HERO */}
       <div className="border-b border-edge/60" style={{ background: `linear-gradient(180deg, ${hexAlpha(accent, 0.12)}, transparent)` }}>
         <div className="mx-auto max-w-[1100px] px-5 pt-5 pb-6">
-          <button onClick={() => navigate(-1)} className="text-sm text-dim hover:text-ink mb-4">← back</button>
+          <Link to="/" className="inline-block text-sm text-dim hover:text-ink mb-4">← Explore</Link>
+          {typeof catalogMatch === "string" && <p role="status" className="catalog-note">
+            <strong>{catalogMatch}</strong> · Catalog match only. No unique research profile was found for this product. Showing company evidence instead.
+          </p>}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <span className="h-14 w-14 rounded-2xl shrink-0 shadow-glow" style={{ background: `radial-gradient(circle at 30% 30%, #fff8, ${accent})` }} />
+
             <div className="min-w-0">
               <h1 className="text-3xl font-bold leading-tight">{c.name}</h1>
               <div className="mt-1.5 flex items-center gap-2 flex-wrap text-sm">
@@ -135,9 +139,11 @@ export default function CompanyPage() {
       </div>
 
       <div className="mx-auto max-w-[1100px] px-5 py-6 space-y-5">
+        <div className="company-paths">
+          <Link to={`/research/${encodeURIComponent(t)}`}><GitCompareArrows size={17}/> Open product research</Link>
+          <Link to={`/research/${encodeURIComponent(t)}?view=compare&comparison=library`}>Comparable library →</Link>
+        </div>
         <CompanyQuarterlyFiling ticker={t}/>
-        <Link to={`/research/${encodeURIComponent(t)}`} className="revenue-text-link"><GitCompareArrows size={18}/> Offering research: comparisons, revenue boundaries & evidence</Link>
-        <Link to={`/research/${encodeURIComponent(t)}?view=compare&comparison=library`} className="revenue-text-link"><GitCompareArrows size={18}/> Complete company & product comparable library</Link>
         {offerings?.status === "available" ? <FilingHighlights key={`filings:${t}`} ticker={t} reportingPeriod={reportingPeriod} onPeriodChange={setReportingPeriod}/> :
           <details className="text-sm text-dim"><summary className="cursor-pointer">Existing revenue-dataset highlights</summary><FilingHighlights key={`filings:${t}`} ticker={t}/></details>}
         {offerings?.status === "available" && <CompanyOfferings key={`offerings:${t}`} data={offerings} reportingPeriod={reportingPeriod} onPeriodChange={setReportingPeriod}/>}

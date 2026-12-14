@@ -19,12 +19,19 @@ async function open(ticker,query="?view=compare&comparison=library") {
 async function overflow(){assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Horizontal page overflow");}
 try {
   await check("PLTR original analysis and all four research features retained",async()=>{
-    await open("PLTR","");
+    const calls=[];
+    const track=request=>{if(request.url().endsWith("/comparison-library"))calls.push(request.url());};
+    page.on("request",track);
+    await page.goto(`${base}/research/PLTR`);
+    await page.getByRole("heading",{name:"AIP Chatbot Studio",exact:true}).waitFor();
+    assert.equal(calls.length,0);
+    page.off("request",track);
     assert(await page.getByRole("heading",{name:"AIP Chatbot Studio",exact:true}).isVisible());
     assert.equal(await page.getByRole("tab").count(),4);
     assert.equal(await page.getByLabel("Search comparable library").count(),0);
     await page.screenshot({path:path.join(out,"pltr-analysis.png"),fullPage:true});
     await page.getByRole("button",{name:"Complete comparable library",exact:true}).click();
+    await page.locator(".comparison-totals").waitFor();
     assert(page.url().includes("comparison=library"));
     await page.reload();await page.getByLabel("Search comparable library").waitFor();
     assert.equal(await page.locator(".comparison-group").count(),3);

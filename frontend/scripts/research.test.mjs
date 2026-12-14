@@ -23,7 +23,10 @@ test("local evidence retrieval separates company filings, product revenue and in
   ];
   assert.deepEqual(rankLocalEvidence("Product revenue",entries).map(x=>x.id),["revenue"]);
   assert.equal(rankLocalEvidence("最近公司财报",entries)[0].id,"filing");
-  assert.equal(rankLocalEvidence("产品对比",entries)[0].id,"compare");
+  assert.deepEqual(rankLocalEvidence("产品对比",entries).map(x=>x.id),["compare"]);
+  assert.deepEqual(rankLocalEvidence("Quarterly SEC filing", [
+    {id:"offering",topic:"offering",title:"Product",text:"See SEC filing"},
+  ]),[]);
   assert.equal(rankLocalEvidence("AIP",entries)[0].id,"offering");
   assert.deepEqual(rankLocalEvidence("jupiter zxkwfj",entries),[]);
   assert(isTradeRequest("这个股票可以买入吗"));

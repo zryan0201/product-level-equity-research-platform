@@ -12,15 +12,15 @@
 
 ## A 60-Second Walkthrough
 
-Start with the [actual research workspace](docs/screenshots/q3-evidence-assistant.png). The Palantir example demonstrates the critical product decision: **keep the comparison, the disclosure, and the inference separate.**
+Start with the [actual research workspace](docs/screenshots/workspace-assistant.png). The Palantir example demonstrates the critical product decision: **keep the comparison, the disclosure, and the inference separate.**
 
-1. **Find a product.** Search for [WaveLogic](docs/screenshots/local-search.png) to locate Ciena and its named offering, rather than starting from a generic sector list.
+1. **Find a product.** Type `Blue Planet` and press Enter to open the exact Ciena product. Compare that with [WaveLogic](docs/screenshots/local-search.png): it has a catalog hit but no unique research profile, so the interface explains why it opens Ciena instead.
 2. **Inspect the comparison.** Open [Palantir AIP Chatbot Studio vs. Microsoft Foundry Agent Service](docs/screenshots/offering-comparison.png). The workspace identifies overlap in agent-building workflows, explains the differences, and does not claim the two products are proven substitutes.
-3. **Verify the financial boundary.** The [Q3 filing card and local assistant](docs/screenshots/q3-evidence-assistant.png) link to Palantir's filing and label its revenue as company-wide, not AIP revenue. [Azure's scoped disclosure](docs/screenshots/revenue-boundary.png) shows how the same UI preserves a reported lower bound rather than treating it as an exact value.
+3. **Verify the financial boundary.** The [Q3 filing card and local assistant](docs/screenshots/workspace-assistant.png) link to Palantir's filing and label its revenue as company-wide, not AIP revenue. [Azure's scoped disclosure](docs/screenshots/revenue-boundary.png) shows how the same UI preserves a reported lower bound rather than treating it as an exact value.
 
-![Palantir research workspace with the quarterly filing and the local evidence assistant open](docs/screenshots/q3-evidence-assistant.png)
+![ProductIntel search with product comparison, revenue and evidence examples](docs/screenshots/local-home.png)
 
-*Actual local browser capture from the committed release, not a mockup. Also see the [search landing page](docs/screenshots/local-home.png), [mobile web workspace](docs/screenshots/mobile-research.png), and [saved scenario comparison](docs/screenshots/revenue-scenarios.png).*
+*Actual browser captures: [mobile search](docs/screenshots/mobile-home.png) · [product comparison](docs/screenshots/offering-comparison.png) · [mobile workspace](docs/screenshots/mobile-research.png) · [local assistant](docs/screenshots/workspace-assistant.png) · [saved scenarios](docs/screenshots/revenue-scenarios.png).*
 
 ## What Makes It Different
 
@@ -76,7 +76,9 @@ npm ci
 VITE_API_BASE=http://127.0.0.1:8000 npm run dev
 ~~~
 
-Open [127.0.0.1:5173](http://127.0.0.1:5173). The home page opens with company and product search, three research examples, and the Technology Galaxy. Search for **WaveLogic** to reach Ciena, or click the **Palantir** case to open the AIP comparison and expand its evidence.
+Open [127.0.0.1:5173](http://127.0.0.1:5173). Search directly, or use **Cmd/Ctrl + K** from any page. Try **AIP**: the exact ticker (Arteris) and Palantir's product are distinct results. Use the arrow keys to choose the product and press Enter. **Export brief** saves the evidence, current selection and company update as JSON, not a prediction.
+
+Research opens the most relevant available view: peer comparison, then named revenue, then evidence. A company without a named product opens reporting context. Explicit links take priority. The complete comparable library loads only when opened, and selecting a different product within that library preserves its filters. The local assistant ranks evidence in the browser; it does not call a hosted model.
 
 The local development server defaults to the local API even if you omit the environment variable. If port 5173 is in use, stop the other server or specify another local port in the 5100–5199 range. API docs are at [localhost:8000/docs](http://127.0.0.1:8000/docs). The local serving demo needs no SEC re-crawl or AI credentials. An end-to-end upstream data rebuild has [separate requirements](docs/research-methodology.md#rebuilding-and-testing).
 

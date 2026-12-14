@@ -35,8 +35,13 @@ export function isTradeRequest(query: string) {
 export function rankLocalEvidence(query: string, items: LocalEvidence[], limit = 3): LocalEvidence[] {
   const terms = [...new Set(tokenize(query.slice(0, 240)))];
   if (!terms.length || isTradeRequest(query)) return [];
-  const topics = new Set(terms.filter(t => items.some(entry => entry.topic === t)));
+  // Intent is independent of coverage. Missing filings must not fall back to
+  // a product description just because it happens to mention a filing.
+  const intents: EvidenceTopic[] = ["offering", "filing", "comparison", "revenue", "gaps"];
+  const topics = new Set(intents.filter(t => terms.includes(t)));
   if (topics.has("revenue") && topics.has("offering")) topics.delete("offering");
+  if (topics.has("comparison")) topics.delete("offering");
+  if (topics.has("filing") && !topics.has("offering") && !items.some(item => item.topic === "filing")) return [];
   const scope = topics.size ? items.filter(item => topics.has(item.topic)) : items;
   const rows = scope.map(item => ({
     item, title: tokenize(item.title), body: tokenize(item.text), keys: tokenize(item.keywords ?? ""),

@@ -54,15 +54,20 @@ function evidenceItems(offering: ResearchOffering | undefined, anchors: RevenueA
   return items;
 }
 
-const prompts = ["Quarterly SEC filing", "Product revenue", "What still needs verification?"];
+
 
 export default function LocalEvidenceAssistant({ ticker, offering, anchors, update, onView }: {
   ticker: string;
   offering?: ResearchOffering;
   anchors: RevenueAnchor[];
   update?: QuarterlyUpdate;
-  onView: (view: LocalEvidence["view"]) => void;
+  onView: (view: LocalEvidence["view"], id: string) => void;
 }) {
+  const prompts = [
+    ...(update?.fact ? ["Quarterly SEC filing"] : []),
+    ...(offering?.peers.length ? ["Compare peers"] : []),
+    "Product revenue", "What still needs verification?",
+  ];
   const [input, setInput] = useState("");
   const [asked, setAsked] = useState("");
   const items = asked ? rankLocalEvidence(asked, evidenceItems(offering, anchors, update)) : [];
@@ -87,7 +92,7 @@ export default function LocalEvidenceAssistant({ ticker, offering, anchors, upda
           : items.map(item => <article key={item.id}>
             <h3>{item.title}</h3><p>{item.text}</p>
             <div>{item.links.map(link => <a key={link.href} className="research-source" href={link.href} target="_blank" rel="noreferrer">{link.label}<ArrowUpRight size={13} aria-hidden="true"/></a>)}
-              <button type="button" className="research-source" onClick={() => onView(item.view)}>Open research view <ArrowRight size={13} aria-hidden="true"/></button></div>
+              <button type="button" className="research-source" onClick={() => onView(item.view, item.id)}>{item.id === "filing" ? "View filing details" : "Open research view"} <ArrowRight size={13} aria-hidden="true"/></button></div>
           </article>))}
       </div>
     </div>

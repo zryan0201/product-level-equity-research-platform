@@ -20,6 +20,7 @@ function radius(mktcap: number | null): number {
 export default function GalaxyGraph({ data, centerTicker, height = 560, onPick }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const fgRef = useRef<any>(null);
+  const [interactive, setInteractive] = useState(false);
   const [w, setW] = useState(800);
   const [hover, setHover] = useState<string | null>(null);
 
@@ -75,6 +76,9 @@ export default function GalaxyGraph({ data, centerTicker, height = 560, onPick }
       <ForceGraph2D
         ref={fgRef}
         width={w}
+        enableZoomInteraction={interactive}
+        enablePanInteraction={interactive}
+        enableNodeDrag={interactive}
         height={height}
         graphData={graphData}
         backgroundColor="rgba(0,0,0,0)"
@@ -89,7 +93,7 @@ export default function GalaxyGraph({ data, centerTicker, height = 560, onPick }
           const active =
             hover && (l.source.id === hover || l.target.id === hover || l.source === hover || l.target === hover);
           if (l.human_validated) return hexAlpha("#38e8ff", active ? 0.9 : 0.4);
-          return hexAlpha("#7c5cff", active ? 0.7 : 0.14 + l.strength * 0.12);
+          return hexAlpha("#639ee7", active ? 0.7 : 0.14 + l.strength * 0.12);
         }}
         linkWidth={(l: any) => {
           const active =
@@ -149,6 +153,11 @@ export default function GalaxyGraph({ data, centerTicker, height = 560, onPick }
           ctx.fill();
         }}
       />
+      <button type="button" aria-pressed={interactive} className="absolute top-3 right-3 rounded-lg border border-edge bg-panel px-3 py-2 text-xs text-dim hover:text-ink"
+        onClick={() => {
+          if (interactive) fgRef.current?.zoomToFit?.(250, 48);
+          setInteractive(!interactive);
+        }}>{interactive ? "Reset & exit" : "Pan & zoom"}</button>
       {hover && <HoverCard node={data.nodes.find((n) => n.ticker === hover)!} />}
     </div>
   );

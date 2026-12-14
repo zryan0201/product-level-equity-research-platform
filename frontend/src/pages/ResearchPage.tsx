@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Check, CircleHelp, Download, ExternalLink, FileText, GitCompareArrows,
   History, Layers3, RefreshCw, Search, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { api, ApiError } from "../api/client";
 import type { CompanyProfile, OfferingProfile, ProductRevenueResponse } from "../api/types";
-import type { CompanyInformationResponse, InformationCoverageRow } from "../api/company-information";
+import type { CompanyInformationResponse } from "../api/company-information";
 import { buildAnchors, buildOfferings, humanize, money, observedValue,
-  observationSource, researchBrief, safeSourceUrl, matchResearchCompanies,
+  observationSource, researchBrief, safeSourceUrl,
   type ResearchOffering, type ResearchSource, type RevenueAnchor } from "../lib/research";
 import "./research.css";
 import ComparisonLibrary from "../components/ComparisonLibrary";
@@ -20,9 +20,9 @@ interface Bundle {
 }
 const views = [
   {id:"compare",label:"Product comparison",Icon:GitCompareArrows},
-  {id:"scenario",label:"Your scenario",Icon:SlidersHorizontal},
   {id:"revenue",label:"Revenue boundaries",Icon:Layers3},
   {id:"evidence",label:"Evidence & gaps",Icon:FileText},
+  {id:"scenario",label:"Your scenario",Icon:SlidersHorizontal},
 ] as const;
 
 function download(value: unknown, filename: string) {
@@ -39,50 +39,6 @@ function SourceRecord({ source }: { source: ResearchSource }) {
     {source.quote ? <blockquote>{source.quote}</blockquote> : <p className="research-muted">No excerpt is stored for this reference.</p>}
     <SourceLink source={source}/>{source.sha256 && <p className="research-hash">SHA-256 {source.sha256}</p>}
   </details>;
-}
-
-function CompanyLookup({ticker}:{ticker:string}) {
-  const navigate=useNavigate();
-  const [entry,setEntry]=useState(ticker), [open,setOpen]=useState(false), [active,setActive]=useState(-1);
-  const [companies,setCompanies]=useState<InformationCoverageRow[]>([]), [failed,setFailed]=useState(false);
-  const [attempt,setAttempt]=useState(0);
-  useEffect(()=>{setEntry(ticker);setOpen(false);setActive(-1);},[ticker]);
-  useEffect(()=>{
-    const controller=new AbortController(); setFailed(false);
-    api.informationCoverage(controller.signal).then(data=>{
-      if (!controller.signal.aborted) {setCompanies(data.companies);setFailed(data.status==="unavailable");}
-    }).catch(()=>{if(!controller.signal.aborted)setFailed(true);});
-    return ()=>controller.abort();
-  },[attempt]);
-  const matches=matchResearchCompanies(companies,entry), shown=matches.slice(0,8);
-  const choose=(value:string)=>{setEntry(value);setOpen(false);setActive(-1);navigate(`/research/${encodeURIComponent(value)}`);};
-  function submit() {
-    const q=entry.trim().toLowerCase(); if(!q) return;
-    const exact=matches.find(c=>c.ticker.toLowerCase()===q || c.company_name.toLowerCase()===q);
-    if(active>=0 && shown[active]) choose(shown[active].ticker);
-    else if(exact) choose(exact.ticker);
-    else if(matches.length===1) choose(matches[0].ticker);
-    else if(matches.length) setOpen(true);
-    else if(!/\s/.test(q)) choose(entry.trim().toUpperCase());
-    else setOpen(true);
-  }
-  return <div className="research-company-lookup" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)){setOpen(false);setActive(-1);}}}>
-    <form className="research-ticker" onSubmit={e=>{e.preventDefault();submit();}}>
-      <label className="sr-only" htmlFor="research-ticker">Company name or ticker</label>
-      <input id="research-ticker" role="combobox" aria-autocomplete="list" aria-expanded={open} aria-controls="research-company-options"
-        aria-activedescendant={open && active>=0 ? `research-company-option-${active}` : undefined}
-        value={entry} onFocus={()=>setOpen(true)} onChange={e=>{setEntry(e.target.value);setOpen(true);setActive(-1);}}
-        onKeyDown={e=>{if(e.key==="Escape"){setOpen(false);setActive(-1);} else if(e.key==="ArrowDown" || e.key==="ArrowUp") {e.preventDefault();setOpen(true);if(shown.length)setActive(i=>i<0 ? (e.key==="ArrowDown" ? 0 : shown.length-1) : e.key==="ArrowDown" ? (i+1)%shown.length : (i-1+shown.length)%shown.length);}}}
-        maxLength={120} placeholder="Company name or ticker" autoComplete="off"/>
-      <button type="submit" aria-label="Open company research" title="Open company research"><Search size={17}/></button>
-    </form>
-    {open && <div className="research-company-results">
-      <ul id="research-company-options" role="listbox" aria-label="Matching companies">{shown.map((c,i)=><li key={c.ticker} id={`research-company-option-${i}`} role="option" aria-selected={active===i}
-        onMouseDown={e=>e.preventDefault()} onClick={()=>choose(c.ticker)}><strong>{c.ticker}</strong><span>{c.company_name}</span></li>)}</ul>
-      <p className="research-muted">{failed ? "Company directory unavailable. Ticker lookup remains available." : entry.trim() ? `${matches.length} matches in ${companies.length} companies` : `${companies.length} companies`}</p>
-      {failed && <button className="research-icon" title="Retry company directory" aria-label="Retry company directory" onClick={()=>setAttempt(v=>v+1)}><RefreshCw size={16}/></button>}
-    </div>}
-  </div>;
 }
 
 export default function ResearchPage() {
@@ -110,10 +66,6 @@ export default function ResearchPage() {
   },[t,attempt]);
   return <div className="research-page">
     <div className="research-shell">
-      <div className="research-topbar"><Link to="/company-information"><Layers3 size={16}/> Company universe</Link>
-        <CompanyLookup ticker={t}/>
-      </div>
-      <div className="research-shortcuts" aria-label="Research examples">{["PLTR","NVDA","MSFT","ACN","AAPL"].map(ticker => <Link key={ticker} to={`/research/${ticker}`} aria-current={ticker === t ? "page" : undefined}>{ticker}</Link>)}</div>
       {error ? <div className="research-empty" role="alert"><h1>{t}</h1><p>{error}</p><button className="research-command" onClick={() => setAttempt(v=>v+1)}><RefreshCw size={16}/> Retry</button></div> :
         bundle?.company.company.ticker !== t ? <div className="research-empty" role="status">Loading {t} research evidence...</div> : <Workspace key={`${t}:${attempt}`} ticker={t} bundle={bundle} retry={() => setAttempt(v=>v+1)}/>}
     </div>
@@ -125,32 +77,62 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
   const quarter = useQuarterlyFiling(ticker);
   const offerings = useMemo(()=>buildOfferings(bundle.profile,bundle.info),[bundle]);
   const selected = params.get("offering");
-  const offering = offerings.find(o=>o.id===selected) ?? offerings[0];
-  const tab = views.some(v=>v.id===params.get("view")) ? params.get("view")! : offerings.length ? "compare" : "revenue";
+  const offering = selected ? offerings.find(o=>o.id===selected) : offerings[0];
+  const tab = views.some(v=>v.id===params.get("view")) ? params.get("view")! :
+    !offering ? "revenue" : offering.peers.length ? "compare" : offering.references.length ? "revenue" : "evidence";
   const [filter,setFilter] = useState("");
+  useEffect(() => setFilter(""), [selected]);
   const visible = offerings.filter(o=>o.name.toLowerCase().includes(filter.toLowerCase()));
   const anchors = useMemo(()=>buildAnchors(offering,bundle.profile,bundle.info,bundle.revenue),[offering,bundle]);
   const named = anchors.filter(a=>a.relation === "named_reference");
   const reviewed = bundle.profile?.status === "available";
   const snapshot = reviewed ? bundle.profile!.reviewed_at : bundle.info?.as_of;
-  const choose = (key:string,value:string) => {const next=new URLSearchParams(params);next.set(key,value);setParams(next,{replace:true});};
+  function choose(key:string, value:string) {
+    const next = new URLSearchParams(params);
+    next.set(key, value);
+    if (key === "offering") {
+      if (tab === "compare" && params.get("comparison") === "library") next.set("view", "compare");
+      next.delete("peer");
+    }
+    setParams(next, {replace:key !== "offering"});
+  }
   const peers = offering?.peers ?? [];
   const inferred = peers.filter(p=>p.status==="inferred").length;
   const libraryView = params.get("comparison")==="library" || !offering;
+  const peer = params.has("peer") ? peers.find(p=>p.id === params.get("peer")) : peers[0];
+  const captions = {
+    compare: inferred ? `${inferred} analyst inference${inferred > 1 ? "s" : ""}` :
+      peers.length ? "Unverified links" : "No verified peers",
+    revenue: named.length ? "Scoped references" : "Not verified",
+    evidence: offering ? (reviewed ? "Reviewed profile" : "Machine match") : "Needs evidence",
+    scenario: "Test assumptions",
+  };
   const update = quarter.status === "ready" ? quarter.update : undefined;
   return <>
     <header className="research-heading" data-research-ticker={ticker}>
-      <div><p className="research-eyebrow">OFFERING RESEARCH</p><h1>{bundle.company.company.name}</h1><p className="research-muted">{ticker} · {bundle.company.company.subsector_label}</p></div>
+      <div><p className="research-eyebrow">{ticker} · {bundle.company.company.subsector_label}</p>
+        <h1>{bundle.company.company.name}</h1></div>
       <div className="research-actions"><Link className="research-command" to={`/company/${ticker}`}>Company overview<ArrowUpRight size={16}/></Link>
         <button className="research-command" onClick={()=>download({...researchBrief(ticker,offering,anchors,null),
+          selection:{view:tab, comparison:tab==="compare" && !libraryView ? peer?.id ?? null : null},
           ...(update ? { quarterly_company_update: update } : {})},`${ticker}-research-brief.json`)}><Download size={16}/> Export brief</button></div>
     </header>
-    <div className="research-snapshot"><ShieldCheck size={16}/><span>{reviewed ? "Selected editorial profile" : "Machine-checked partial catalog"} · Snapshot {snapshot ?? "not recorded"}</span><span>Not a live market feed</span></div>
+    {selected && !offering && <div className="research-warning" role="alert">
+      This offering is not available in this snapshot. No other product has been substituted.
+      <Link className="research-source" to={`/research/${ticker}`}> Reset selection</Link>
+    </div>}
     <QuarterlyFilingCard state={quarter}/>
     {bundle.unavailable.length > 0 && <div className="research-warning" role="status">Temporarily unavailable: {bundle.unavailable.join(", ")}. This is not evidence of zero revenue or no products. <button className="research-icon" aria-label="Retry research sources" title="Retry sources" onClick={retry}><RefreshCw size={16}/></button></div>}
+    <div className="research-snapshot"><ShieldCheck size={15}/><span>{reviewed ? "Selected editorial profile" : "Machine-checked partial catalog"} · Snapshot {snapshot ?? "not recorded"}</span><span>Not a live market feed</span></div>
     <div className="research-layout">
+      {offerings.length>0 && <label className="mobile-offerings">Product
+        <select aria-label="Research offering" value={offering?.id ?? ""} onChange={e=>choose("offering",e.target.value)}>
+          {!offering && <option value="" disabled>Select a product</option>}
+          {offerings.map(o=><option key={o.id} value={o.id}>{o.name}</option>)}
+        </select>
+      </label>}
       <aside className="research-sidebar"><div className="research-sidebar-inner"><h2>Offerings <span>{offerings.length}</span></h2>
-        <label className="research-filter"><Search size={16}/><input aria-label="Filter research offerings" placeholder="Find an offering" value={filter} onChange={e=>setFilter(e.target.value)}/></label>
+        {offerings.length>1 && <label className="research-filter"><Search size={16}/><input aria-label="Filter research offerings" placeholder="Find an offering" value={filter} onChange={e=>setFilter(e.target.value)}/></label>}
         <nav aria-label="Research offerings">{visible.map(o=><button key={o.id} aria-pressed={o.id===offering?.id} onClick={()=>choose("offering",o.id)}><span>{o.name}</span><small>{humanize(o.kind)}</small></button>)}</nav>
         {!visible.length && <p className="research-muted">{offerings.length ? "No matching offerings." : "No offering passed this evidence layer. The catalog is incomplete."}</p>}
         <Link className="research-source" to="/company-information">Coverage & missing evidence<ArrowUpRight size={14}/></Link>
@@ -160,26 +142,36 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
           <p className="research-description">{offering?.description ?? "Existing financial evidence is retained below. No product identity or revenue allocation has been inferred."}</p>
           {offering?.sources[0] && <SourceLink source={offering.sources[0]}/>}
         </div>
-        <div className="research-chain" aria-label="Evidence chain">
-          <div><span>Offering identity</span><strong>{offering ? (reviewed ? "Reviewed source profile" : "Machine source match") : "Needs evidence"}</strong></div><ArrowRight size={16}/>
-          <div><span>Competitive relationship</span><strong>{inferred ? `${inferred} analyst inference${inferred>1?"s":""}` : "Not established"}</strong></div><ArrowRight size={16}/>
-          <div><span>Named revenue</span><strong>{named.length ? "Scoped references available" : "Not separately verified"}</strong></div>
-        </div>
-        <LocalEvidenceAssistant key={offering?.id ?? "none"} ticker={ticker} offering={offering} anchors={anchors} update={update} onView={view => {
+        <LocalEvidenceAssistant key={offering?.id ?? "none"} ticker={ticker} offering={offering} anchors={anchors} update={update} onView={(view, id) => {
+          if (id === "filing") {
+            const filing = document.querySelector<HTMLElement>(".research-shell .quarter-filing");
+            filing?.scrollIntoView({block:"center"});
+            filing?.querySelector("a")?.focus({preventScroll:true});
+            return;
+          }
           const next = new URLSearchParams(params);
           next.set("view", view);
-          if (view === "compare" && offering) next.set("comparison", "offering");
+          if (view === "compare" && offering) {
+            next.set("comparison", "offering");
+            next.set("peer", id);
+          }
           setParams(next, { replace: true });
-          document.getElementById(`research-tab-${view}`)?.focus();
+          const target = document.getElementById(`research-tab-${view}`);
+          target?.focus({preventScroll:true});
+          target?.scrollIntoView({block:"start"});
         }}/>
-        <div className="research-tabs" role="tablist" aria-label="Research views">{views.map(({id,label,Icon})=><button key={id} role="tab" aria-selected={tab===id} aria-controls="research-panel" id={`research-tab-${id}`} onClick={()=>choose("view",id)}><Icon size={16}/>{label}</button>)}</div>
+        <div className="research-tabs" role="tablist" aria-label="Research views">{views.map(({id,label,Icon})=><button key={id} role="tab" aria-label={label} aria-selected={tab===id} aria-controls="research-panel" id={`research-tab-${id}`} onClick={()=>choose("view",id)}><Icon size={17}/><span>{label}<small>{captions[id]}</small></span></button>)}</div>
         <div id="research-panel" role="tabpanel" aria-labelledby={`research-tab-${tab}`}>
           {tab==="compare" && <><div className="research-controls comparison-view-controls">
-            <div className="research-segmented" aria-label="Comparison views">
-              <button aria-pressed={!libraryView} disabled={!offering} onClick={()=>choose("comparison","offering")}>Selected offering analysis</button>
-              <button aria-pressed={libraryView} onClick={()=>choose("comparison","library")}>Complete comparable library</button>
-            </div></div><ComparisonLibrary ticker={ticker} offering={offering} expanded={libraryView}/>
-            {!libraryView && <Comparison key={offering?.id ?? "none"} offering={offering}/>}</>}
+            <div className="library-switch" aria-label="Comparison views">
+              {libraryView && offering && <button onClick={()=>choose("comparison","offering")}>← Selected offering analysis</button>}
+              {!libraryView && <button onClick={()=>choose("comparison","library")}>Complete comparable library<ArrowUpRight size={14}/></button>}
+            </div></div>
+            {libraryView ? <ComparisonLibrary ticker={ticker} offering={offering}/> :
+              !peer && params.has("peer") ? <div className="research-warning" role="alert">
+                This comparison is not in the current profile. <button onClick={()=>choose("offering",offering!.id)}>Reset comparison</button>
+              </div> :
+              <Comparison key={offering?.id} offering={offering} selected={peer?.id} onSelect={id=>choose("peer",id)}/>}</>}
           {tab==="revenue" && <RevenueBoundaries key={offering?.id ?? "none"} anchors={anchors} offering={offering}/>}
           {tab==="scenario" && <RevenueScenarios key={offering?.id ?? "none"} ticker={ticker} offering={offering} anchors={anchors}/>}
           {tab==="evidence" && <Evidence offering={offering} anchors={anchors} bundle={bundle}/>}
@@ -189,23 +181,24 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
   </>;
 }
 
-function Comparison({ offering }: { offering?:ResearchOffering }) {
-  const [selected,setSelected] = useState(offering?.peers[0]?.id ?? "");
+function Comparison({ offering, selected, onSelect }: {
+  offering?:ResearchOffering; selected?:string; onSelect:(id:string)=>void;
+}) {
   const peer = offering?.peers.find(p=>p.id===selected);
   return <div className="research-band">
-    <div className="research-section-heading"><h3>Offering-to-offering comparison</h3><span className="research-status">No validated substitution score</span></div>
+    <h3 className="sr-only">Offering-to-offering comparison</h3>
+    {peer ? <>
+      {offering!.peers.length > 1 && <label className="research-select-label">Comparison <select aria-label="Comparison offering" value={selected} onChange={e=>onSelect(e.target.value)}>{offering!.peers.map(p=><option key={p.id} value={p.id}>{p.company} · {p.name}{p.status === "ecosystem" ? " (ecosystem)" : ""}</option>)}</select></label>}
+      <div className="research-comparison-head"><div><small>Selected function / component</small><h4>{peer.anchor}</h4><p>{offering!.name}</p></div><GitCompareArrows size={22}/><div><small>{peer.company}</small><h4>{peer.name}</h4>{peer.ticker ? <Link className="research-source" to={`/research/${encodeURIComponent(peer.ticker)}`}>Research {peer.ticker}<ArrowUpRight size={14}/></Link> : <p className="research-muted">No public ticker assigned in this profile</p>}</div></div>
+      <div className={`research-verdict ${peer.status}`}><CircleHelp size={18}/><div><strong>{peer.status === "inferred" ? "Partial functional overlap" : peer.status === "ecosystem" ? "Ecosystem relationship, not a competitor claim" : "Identity-backed candidate only"}</strong><p>{peer.basis}</p></div></div>
+      <dl className="research-comparison-details"><dt>Shared function</dt><dd>{peer.overlap}</dd><dt>Important differences</dt><dd>{peer.difference}</dd><dt>Can one replace the other?</dt><dd>{peer.substitution}. Customer-level switching evidence has not been established.</dd><dt>Comparable revenue</dt><dd>Not established at this paired function and period. Parent or product-family revenue is not automatically comparable.</dd></dl>
+      <p className="research-warning">No validated substitution score. Functional similarity does not establish market-share transfer or a revenue impact.</p>
+      <h4 className="research-small-heading">Evidence for the relationship</h4>{peer.sources.map(s=><SourceRecord key={s.id} source={s}/>)}
+    </> : <div className="research-empty"><CircleHelp size={24}/><h4>No supported comparison in this profile</h4><p>Missing competitors are unknown, not evidence of no competition. Company-level peer lists are not promoted into product substitutes.</p></div>}
     {offering && <details className="research-profile"><summary>Customer, use case and delivery context</summary><dl className="research-definitions"><dt>Users</dt><dd>{offering.audience}</dd><dt>Use cases</dt><dd>{offering.useCases.join("; ") || "Not independently established"}</dd><dt>Deployment</dt><dd>{offering.deployment}</dd><dt>Pricing</dt><dd>{offering.pricing}</dd></dl>
       {offering.sources.map(s=><SourceRecord key={s.id} source={s}/>)}
       {offering.components.length>0 && <details><summary>Components and capabilities ({offering.components.length})</summary>{offering.components.map(c=><div className="research-component" key={c.name}><strong>{c.name}</strong><p>{c.description}</p>{c.source && <SourceLink source={c.source}/>}</div>)}</details>}
     </details>}
-    {peer ? <>
-      <label className="research-select-label">Comparison <select aria-label="Comparison offering" value={selected} onChange={e=>setSelected(e.target.value)}>{offering!.peers.map(p=><option key={p.id} value={p.id}>{p.company} · {p.name}{p.status === "ecosystem" ? " (ecosystem)" : ""}</option>)}</select></label>
-      <div className="research-comparison-head"><div><small>Selected function / component</small><h4>{peer.anchor}</h4><p>{offering!.name}</p></div><GitCompareArrows size={22}/><div><small>{peer.company}</small><h4>{peer.name}</h4>{peer.ticker ? <Link className="research-source" to={`/research/${encodeURIComponent(peer.ticker)}`}>Research {peer.ticker}<ArrowUpRight size={14}/></Link> : <p className="research-muted">No public ticker assigned in this profile</p>}</div></div>
-      <div className={`research-verdict ${peer.status}`}><CircleHelp size={18}/><div><strong>{peer.status === "inferred" ? "Partial functional overlap" : peer.status === "ecosystem" ? "Ecosystem relationship, not a competitor claim" : "Identity-backed candidate only"}</strong><p>{peer.basis}</p></div></div>
-      <dl className="research-comparison-details"><dt>Shared function</dt><dd>{peer.overlap}</dd><dt>Important differences</dt><dd>{peer.difference}</dd><dt>Can one replace the other?</dt><dd>{peer.substitution}. Customer-level switching evidence has not been established.</dd><dt>Comparable revenue</dt><dd>Not established at this paired function and period. Parent or product-family revenue is not automatically comparable.</dd></dl>
-      <p className="research-warning">Functional similarity does not establish market-share transfer or a revenue impact.</p>
-      <h4 className="research-small-heading">Evidence for the relationship</h4>{peer.sources.map(s=><SourceRecord key={s.id} source={s}/>)}
-    </> : <div className="research-empty"><CircleHelp size={24}/><h4>No supported comparison in this profile</h4><p>Missing competitors are unknown, not evidence of no competition. Company-level peer lists are not promoted into product substitutes.</p></div>}
   </div>;
 }
 

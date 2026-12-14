@@ -1,8 +1,8 @@
 .quarter-filing {
   display: flex; align-items: center; gap: 14px 28px; flex-wrap: wrap;
   min-width: 0; margin: 14px 0 0; padding: 14px 18px;
-  border: 1px solid #34535c; border-radius: 12px;
-  background: linear-gradient(110deg, #152e37, #15212c 64%); color: #e7f3f7;
+  border: 1px solid #29465a; border-radius: 12px;
+  background: linear-gradient(110deg, #112d38, #101c2d 64%); color: #e7f3f7;
 }
 .quarter-filing-metric, .quarter-filing-period { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
 .quarter-filing span, .quarter-filing small { color: #b0c8d2; font-size: 12px; }
@@ -15,6 +15,10 @@
 .quarter-filing-status strong { margin-right: 5px; }
 .quarter-filing-status svg { flex-shrink: 0; color: #a6c9d4; }
 @media (max-width: 600px) {
-  .quarter-filing { gap: 12px; padding: 13px 14px; }
-  .quarter-filing a { margin-left: 0; min-height: 38px; }
+  .quarter-filing { gap: 8px; padding: 12px 14px; }
+  .quarter-filing-period { display:flex; flex-direction:column; gap:2px; }
+  .quarter-filing-period span { font-size:11px; }
+  .quarter-filing-period strong { font-size:12px; }
+  .quarter-filing small { font-size:11px; }
+  .quarter-filing a { margin-left: 0; min-height: 26px; }
 }

@@ -33,7 +33,7 @@ try {
     assert(await page.getByRole("heading",{name:"AIP Chatbot Studio",exact:true}).isVisible());
     assert(await page.getByText("Partial functional overlap",{exact:true}).isVisible());
     assert((await page.locator(".research-comparison-details").textContent()).includes("Not validated"));
-    await page.locator(".research-source-record").last().locator("summary").click();
+    await page.locator(".research-band > .research-source-record").last().locator("summary").click();
     assert(await page.locator(".research-source-record[open] a").count()>0);
     await overflow("desktop comparison");await shot("desktop-comparison");
   });
@@ -122,12 +122,16 @@ try {
   await check("Unknown ticker and retry remain usable",async()=>{
     await page.goto(`${base}/research/NOT_A_REAL_TICKER`);await page.getByRole("alert").waitFor();
     assert((await page.getByRole("alert").textContent()).includes("not in the current company universe"));
-    await page.getByLabel("Company name or ticker").fill("PLTR");await page.getByLabel("Open company research").click();await heading().waitFor();
+    await page.getByLabel("Search companies and products").click();
+    await page.getByLabel("Company name, ticker, or product").fill("PLTR");
+    await page.getByRole("option").filter({hasText:"PLTR"}).first().click();
+    await heading().waitFor();
   });
   await check("Company-name search and all-company directory research links work",async()=>{
-    await page.getByRole("combobox",{name:"Company name or ticker"}).fill("palantir");
-    await page.getByRole("option").filter({hasText:"PLTR"}).waitFor();
-    await page.getByRole("combobox",{name:"Company name or ticker"}).press("Enter");
+    await page.getByLabel("Search companies and products").click();
+    await page.getByRole("combobox",{name:"Company name, ticker, or product"}).fill("palantir");
+    await page.getByRole("option").filter({hasText:"PLTR"}).first().waitFor();
+    await page.getByRole("combobox",{name:"Company name, ticker, or product"}).press("Enter");
     await page.locator('[data-research-ticker="PLTR"]').waitFor();
     await page.goto(`${base}/company-information`);
     await page.getByLabel("Search company evidence coverage").fill("Apple");
@@ -153,9 +157,10 @@ try {
       await page.getByLabel("Revenue reporting dimension").selectOption("geography");
       await overflow(`general-company geography ${width}`);
       if(width===390)await shot("mobile-general-company");
-      await page.getByRole("combobox",{name:"Company name or ticker"}).fill("Microsoft");
-      await page.getByRole("option").filter({hasText:"MSFT"}).waitFor();await overflow(`company lookup ${width}`);
-      await page.getByRole("combobox",{name:"Company name or ticker"}).press("Escape");
+      await page.getByLabel("Search companies and products").click();
+      await page.getByRole("combobox",{name:"Company name, ticker, or product"}).fill("Microsoft");
+      await page.getByRole("option").filter({hasText:"MSFT"}).first().waitFor();await overflow(`company lookup ${width}`);
+      await page.getByRole("combobox",{name:"Company name, ticker, or product"}).press("Escape");
     }
   });
   await check("Desktop, tablet and narrow mobile do not overflow",async()=>{
@@ -169,7 +174,7 @@ try {
   });
   await check("Company overview, coverage and galaxy remain reachable",async()=>{
     await page.setViewportSize({width:1440,height:1050});await page.getByRole("link",{name:"Company overview",exact:true}).click();
-    await page.getByRole("link",{name:/Offering research: comparisons/}).waitFor();assert(page.url().endsWith("/company/PLTR"));
+    await page.getByRole("link",{name:/Open product research/}).waitFor();assert(page.url().endsWith("/company/PLTR"));
     await page.goto(`${base}/company-information`);await page.getByRole("heading",{name:"Company information coverage"}).waitFor();
     await page.goto(`${base}/`);await page.locator("canvas").first().waitFor();
   });

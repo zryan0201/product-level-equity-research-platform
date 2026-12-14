@@ -23,12 +23,12 @@ async function screenshot(file) {
 try {
   await page.goto(base);
   await page.getByRole("heading", { name: /Start with what companies build/ }).waitFor();
-  await page.getByText(/issuers verified · No live prices/).waitFor();
+  await page.getByText(/with quarterly revenue · No live prices/).waitFor();
   await page.getByText(/\d+ companies · \d+ links/).waitFor();
   await page.locator(".force-graph-container canvas").first().waitFor();
   await screenshot("01-home.png");
 
-  const entry = page.getByRole("button", { name: /Search a company, ticker, or product/ });
+  const entry = page.getByRole("combobox", { name: "Company name, ticker, or product" });
   await page.setViewportSize({ width: 1440, height: 690 });
   await entry.click();
   const search = page.getByRole("combobox", { name: "Company name, ticker, or product" });
@@ -38,6 +38,18 @@ try {
   await screenshot("02-search.png");
   await search.press("Enter");
   await page.waitForURL("**/company/CIEN");
+  await page.getByText(/No unique research profile/).waitFor();
+  await page.getByRole("link",{name:"Research Blue Planet",exact:true}).click();
+  await page.locator(".research-offering-head h2").filter({hasText:"Blue Planet"}).waitFor();
+  await page.getByLabel("Search companies and products").click();
+  await page.getByRole("dialog").getByRole("combobox").fill("Azure");
+  await page.getByRole("option").filter({hasText:"Microsoft Azure"}).first().waitFor();
+  await page.keyboard.press("Enter");
+  await page.waitForURL(url=>url.searchParams.get("offering")==="MSFT:azure_platform");
+  await page.locator(".research-offering-head h2").filter({hasText:"Microsoft Azure"}).waitFor();
+  await page.goto(`${base}/research/PLTR?offering=does_not_exist`);
+  await page.getByRole("alert").filter({hasText:"No other product"}).waitFor();
+  assert.equal(await page.locator(".research-comparison-head").count(),0);
 
   // Verify that a failed request is never presented as an evaluated search with no matches.
   await page.goto(base);
@@ -51,14 +63,19 @@ try {
   await page.getByRole("option").filter({ hasText: "Palantir" }).first().waitFor();
   await search.press("Escape");
   assert.equal(await page.getByRole("dialog").count(), 0);
-  await page.waitForFunction(() => document.activeElement?.classList.contains("research-entry-search"));
+  assert.equal(await search.inputValue(), "");
+  const trigger = page.getByLabel("Search companies and products");
+  await trigger.click();
+  await page.getByRole("dialog").waitFor();
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Search companies and products");
 
-  await page.getByRole("link", { name: /Compare AIP with a peer offering/ }).click();
+  await page.getByRole("link", { name: /Palantir AIP/ }).click();
   await page.getByText("Partial functional overlap", { exact: true }).waitFor();
   const comparison = page.locator(".research-band").filter({
     has: page.getByRole("heading", { name: "Offering-to-offering comparison" }),
   });
-  const evidence = comparison.locator(".research-source-record").last();
+  const evidence = comparison.locator(":scope > .research-source-record").last();
   await evidence.locator("summary").click();
   assert(await evidence.locator("a").isVisible());
   await page.setViewportSize({ width: 1440, height: 1080 });
@@ -66,7 +83,7 @@ try {
   await screenshot("03-comparison.png");
 
   await page.goto(base);
-  await page.getByRole("link", { name: /See what Azure revenue covers/ }).click();
+  await page.getByRole("link", { name: /Microsoft Azure/ }).click();
   await page.getByRole("heading", { name: "What the numbers actually cover" }).waitFor();
   await page.getByText(/strict lower bound/i).first().waitFor();
   await page.locator(".research-revenue-row .research-source-record summary").first().click();
@@ -96,6 +113,8 @@ try {
   await page.setViewportSize({ width: 1440, height: 1100 });
   await page.evaluate(() => window.scrollTo(0, 0));
   await screenshot("06-quarterly-assistant.png");
+  await assistant.getByRole("button", {name:"View filing details"}).click();
+  assert(await card.getByRole("link").evaluate(el=>el===document.activeElement));
   await assistant.getByRole("button", { name: "Product revenue", exact: true }).click();
   await assistant.getByRole("heading", { name: "Product revenue not separately verified" }).waitFor();
   await assistant.getByRole("button", { name: "Open research view" }).click();
@@ -105,6 +124,17 @@ try {
   await localQuestion.press("Enter");
   await assistant.getByText(/does not make trade recommendations/).waitFor();
 
+  // Opening a result must keep the specific peer, including a non-competitor.
+  await page.goto(`${base}/research/ACN`);
+  await assistant.locator("summary").click();
+  await localQuestion.fill("NVIDIA");
+  await localQuestion.press("Enter");
+  await assistant.getByRole("article").filter({hasText:"NVIDIA AI Enterprise"})
+    .getByRole("button",{name:"Open research view"}).click();
+  await page.waitForURL(url=>url.searchParams.get("peer")==="ecosystem:0");
+  await page.reload();
+  await page.getByText("Ecosystem relationship, not a competitor claim",{exact:true}).waitFor();
+
   await page.goto(`${base}/research/AAPL`);
   await card.getByText("USD 114,477,000,000", { exact: true }).waitFor();
   await card.getByText(/Reviewed exhibit/).waitFor();
@@ -112,6 +142,24 @@ try {
   await card.getByText(/Missing is not zero/).waitFor();
   assert.equal(await card.getByRole("link").count(), 0);
 
+  for (const width of [320,390,768,1024]) {
+    await page.setViewportSize({width,height:844});
+    await page.goto(base);
+    await page.getByText(/with quarterly revenue/).waitFor();
+    await page.evaluate(()=>document.fonts.ready);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Home overflow at ${width}`);
+    if (width===390) await screenshot("07-mobile-home.png");
+  }
+  await search.fill("Blue Planet");
+  await search.press("Enter");
+  await page.waitForURL(url=>url.pathname==="/research/CIEN" && !!url.searchParams.get("offering"));
+  await page.locator(".research-offering-head h2").filter({hasText:"Blue Planet"}).waitFor();
+  await page.goBack();
+  await search.fill("Apple");
+  await search.press("Enter");
+  await search.fill("Blackwell");
+  await page.getByRole("option").filter({hasText:"NVIDIA Blackwell"}).first().waitFor();
+  assert.equal(new URL(page.url()).pathname,"/");
   assert.deepEqual(pageErrors, []);
   console.log(`Search, comparison, scoped revenue, quarterly filings, local assistant and mobile checks passed. Screenshots: ${output}`);
 } finally {

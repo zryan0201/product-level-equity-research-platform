@@ -2,13 +2,14 @@
 // product-intel-api.onrender.com), not guesses.
 
 export interface SearchResult {
+  offering_id?: string;
   kind: "company" | "product";
   ticker: string;
   name: string;
   name_class: string;
   company_name: string;
-  primary_subsector_code: string;
-  subsector_label: string;
+  primary_subsector_code: string | null;
+  subsector_label: string | null;
   quality_score: number | null;
   rank: number;
 }

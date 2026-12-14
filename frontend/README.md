@@ -3,7 +3,7 @@
 React UI for the product-intelligence API. Development uses the local
 snapshot server; the public web build uses the hosted API.
 
-## Public demo
+## Older Public Demo
 
 Published October 5, 2026:
 
@@ -34,16 +34,16 @@ To point at a different/local API, edit `.env`:
 VITE_API_BASE=http://127.0.0.1:8000
 ```
 
-## What's built (v1)
+## Research Workflow
 
-- **⌘K command palette** — instant search over companies & products (`/search`),
-  keyboard navigation, product/category badges.
-- **Research landing** — a search-first entry point with three examples linked
-  to real comparison, revenue, and evidence views.
+- **Search** directly from the landing page or use Cmd/Ctrl + K anywhere. The same combobox supports arrow keys, retry, cancellation, and opening the top result before the request finishes.
+- **Select** a company, product or catalog match. Only an unambiguous product ID within an issuer opens product research. A catalog-only hit goes to the company overview with a notice.
+- **Inspect** the selected product. The comparison, revenue, evidence and scenario tabs show what is supported. The assistant can open a specific peer, and a bookmarked URL keeps that selection within the snapshot. The full comparison library is fetched on demand.
+- **Verify** with `npm run typecheck`, `npm run test:research`, `npm run build` and `npm run demo:screenshots` (both local servers and Chrome required for the last command).
 - **Galaxy map** (`react-force-graph-2d`) — below the landing search. Stars = companies,
   size = market cap, color = ICB subsector, halo = revenue growth, links =
-  historical peer signals and product similarity (cyan = historical review, violet = model candidate).
-  Switch subsector clusters; hover for a card; click a star to open the company.
+  historical peer signals and product similarity (cyan = historical review, blue = model candidate).
+  Choose a subsector, hover for a card, or select a node to open a company. Enable Pan & zoom to move the map without capturing normal page scroll by default.
 - **Company page** — AI insight card (each bullet shows its `basis`), revenue
   mix bars, growth & forecast with honest badges (annual-basis, reporting
   currency, ⚠ low-base effect, quality, mixed-source), products grid (toggle

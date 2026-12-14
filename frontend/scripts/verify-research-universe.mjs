@@ -59,6 +59,9 @@ async function worker() {
         const eligible=new Set(allAnchors.filter(a=>!scenarioBlockReason(a)).map(a=>a.id));
         for(const [view,title] of views) {
           await page.locator(`#research-tab-${view}`).evaluate(b=>b.click());
+          if (view==="compare" && offerings.length) {
+            await page.getByRole("button",{name:"Complete comparable library",exact:true}).click();
+          }
           await page.getByRole("tabpanel").getByRole("heading",{name:title,exact:true}).waitFor();
           if(view==="compare") {
             const response=await libraryResponse;assert(response.ok());const library=await response.json();
@@ -66,7 +69,6 @@ async function worker() {
             Object.assign(record,{legacy_company_records:library.summary.legacy_company_records,
               legacy_product_records:library.summary.legacy_product_records,comparison_groups:library.summary.relationship_groups,
               audit_only_groups:library.summary.audit_only_groups});
-            await page.getByRole("button",{name:"Complete comparable library",exact:true}).click();
             await page.getByLabel("Search comparable library").waitFor();
           }
           assert.equal(await page.locator(`#research-tab-${view}`).getAttribute("aria-selected"),"true");
