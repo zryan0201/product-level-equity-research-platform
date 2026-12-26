@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Search, RefreshCw } from "lucide-react";
 import { api } from "../api/client";
 import type { RevenueCoverageResponse } from "../api/types";
+import { CompanyAgentLink } from "../components/AgentLink";
 
 export default function RevenueCoveragePage() {
   const [data, setData] = useState<RevenueCoverageResponse | null>(null);
@@ -37,7 +38,7 @@ export default function RevenueCoveragePage() {
           <option value="all">All companies</option><option value="named_revenue_available">Named revenue</option><option value="derived">Has official-share calculations</option><option value="broader_revenue_only">Broader context only</option><option value="no_verified_revenue_evidence">Needs numeric evidence</option>
         </select></label></div>
       <div className="revenue-table-scroll"><table className="revenue-table coverage-table"><thead><tr><th>Company</th><th>Evidence status</th><th>Named scopes</th><th title="Separate calculated observations, not directly disclosed product revenue">Derived observations</th><th>Verified products</th><th>Company classification</th></tr></thead><tbody>
-        {rows.slice(page*40,(page+1)*40).map(c => <tr key={c.ticker}><td><Link to={`/company/${c.ticker}`}><strong>{c.ticker}</strong><span>{c.company_name}</span></Link></td>
+        {rows.slice(page*40,(page+1)*40).map(c => <tr key={c.ticker}><td><div className="flex items-center justify-between gap-2"><Link to={`/company/${c.ticker}`}><strong>{c.ticker}</strong><span>{c.company_name}</span></Link><CompanyAgentLink ticker={c.ticker} compact/></div></td>
           <td className={c.status === "named_revenue_available" ? "revenue-good" : ""}>{c.status === "named_revenue_available" ? "Named revenue" : c.status === "broader_revenue_only" ? "Broader context only" : "Needs numeric evidence"}</td>
           <td>{c.named_scope_count}</td><td>{c.derived_observation_count ?? 0}</td><td>{c.verified_product_count}</td><td>{c.company_scope_status.replace(/_/g," ")}</td></tr>)}
       </tbody></table></div>

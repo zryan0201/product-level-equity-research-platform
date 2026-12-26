@@ -3,6 +3,7 @@ import { ArrowUpRight, FileCheck2, Info } from "lucide-react";
 import { api } from "../api/client";
 import type { QuarterlyFact, QuarterlyUpdate } from "../api/quarterly-filings";
 import { safeSourceUrl } from "../lib/research";
+import { validRelease } from "../lib/disclosureChecks";
 import "./quarterly-filing.css";
 
 type FilingState = { status: "loading" | "unavailable" } | { status: "ready"; update: QuarterlyUpdate };
@@ -12,7 +13,8 @@ export function useQuarterlyFiling(ticker: string): FilingState {
   useEffect(() => {
     const controller = new AbortController();
     api.quarterlyUpdate(ticker, controller.signal).then(update => {
-      if (!controller.signal.aborted) setResult({ ticker, state: { status: "ready", update } });
+      if (!controller.signal.aborted) setResult({ticker,state:validRelease(update,ticker)
+        ? {status:"ready",update} : {status:"unavailable"}});
     }).catch(() => {
       if (!controller.signal.aborted) setResult({ ticker, state: { status: "unavailable" } });
     });

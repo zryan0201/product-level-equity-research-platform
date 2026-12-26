@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test:research": "node --test scripts/research.test.mjs scripts/scenarios.test.mjs",
+    "test:research": "node --experimental-strip-types --test scripts/research.test.mjs scripts/scenarios.test.mjs scripts/agent.test.mjs",
+    "test:agent-ui": "node scripts/verify-agent.mjs",
+    "test:agent-coverage": "node --experimental-strip-types scripts/verify-agent-coverage.mjs",
     "demo:screenshots": "node scripts/verify-demo.mjs"
   },
   "dependencies": {

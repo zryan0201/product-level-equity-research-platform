@@ -13,6 +13,8 @@ import ComparisonLibrary from "../components/ComparisonLibrary";
 import RevenueScenarios from "../components/RevenueScenarios";
 import { QuarterlyFilingCard, useQuarterlyFiling } from "../components/QuarterlyFilingCard";
 import LocalEvidenceAssistant from "../components/LocalEvidenceAssistant";
+import ResearchAgent from "../components/ResearchAgent";
+import type { Investigation } from "../lib/researchAgent";
 
 interface Bundle {
   company: CompanyProfile; profile: OfferingProfile | null; info: CompanyInformationResponse | null;
@@ -56,11 +58,17 @@ export default function ResearchPage() {
         if (company.status === "rejected") {
           setError(company.reason instanceof ApiError && company.reason.status === 404 ? "This ticker is not in the current company universe." : "Company data is temporarily unavailable."); return;
         }
-        setBundle({company:company.value,profile:profile.status === "fulfilled" ? profile.value : null,
-          info:info.status === "fulfilled" ? info.value : null,revenue:revenue.status === "fulfilled" ? revenue.value : null,
-          unavailable:[profile.status === "rejected" ? "reviewed offering profiles" : "",
-            info.status === "rejected" || info.value.status === "unavailable" ? "company evidence" : "",
-            revenue.status === "rejected" ? "named revenue references" : ""].filter(Boolean)});
+        if (company.value.company.ticker!==t) {
+          setError("The returned issuer does not match your selection. No research was opened.");
+          return;
+        }
+        const catalog=profile.status==="fulfilled" && profile.value.ticker===t ? profile.value : null;
+        const evidence=info.status==="fulfilled" && info.value.ticker===t ? info.value : null;
+        const references=revenue.status==="fulfilled" && revenue.value.ticker===t ? revenue.value : null;
+        setBundle({company:company.value,profile:catalog,info:evidence,revenue:references,
+          unavailable:[!catalog ? "reviewed offering profiles" : "",
+            !evidence || evidence.status==="unavailable" ? "company evidence" : "",
+            !references ? "named revenue references" : ""].filter(Boolean)});
       });
     return () => controller.abort();
   },[t,attempt]);
@@ -77,7 +85,12 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
   const quarter = useQuarterlyFiling(ticker);
   const offerings = useMemo(()=>buildOfferings(bundle.profile,bundle.info),[bundle]);
   const selected = params.get("offering");
-  const offering = selected ? offerings.find(o=>o.id===selected) : offerings[0];
+  const companyScope = !selected && params.get("scope")==="company";
+  const offering = companyScope ? undefined : selected ? offerings.find(o=>o.id===selected) : offerings[0];
+  const [approved,setApproved] = useState<Investigation | null>(null);
+  const subjectId = offering?.id ?? null;
+  const included = approved?.offeringId === subjectId && approved.ticker === ticker ? approved : null;
+  useEffect(()=>setApproved(null),[subjectId]);
   const tab = views.some(v=>v.id===params.get("view")) ? params.get("view")! :
     !offering ? "revenue" : offering.peers.length ? "compare" : offering.references.length ? "revenue" : "evidence";
   const [filter,setFilter] = useState("");
@@ -91,6 +104,7 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
     const next = new URLSearchParams(params);
     next.set(key, value);
     if (key === "offering") {
+      next.delete("scope");
       if (tab === "compare" && params.get("comparison") === "library") next.set("view", "compare");
       next.delete("peer");
     }
@@ -108,14 +122,36 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
     scenario: "Test assumptions",
   };
   const update = quarter.status === "ready" ? quarter.update : undefined;
+  function openView(view:string,id:string) {
+    if (id === "filing") {
+      const filing = document.querySelector<HTMLElement>(".research-shell .quarter-filing");
+      filing?.scrollIntoView({block:"center"});
+      filing?.querySelector("a")?.focus({preventScroll:true});
+      return;
+    }
+    const next = new URLSearchParams(params);
+    next.set("view", view);
+    if (view === "compare" && offering) {
+      next.set("comparison", "offering");
+      next.set("peer", id);
+    }
+    setParams(next, { replace: true });
+    const target = document.getElementById(`research-tab-${view}`);
+    target?.focus({preventScroll:true});
+    target?.scrollIntoView({block:"start"});
+  }
+  function exportBrief() {
+    download({...researchBrief(ticker,offering,anchors,null),
+      selection:{view:tab, comparison:tab==="compare" && !libraryView ? peer?.id ?? null : null},
+      ...(included ? { agent_review: included } : {}),
+      ...(update ? { quarterly_company_update: update } : {})},`${ticker}-research-brief.json`);
+  }
   return <>
     <header className="research-heading" data-research-ticker={ticker}>
       <div><p className="research-eyebrow">{ticker} · {bundle.company.company.subsector_label}</p>
         <h1>{bundle.company.company.name}</h1></div>
       <div className="research-actions"><Link className="research-command" to={`/company/${ticker}`}>Company overview<ArrowUpRight size={16}/></Link>
-        <button className="research-command" onClick={()=>download({...researchBrief(ticker,offering,anchors,null),
-          selection:{view:tab, comparison:tab==="compare" && !libraryView ? peer?.id ?? null : null},
-          ...(update ? { quarterly_company_update: update } : {})},`${ticker}-research-brief.json`)}><Download size={16}/> Export brief</button></div>
+        <button className="research-command" onClick={exportBrief}><Download size={16}/> Export brief</button></div>
     </header>
     {selected && !offering && <div className="research-warning" role="alert">
       This offering is not available in this snapshot. No other product has been substituted.
@@ -138,28 +174,20 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
         <Link className="research-source" to="/company-information">Coverage & missing evidence<ArrowUpRight size={14}/></Link>
       </div></aside>
       <div className="research-content">
-        <div className="research-offering-head"><p className="research-eyebrow">{offering ? humanize(offering.kind) : "COMPANY CONTEXT"}</p><h2>{offering?.name ?? "Offering evidence not established"}</h2>
-          <p className="research-description">{offering?.description ?? "Existing financial evidence is retained below. No product identity or revenue allocation has been inferred."}</p>
+        <div className="research-offering-head"><p className="research-eyebrow">{offering ? humanize(offering.kind) : "COMPANY CONTEXT"}</p>
+          <div className="agent-title-row">
+            <h2>{companyScope ? "Company research" : offering?.name ?? "Offering evidence not established"}</h2>
+            {(!selected || offering) && <ResearchAgent key={subjectId ?? "company"}
+              subject={{ticker,offering,anchors,update,unavailable:bundle.unavailable,
+                catalog:offering ? undefined : offerings}}
+              included={included} onInclude={setApproved} onExport={exportBrief} onCompare={id=>openView("compare",id)}/>}
+          </div>
+          <p className="research-description">{companyScope && offerings.length
+            ? "Viewing issuer disclosures. Select a product to investigate its revenue links and peers."
+            : offering?.description ?? "Existing financial evidence is retained below. No product identity or revenue allocation has been inferred."}</p>
           {offering?.sources[0] && <SourceLink source={offering.sources[0]}/>}
         </div>
-        <LocalEvidenceAssistant key={offering?.id ?? "none"} ticker={ticker} offering={offering} anchors={anchors} update={update} onView={(view, id) => {
-          if (id === "filing") {
-            const filing = document.querySelector<HTMLElement>(".research-shell .quarter-filing");
-            filing?.scrollIntoView({block:"center"});
-            filing?.querySelector("a")?.focus({preventScroll:true});
-            return;
-          }
-          const next = new URLSearchParams(params);
-          next.set("view", view);
-          if (view === "compare" && offering) {
-            next.set("comparison", "offering");
-            next.set("peer", id);
-          }
-          setParams(next, { replace: true });
-          const target = document.getElementById(`research-tab-${view}`);
-          target?.focus({preventScroll:true});
-          target?.scrollIntoView({block:"start"});
-        }}/>
+        <LocalEvidenceAssistant key={offering?.id ?? "none"} ticker={ticker} offering={offering} anchors={anchors} update={update} onView={openView}/>
         <div className="research-tabs" role="tablist" aria-label="Research views">{views.map(({id,label,Icon})=><button key={id} role="tab" aria-label={label} aria-selected={tab===id} aria-controls="research-panel" id={`research-tab-${id}`} onClick={()=>choose("view",id)}><Icon size={17}/><span>{label}<small>{captions[id]}</small></span></button>)}</div>
         <div id="research-panel" role="tabpanel" aria-labelledby={`research-tab-${tab}`}>
           {tab==="compare" && <><div className="research-controls comparison-view-controls">

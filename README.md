@@ -2,7 +2,7 @@
 
 **A capstone that turns SEC filings and product documentation into an auditable map of what public companies sell, how their products compete, and what revenue they actually disclose.**
 
-[2-page portfolio brief (PDF)](docs/product-intel-portfolio-brief.pdf) · [Engineering case study](docs/engineering-case-study.md) · [Run locally](#run-it) · [Release checks](https://github.com/zryan0201/product-level-equity-research-platform/actions/workflows/verify.yml)
+[2-page portfolio brief (PDF)](docs/product-intel-portfolio-brief.pdf) · [Engineering case study](docs/engineering-case-study.md) · [Research agent demo](#run-a-research-agent) · [Run locally](#run-it) · [Release checks](https://github.com/zryan0201/product-level-equity-research-platform/actions/workflows/verify.yml)
 
 | Company universe | 2026 Q3 filing coverage | Browser verification |
 | :--- | :--- | :--- |
@@ -30,6 +30,34 @@ Company screeners usually compare issuers at a sector or company level. Filings 
 - **Similarity enters a review queue, not a conclusion.** The comparison library preserves provenance and review status. Functional overlap, historical records, and ecosystem ties do not become validated substitutes.
 - **The assistant works on evidence you can inspect.** It ranks records in the browser for the selected issuer or offering, suggests what to verify, and links back to sources. No API key or generative model is required.
 
+## Run a Research Agent
+
+**What can I say about Palantir AIP revenue, and which Microsoft product should I compare it with?** This is a useful test because the evidence answers the two halves differently.
+
+The **local evidence assistant** ranks records already on screen. The **research agent** makes additional read-only calls to the snapshot API, chooses the next check from the results and records why it stopped. The decision rules run in the browser. There is no hosted LLM, live crawl or API key requirement.
+
+### Try it in one minute
+
+1. [Start both servers](#run-it). Search for `AIP` on the home page or with **Cmd/Ctrl + K**. Choose **Research agent**, then **AIP · PLTR**. The ticker `AIP` belongs to Arteris, a different result. **Shift + Enter** is the agent shortcut; an ambiguous quick search pauses for selection.
+2. Select **Research brief → Run agent**. Opening the panel does not start a task. You can also [open the AIP workspace directly](http://127.0.0.1:5173/research/PLTR?offering=PLTR%3Aaip).
+3. Inspect **Gaps**. Palantir reports Commercial and Government customer segments. Neither is an AIP revenue figure. Open **Sources** to see the supporting excerpts, grouped by document URL.
+4. Inspect **Inferences**. The agent follows a product link from AIP Chatbot Studio to Microsoft Foundry Agent Service. **Open comparison** shows the differences; **Inspect MSFT** opens the matching catalog. A name match does not prove substitution.
+5. Review **Activity log** and **Next checks**. Choose **Add to brief → Export brief** to include the complete run under `agent_review` in the JSON. Filters only affect the display. Switching tasks preserves results for this selection; changing products clears approval.
+
+![Palantir AIP research agent showing records, a revenue gap and a Microsoft peer inference](docs/screenshots/research-agent.png)
+
+[Mobile search: ticker or product?](docs/screenshots/agent-search-mobile.png) · [Mobile revenue audit: Ciena Blue Planet](docs/screenshots/agent-audit-mobile.png)
+
+### How the agent decides
+
+| Task | What the agent checks | When evidence is insufficient |
+| --- | --- | --- |
+| Research brief | Combines revenue and peer checks for a product. A company-only run checks consolidated revenue and shows sourced product examples. | Choose a product under **Research scope** before screening peers. A catalog-only hit such as WaveLogic 6 opens Ciena with a warning, never a substitute product. |
+| Revenue audit | Requires an explicit product link. Compares period, currency, geography, customers, sales scope and XBRL dimensions. | Withholds conflicts, preserves lower bounds and labels broader reporting context. A similar filing label is a lead, not an allocation. |
+| Public peers | Requires an unambiguous link to a listed issuer in the snapshot and at least two matching document URLs. Checks up to two leads in peer catalogs. | Excludes partners and quarantined records. An incomplete comparison library stops the screen. A failed read is not a finding of no competition. |
+
+**Execution limits:** seven API reads per run, ten seconds per read and a 20-second overall request budget. Stop an active run or retry an interrupted check. Matching another row from the same filing is a consistency check, not independent corroboration. Company pages and both coverage tables also offer a direct agent shortcut.
+
 ## How It Works
 
 ~~~mermaid
@@ -41,12 +69,15 @@ flowchart LR
     E --> F["FastAPI + FTS5 search"]
     F --> G["React research workspace"]
     G --> H["Local evidence ranking"]
+    G --> I["Research agent: check scope and follow peer links"]
+    I --> J["Analyst review and JSON export"]
 ~~~
 
 | Engineering area | Start here | What to look for |
 | --- | --- | --- |
 | Extraction and freshness | [Technology pipeline](pipelines/technology) · [Quarterly SEC refresh](etl/refresh_quarterly_filings.py) | Join issuer by CIK; reject year-to-date, conflicting, and post-cutoff facts; keep the filing link |
 | Policy and serving | [Comparison library](app/comparison_library.py) · [Search API](app/routers/search.py) | Keep quarantined relationships auditable without letting them reappear as approved peers |
+| Agent execution | [Task runner](frontend/src/lib/researchAgent.ts) · [Disclosure checks](frontend/src/lib/disclosureChecks.ts) · [Review panel](frontend/src/components/ResearchAgent.tsx) | Follow evidence across issuers, stop on uncertainty and ask for approval before including a run in the brief |
 | Research and evidence UX | [Research workspace](frontend/src/pages/ResearchPage.tsx) · [Local ranking](frontend/src/lib/localResearch.ts) | Compare offerings, inspect source scope, test scenarios, and export a reproducible brief |
 | Vertical prototype | [Ciena Python/Flutter pipeline](prototypes/mobile-evidence-pipeline) | Full Ciena comparison workflow; Cisco and Robinhood exercise anchor extraction, not cross-industry match accuracy |
 
@@ -78,10 +109,29 @@ VITE_API_BASE=http://127.0.0.1:8000 npm run dev
 
 Open [127.0.0.1:5173](http://127.0.0.1:5173). Search directly, or use **Cmd/Ctrl + K** from any page. Try **AIP**: the exact ticker (Arteris) and Palantir's product are distinct results. Use the arrow keys to choose the product and press Enter. **Export brief** saves the evidence, current selection and company update as JSON, not a prediction.
 
-Research opens the most relevant available view: peer comparison, then named revenue, then evidence. A company without a named product opens reporting context. Explicit links take priority. The complete comparable library loads only when opened, and selecting a different product within that library preserves its filters. The local assistant ranks evidence in the browser; it does not call a hosted model.
+Research opens the most relevant available view: peer comparison, then named revenue, then evidence. A company without a named product opens reporting context. Explicit links take priority. The comparison library loads on demand when opened or when an agent screens peers. The local assistant ranks evidence in the browser; it does not call a hosted model.
 
 The local development server defaults to the local API even if you omit the environment variable. If port 5173 is in use, stop the other server or specify another local port in the 5100–5199 range. API docs are at [localhost:8000/docs](http://127.0.0.1:8000/docs). The local serving demo needs no SEC re-crawl or AI credentials. An end-to-end upstream data rebuild has [separate requirements](docs/research-methodology.md#rebuilding-and-testing).
 
 With both servers running and Google Chrome installed, run **npm run demo:screenshots** from the frontend directory. The Playwright replay validates the walkthrough and writes desktop and mobile-width browser captures to **frontend/verification/local-demo**. The mobile-width screenshot is the responsive web app, not the Flutter prototype.
+
+To replay the agent checks from `frontend`:
+
+~~~sh
+npm run test:research        # Unit tests with snapshot fixtures
+npm run test:agent-coverage  # All issuers and selectable offerings, local API required
+npm run test:agent-ui        # Both servers and Chrome; desktop, mobile, stop, retry and export
+~~~
+
+### Agent verification
+
+The [catalog replay](frontend/scripts/verify-agent-coverage.mjs) runs against the committed snapshot. It reuses local responses and does not refresh sources. The [browser checks](frontend/scripts/verify-agent.mjs) separately test ambiguous searches, cancellation, recovery, approval, export and mobile layouts.
+
+| Local replay result | Interpretation |
+| --- | --- |
+| 768 company briefs; 1,056 product briefs across 162 issuers | Execution coverage, not a measure of financial or matching accuracy. |
+| 7 named-scope results and 1 lower bound | 1,048 products lacked an explicit revenue link. For 876 of those, the agent could still show a sourced reporting breakdown. |
+| 28 peer leads followed; 26 catalog names matched | These are leads for review, not 26 verified substitutes. |
+| 2,177 tool calls across the product briefs | Down from 3,203 on the same local replay after skipping unnecessary library reads. This counts logical calls, not network traffic or elapsed time. |
 
 The [older hosted preview](https://product-intel-297.netlify.app) is not the release shown above. Use the screenshots or a local run to review the latest UI. This is a research tool, not a real-time market feed or investment recommendation.

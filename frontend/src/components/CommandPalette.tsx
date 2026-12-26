@@ -1,10 +1,17 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { ArrowRight, Building2, Layers3, Search, X } from "lucide-react";
+import { ArrowRight, Building2, Layers3, Search, Workflow, X } from "lucide-react";
+import { agentPath } from "./AgentLink";
 import { api } from "../api/client";
 import type { SearchResult } from "../api/types";
 
 type SearchOutcome = { results: SearchResult[]; failed: boolean };
+
+function ambiguous(query:string,hits:SearchResult[]) {
+  const text=query.toLowerCase();
+  return hits.filter(r=>r.name.toLowerCase()===text ||
+    (r.kind==="company" && r.ticker.toLowerCase()===text)).length>1;
+}
 
 export default function CommandPalette({ onClose }: { onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -31,31 +38,43 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
   const [focused, setFocused] = useState(false);
   const [outcome, setOutcome] = useState<SearchOutcome | null>(null);
   const [selected, setSelected] = useState(0);
+  const [agentMode, setAgentMode] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
-  const pendingSubmit = useRef<string | null>(null);
+  const keyboardSelection = useRef(false);
+  const pendingSubmit = useRef<{query:string; agent:boolean} | null>(null);
   const query = q.trim();
   const results = outcome?.results ?? [];
   const loading = !!query && !outcome;
   const show = !inline || (focused && !!query);
 
   function target(r: SearchResult) {
+    if (agentMode) return r.kind === "company" ? "Company" : r.offering_id ? "Product" : "Company only";
     if (r.kind === "company") return research ? "Research" : "Company";
     return r.offering_id ? "Product" : "Catalog";
   }
 
-  function pick(r: SearchResult) {
+  function pick(r: SearchResult, agent = agentMode) {
     const ticker = encodeURIComponent(r.ticker);
     onClose?.();
-    if (r.kind === "company") navigate(`/${research ? "research" : "company"}/${ticker}`);
+    if (agent) {
+      const product = r.kind === "product";
+      navigate(agentPath(r.ticker,product ? r.offering_id : undefined), {
+        state:{openAgent:true,catalogMatch:product && !r.offering_id ? r.name : undefined},
+      });
+    } else if (r.kind === "company") navigate(`/${research ? "research" : "company"}/${ticker}`);
     else if (r.offering_id) navigate(`/research/${ticker}?offering=${encodeURIComponent(r.offering_id)}`);
     else navigate(`/company/${ticker}`, {state: {catalogMatch:r.name}});
     window.scrollTo(0, 0);
   }
 
-  function submit() {
-    if (results[selected]) pick(results[selected]);
-    else if (loading) pendingSubmit.current = query;
+  function submit(agent = agentMode) {
+    if (agent && !agentMode && !keyboardSelection.current && ambiguous(query,results)) {
+      setAgentMode(true);
+      return;
+    }
+    if (results[selected]) pick(results[selected], agent);
+    else if (loading) pendingSubmit.current = {query,agent};
     else inputRef.current?.focus();
   }
 
@@ -66,10 +85,17 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
       api.search(query, { limit: 12 }, controller.signal)
         .then((r) => {
           if (controller.signal.aborted) return;
-          const submitted = pendingSubmit.current === query;
+          const submitted = pendingSubmit.current;
           pendingSubmit.current = null;
-          if (submitted && r.results.length) pick(r.results[0]);
-          else setOutcome({ results: r.results, failed: false });
+          if (submitted?.query === query && r.results.length) {
+            if (!submitted.agent || !ambiguous(query,r.results)) {
+              pick(r.results[0],submitted.agent);
+              return;
+            }
+            // A quick Shift+Enter can arrive before the result list is visible.
+            setAgentMode(true);
+          }
+          setOutcome({ results:r.results, failed:false });
         })
         .catch(() => {
           if (controller.signal.aborted) return;
@@ -84,7 +110,9 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
   }, [query, attempt]);
 
   function updateQuery(value: string) {
+    if (!value.trim()) setAgentMode(false);
     if (value.trim() !== query) {
+      keyboardSelection.current = false;
       pendingSubmit.current = null;
       setOutcome(null);
       setSelected(0);
@@ -104,10 +132,11 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
     if (e.key === "Escape" && inline) { updateQuery(""); return; }
     if (e.key === "Enter") {
       e.preventDefault();
-      submit();
+      submit(agentMode || e.shiftKey);
     } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && results.length) {
       e.preventDefault();
       const next = (selected + (e.key === "ArrowDown" ? 1 : results.length - 1)) % results.length;
+      keyboardSelection.current = true;
       setSelected(next);
       document.getElementById(`${id}-option-${next}`)?.scrollIntoView({ block: "nearest" });
     }
@@ -119,6 +148,7 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
       if (!e.currentTarget.contains(e.relatedTarget)) {
         pendingSubmit.current = null;
         setFocused(false);
+        setAgentMode(false);
       }
     }}>
     <div className="search-field">
@@ -133,11 +163,23 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
       {(!inline || q) && <button type="button" aria-label={inline ? "Clear search" : "Close search"}
         onClick={() => {if (onClose) onClose(); else {updateQuery(""); inputRef.current?.focus();}}}><X size={17}/></button>}
       {inline && <button type="button" className="search-go" aria-label="Open selected result"
-        disabled={!!outcome && !results.length} onMouseDown={e=>e.preventDefault()} onClick={submit}>
+        disabled={!!outcome && !results.length} onMouseDown={e=>e.preventDefault()} onClick={()=>submit()}>
         <ArrowRight size={21}/>
       </button>}
     </div>
     {show && <div className="search-results break-words">
+        {results.length>0 && <div className="search-mode" role="group" aria-label="Open search matches with">
+          <button type="button" aria-pressed={!agentMode} onMouseDown={e=>e.preventDefault()}
+            onClick={()=>{setAgentMode(false);inputRef.current?.focus();}}>Open result</button>
+          <button type="button" aria-pressed={agentMode} onMouseDown={e=>e.preventDefault()}
+            onClick={()=>{setAgentMode(true);inputRef.current?.focus();}}>
+            <Workflow size={15} aria-hidden="true"/> Research agent
+          </button>
+          <span className="hidden sm:block">{agentMode ? "Choose a match" : "Shift + Enter for agent"}</span>
+        </div>}
+        {agentMode && ambiguous(query,results) && <p className="search-ambiguity" role="status">
+          Multiple exact matches. Check the ticker and select the company or product you mean.
+        </p>}
         <div className="max-h-[min(47dvh,386px)] overflow-y-auto py-2">
           {!query && <div className="px-4 py-6 text-sm text-dim">
             Try <Hint set={updateQuery} value="NVDA" />, <Hint set={updateQuery} value="Palantir" />, or <Hint set={updateQuery} value="WaveLogic" />.
@@ -178,7 +220,7 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
 
         <div className="hidden sm:flex justify-between gap-2 border-t border-edge px-4 py-3 text-xs text-faint">
           <span>↑ ↓ Navigate &nbsp; Enter Open &nbsp; Esc {inline ? "Clear" : "Close"}</span>
-          {results[selected] && <span>{target(results[selected]) === "Catalog" ? "Catalog only · opens company" : `Open ${target(results[selected]).toLowerCase()} →`}</span>}
+          {results[selected] && <span>{agentMode ? "Open research agent →" : target(results[selected]) === "Catalog" ? "Catalog only · opens company" : `Open ${target(results[selected]).toLowerCase()} →`}</span>}
         </div>
     </div>}
   </div>;

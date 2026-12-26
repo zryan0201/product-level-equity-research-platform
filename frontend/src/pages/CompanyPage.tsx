@@ -20,6 +20,7 @@ import FilingHighlights from "../components/FilingHighlights";
 import CompanyInformation from "../components/CompanyInformation";
 import { CompanyQuarterlyFiling } from "../components/QuarterlyFilingCard";
 import { GitCompareArrows } from "lucide-react";
+import { CompanyAgentLink } from "../components/AgentLink";
 
 export default function CompanyPage() {
   const { ticker = "" } = useParams();
@@ -141,6 +142,7 @@ export default function CompanyPage() {
       <div className="mx-auto max-w-[1100px] px-5 py-6 space-y-5">
         <div className="company-paths">
           <Link to={`/research/${encodeURIComponent(t)}`}><GitCompareArrows size={17}/> Open product research</Link>
+          <CompanyAgentLink ticker={t} catalogMatch={typeof catalogMatch==="string" ? catalogMatch : undefined}/>
           <Link to={`/research/${encodeURIComponent(t)}?view=compare&comparison=library`}>Comparable library →</Link>
         </div>
         <CompanyQuarterlyFiling ticker={t}/>
