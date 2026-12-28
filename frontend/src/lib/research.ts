@@ -2,6 +2,7 @@ import type { CompanyInformationResponse } from "../api/company-information";
 import type { OfferingProfile, ProductRevenueResponse, RevenueObservation, RevenueScope } from "../api/types";
 
 export interface ResearchSource {
+  digestScope?:"document"|"excerpt"; issuerCik?:number; retrievedAt?:string; documentType?:string; provenance?:string;
   id: string; title: string; url: string; quote: string;
   date: string | null; dateLabel: string; sha256: string;
 }

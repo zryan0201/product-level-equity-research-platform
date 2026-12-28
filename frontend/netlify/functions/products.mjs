@@ -11,7 +11,8 @@ export default async function products(request) {
   try {
     const signal=AbortSignal.any([request.signal,AbortSignal.timeout(23500)]);
     const result=await compareWeb(anchor,signal);
-    const complete=result.matches.length>0 && result.search.status==="complete";
+    const complete=result.matches.length>0 && result.search.status==="complete" &&
+      !result.attempts.some(a=>a.state==="unavailable");
     return Response.json(result,{headers:{
       "Cache-Control":"public, max-age=60",
       "Netlify-CDN-Cache-Control":"public, durable, s-maxage="+(complete ? 3600:300),

@@ -1,0 +1,89 @@
+[
+  {
+    "supporting": [
+      "challenging long-haul and subsea links"
+    ],
+    "id": "pse",
+    "ticker": "NOK",
+    "cik": 924613,
+    "name": "PSE-6s",
+    "sourceType": "Technical release",
+    "issued": "2023-03-15",
+    "page": 1,
+    "title": "ASN · Subsea coherent optics",
+    "url": "https://www.asn.com/wp-content/uploads/2024/02/Press-Release-PSE6-SubOptic.pdf",
+    "quote": "PSE-6s powers the next generation of coherent transport at up to 1.2Tb/s of capacity per wavelength",
+    "sha256": "006b14aaa428c4ab80459d2aee80157fe784b52b070428c656fd31122ebd55ae",
+    "checked": "2026-12-28T07:01:36.970Z"
+  },
+  {
+    "supporting": [],
+    "id": "crosswork",
+    "ticker": "CSCO",
+    "cik": 858877,
+    "name": "Crosswork Network Services Orchestrator",
+    "sourceType": "Product datasheet",
+    "page": 3,
+    "title": "Cisco · Crosswork NSO",
+    "url": "https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/network-services-orchestrator/datasheet-c78-734576.pdf",
+    "quote": "multivendor, cross-domain automation platform for service providers and large enterprises, Cisco® Crosswork Network Services Orchestrator",
+    "sha256": "d47ee0841dfba22e202ce7797f01f3e84aa34075bf6b0cca17c6787706fb0345",
+    "checked": "2026-12-28T07:01:38.338Z"
+  },
+  {
+    "supporting": [],
+    "id": "falcon",
+    "ticker": "CRWD",
+    "cik": 1535527,
+    "name": "Falcon Insight XDR",
+    "sourceType": "Product datasheet",
+    "page": 1,
+    "title": "CrowdStrike · Falcon Insight XDR",
+    "url": "https://www.crowdstrike.com/wp-content/uploads/2024/09/crowdstrike-falcon-insight-xdr-data-sheet.pdf",
+    "quote": "Falcon Insight XDR The world’s leading AI-powered platform for unified endpoint detection and response (EDR) and extended detection and response (XDR)",
+    "sha256": "79a7d7c2a1d54a9f5f0ab35ebf4aabb86e17486b6f7d0491ad5cd2014453c707",
+    "checked": "2026-12-28T07:01:38.857Z"
+  },
+  {
+    "supporting": [],
+    "id": "wavelogic",
+    "ticker": "CIEN",
+    "cik": 936395,
+    "name": "WaveLogic 6 Extreme",
+    "sourceType": "Investor presentation",
+    "issued": "2026-12-10",
+    "title": "Ciena · 8-K · Exhibit 99.2 · FY2026 Q4 slide 14",
+    "url": "https://www.sec.gov/Archives/edgar/data/936395/000162828026078279/ex9922026q4earningsprese.htm",
+    "quote": "WaveLogic 6 Extreme, the industry’s only commercially deployed 1.6T coherent solution",
+    "sha256": "7215c7437b9bc96f6acad9898c8e8e38582fbf238f287ef8240b9360d0cba882",
+    "checked": "2026-12-28T07:01:39.085Z"
+  },
+  {
+    "supporting": [],
+    "id": "blueplanet",
+    "ticker": "CIEN",
+    "cik": 936395,
+    "name": "Blue Planet",
+    "sourceType": "10-K",
+    "issued": "2026-12-11",
+    "title": "Ciena · 10-K · Business",
+    "url": "https://www.sec.gov/Archives/edgar/data/936395/000162828026078523/cien-20261031.htm",
+    "quote": "Blue Planet Automation Software. This software includes a suite of solutions for inventory management, multi-domain service orchestration, multi-cloud orchestration",
+    "sha256": "d438a5cbf2c02c3b5f25073a9a7bde0a2ab88999486d3a10667613839fb80c70",
+    "checked": "2026-12-28T07:01:39.472Z"
+  },
+  {
+    "supporting": [],
+    "id": "pse",
+    "ticker": "NOK",
+    "cik": 924613,
+    "name": "PSE-6s",
+    "sourceType": "SEC Form 425",
+    "issued": "2024-06-28",
+    "title": "Nokia · Form 425 · Optical portfolio",
+    "url": "https://www.sec.gov/Archives/edgar/data/924613/000119312524171499/d862617d425.htm",
+    "quote": "Nokia: • PSE-V and PSE-6s chipsets (PSE-6s: 1.2 Tb/s per wavelength)",
+    "sha256": "d7b9a7f98ef03cb9b51fd465c0eb650888c00a97577ac22d775dca5a72a21443",
+    "checked": "2026-12-28T07:01:39.713Z"
+  }
+]

@@ -17,7 +17,7 @@ async function memo(key, read, ttl=hour) {
   return value;
 }
 
-export async function limitedText(response,limit) {
+export async function limitedBytes(response,limit) {
   if (!response.ok || !response.body) throw Error("unavailable");
   const parts=[];
   let size=0;
@@ -26,14 +26,18 @@ export async function limitedText(response,limit) {
     if (size>limit) throw Error("size");
     parts.push(chunk);
   }
-  return Buffer.concat(parts).toString("utf8");
+  return Buffer.concat(parts);
+}
+
+export async function limitedText(response,limit) {
+  return (await limitedBytes(response,limit)).toString("utf8");
 }
 
 // A denied or unreadable policy is not permission. Never follow redirects.
-export async function fetchOfficial(url,signal) {
+export async function permittedRead(url,signal) {
   const target=new URL(url);
   const get=address=>fetch(address,{redirect:"error",signal:AbortSignal.any([signal,AbortSignal.timeout(4800)]),
-    headers:{"User-Agent":agent,Accept:"text/html,text/plain"}});
+    headers:{"User-Agent":agent,Accept:"text/html,text/plain,application/pdf"}});
   const robots=target.origin+"/robots.txt";
   const policy=await memo(robots,async()=>{
     const r=await get(robots);
@@ -42,8 +46,12 @@ export async function fetchOfficial(url,signal) {
     return robotsParser(robots,await limitedText(r,512000));
   });
   if (!policy.isAllowed(url,bot) || policy.getCrawlDelay(bot)>0) throw Error("policy");
+  return get(url);
+}
+
+export async function fetchOfficial(url,signal) {
   return memo(url,async()=>{
-    const r=await get(url);
+    const r=await permittedRead(url,signal);
     if (!r.headers.get("content-type")?.includes("text/html")) throw Error("format");
     return parsePage(await limitedText(r,2400000));
   });

@@ -39,6 +39,52 @@ export function businessText(html) {
   return (end>1500 ? section.slice(0,end) : section).trim();
 }
 
+// Only SEC paths constructed from validated filing identities may receive the SEC contact.
+export async function issuerDocument(cik,accession,file,signal) {
+  if (!process.env.SEC_USER_AGENT?.includes("@") || !Number.isSafeInteger(cik) || cik<1 ||
+      !/^\d{10}-\d{2}-\d{6}$/.test(accession) || !/^[a-z0-9_-][\w.-]*\.html?$/i.test(file)) throw Error("identity");
+  const url=`https://www.sec.gov/Archives/edgar/data/${cik}/${accession.replaceAll("-","")}/${file}`;
+  const html=await read(url,signal);
+  return {url,html,sha256:createHash("sha256").update(html).digest("hex"),checked:new Date().toISOString()};
+}
+
+export function productHits(payload,cik,now) {
+  const rows=[];
+  for (const hit of payload.hits.hits) {
+    const {form,ciks,file_date:date,file_type:type}=hit._source;
+    const [accession,file,...rest]=hit._id.split(":");
+    // Multi-issuer merger exhibits require explicit review, not automated attribution.
+    const age=now-Date.parse(date);
+    if (ciks?.length!==1 || Number(ciks[0])!==cik || !(age>=0 && age<4*366*day) ||
+        !["10-K","20-F","40-F","6-K","8-K"].includes(form) ||
+        !(type===form || /^EX-99(?:\.|$)/.test(type)) ||
+        !/^\d{10}-\d{2}-\d{6}$/.test(accession) || rest.length ||
+        !/^[a-z0-9_-][\w.-]*\.html?$/i.test(file)) continue;
+    rows.push({accession,file,date,form,type});
+  }
+  return rows.sort((a,b)=>b.date.localeCompare(a.date));
+}
+
+export async function searchProductFilings(product,signal,match) {
+  if (!process.env.SEC_USER_AGENT?.includes("@")) throw Error("configuration");
+  const {cik,name}=product;
+  return cached("product:"+cik+":"+name,async()=>{
+    const now=Date.now();
+    const params=new URLSearchParams({q:`"${name}"`,ciks:String(cik).padStart(10,"0"),
+      forms:"10-K,20-F,40-F,6-K,8-K",dateRange:"custom",
+      startdt:new Date(now-4*365*day).toISOString().slice(0,10),enddt:new Date(now).toISOString().slice(0,10)});
+    const raw=await read("https://efts.sec.gov/LATEST/search-index?"+params,signal);
+    for (const row of productHits(JSON.parse(raw),cik,now).slice(0,2)) {
+      let doc;
+      try { doc=await issuerDocument(cik,row.accession,row.file,signal); }
+      catch { signal.throwIfAborted(); continue; }
+      const evidence=match(doc,row);
+      if (evidence) return evidence;
+    }
+    return null;
+  });
+}
+
 export function issuerIndex(feed, now) {
   const age = now - Date.parse(feed.asOf);
   if (feed.version!==1 || !Number.isFinite(age) || age < -day || age>7*day) throw Error("directory");
@@ -150,7 +196,7 @@ async function read(url,signal) {
     const slot=Math.max(nextRead,Date.now());
     if (blockedUntil>slot || slot>Date.now()+3000) throw Error("limited");
     nextRead=slot+400;
-    await wait(slot-Date.now(),undefined,{signal});
+    await wait(Math.max(0,slot-Date.now()),undefined,{signal});
     if (blockedUntil>Date.now()) throw Error("limited");
   }
   const response=await fetch(url,{redirect:"error",signal,

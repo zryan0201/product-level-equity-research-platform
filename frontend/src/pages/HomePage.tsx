@@ -47,9 +47,9 @@ export default function HomePage() {
           <h1 id="research-entry-title">Start with what<br/> companies <em>build.</em></h1>
           <p className="research-entry-copy">Compare products, unpack revenue, and trace each claim back to its source.</p>
           <ProductSearch/>
-          <Link className="compare-start" to="/research/PLTR?view=compare&offering=PLTR%3Aaip#comparison">
+          <Link className="compare-start" to="/research/CIEN?scope=company&view=compare&comparison=similarity&product=wavelogic#comparison">
             <GitCompareArrows size={18}/><strong>Compare products</strong>
-            <span>PLTR · AIP vs. Microsoft Foundry</span><ArrowUpRight size={16}/>
+            <span>CIEN · WaveLogic 6 Extreme · Set your criteria</span><ArrowUpRight size={16}/>
           </Link>
           <Link className="discovery-start" to="/research/CIEN?agent=online">
             <span>Discover online</span> Who competes with Blue Planet? <ArrowUpRight size={14}/>

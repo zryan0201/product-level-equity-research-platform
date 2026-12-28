@@ -1,5 +1,8 @@
 import sources from "../src/lib/productSources.json" with {type:"json"};
-import { issuerIndex } from "./edgar.mjs";
+import { issuerIndex, searchProductFilings } from "./edgar.mjs";
+import { filingPassage } from "./filingEvidence.mjs";
+import {reviewedContext} from "./reviewedContext.mjs";
+import records from "./productEvidence.json" with {type:"json"};
 import { directory, fetchOfficial, openSearch } from "./webSources.mjs";
 
 // Trust issuer identities, not search rankings. These are additional vendor
@@ -26,7 +29,7 @@ const rules={
     evidence:/\binference\b/i,context:/\b(?:train\w*|chip\w*|GPUs?|TPUs?|accelerator\w*|AI|LLMs?|language models?|models?|compute|deep learning)\b/i,task:"running AI model inference",
   },
   "Coherent optical transport":{
-    category:/wavelogic|pse-6s|coherent optic/i,evidence:/\bcoherent\b.{0,65}\b(?:optic\w*|wavelength|transport|transmission)|\boptical\b.{0,55}\bcoherent\b/i,
+    category:/wavelogic|pse-6s|coherent optic/i,evidence:/\bcoherent\b.{0,65}\b(?:optic\w*|wavelength|transport|transmission|solution\b|modem\b)|\boptical\b.{0,55}\bcoherent\b/i,
     task:"transporting data using coherent optics",
   },
   "Network orchestration":{
@@ -92,14 +95,16 @@ export function verifyProduct(item,page) {
     Number(s.length>60 && s.length<210);
   const match=descriptions.sort((a,b)=>strength(b)-strength(a))[0];
   if (!match) return;
-  return {ticker:item.ticker,cik:item.cik,name,url:item.url,via:item.via,
+  const supporting=lines.filter(line=>line!==match && normalize(line).includes(normalize(name)) &&
+    !line.includes(excerpt(match,rule.evidence))).slice(0,1).map(s=>excerpt(s,rule.evidence));
+  return {ticker:item.ticker,cik:item.cik,name,url:item.url,via:item.via,supporting,sourceType:"Product page",
     title:page.title.slice(0,160),quote:excerpt(match,rule.evidence),
     checked:page.checked,sha256:page.sha256};
 }
 
 export const findAnchor=(ticker,id)=>sources.find(s=>s.ticker===ticker&&s.id===id);
 
-export async function compareWeb(anchor,signal,tools={directory,fetchOfficial,openSearch}) {
+export async function compareWeb(anchor,signal,tools={directory,fetchOfficial,openSearch,searchProductFilings,records,context:reviewedContext}) {
   signal.throwIfAborted();
   const {topic}=anchor;
   const index=issuerIndex(await tools.directory(signal),Date.now());
@@ -109,15 +114,49 @@ export async function compareWeb(anchor,signal,tools={directory,fetchOfficial,op
   async function inspect(item) {
     const check={ticker:item.ticker,url:item.url,via:item.via,state:"unavailable"};
     attempts.push(check);
+    let proof;
     try {
       const page=await tools.fetchOfficial(item.url,signal);
-      const proof=verifyProduct(item,page);
+      proof=verifyProduct(item,page);
       check.state=proof ? "supported":"insufficient";
-      return proof;
+      if (/\b(?:discontinued|retired|end of (?:life|support|sale)|no longer available)\b/i.test(
+        [page.title,page.heading,page.description].join(" "))) return;
     } catch { signal.throwIfAborted(); }
+    // Only approved identities get fallback searches. Never forward words from
+    // arbitrary search hits to EDGAR or reuse another model's archived pages.
+    if (!item.id) return proof;
+    const documents=(tools.records??[]).filter(d=>d.id===item.id && d.ticker===item.ticker &&
+      d.cik===item.cik && d.name===item.name && d.quote.includes(item.name) &&
+      Date.parse(d.checked)<=Date.now()+86400000 && (!d.issued || Date.parse(d.issued)<=Date.now()));
+    if (!proof && tools.searchProductFilings) {
+      const query={ticker:item.ticker,url:item.name+" · exact product name",via:"filing",state:"unavailable"};
+      attempts.push(query);
+      try {
+        const bounded=AbortSignal.any([signal,AbortSignal.timeout(4200)]);
+        proof=await tools.searchProductFilings(item,bounded,(doc,row)=>filingPassage(item,doc,row,rules[topic]));
+        query.state=proof ? "supported":"insufficient";
+        if (proof) query.url=proof.url;
+      } catch {signal.throwIfAborted();}
+    }
+    const extras=[];
+    for (const doc of documents) {
+      if (doc.url===proof?.url) continue;
+      const verified={...doc,via:"archive"};
+      attempts.push({ticker:item.ticker,url:doc.url,via:"archive",state:"supported"});
+      if (!proof) proof=verified;
+      else extras.push(verified);
+    }
+    if (proof) {
+      for (const note of tools.context?.(item)??[]) {
+        if (!extras.some(d=>d.url===note.url))
+          attempts.push({ticker:item.ticker,url:note.url,via:note.via,state:"supported"});
+        extras.push(note);
+      }
+      return {...proof,extras};
+    }
   }
   const base=await inspect({...anchor,via:"inventory"});
-  const response={topic,task:rules[topic].task,asOf:index.asOf,anchor:base??null,attempts,
+  const response={version:2,topic,task:rules[topic].task,asOf:index.asOf,anchor:base??null,attempts,
     search:{status:"skipped",results:0,eligible:0},matches:[]};
   if (!base) return response;
   const selected=new Map();

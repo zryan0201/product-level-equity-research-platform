@@ -11,6 +11,8 @@ import {
 import { investigateOnline } from "../lib/onlineResearch";
 import { discoveryTools } from "../lib/discoveryTools";
 import { investigateProducts, originLabels, webSources } from "../lib/productResearch";
+import { FitCard, WeightControls } from "./ProductStudio";
+import { scoreReport, type Choices } from "../lib/similarity";
 import { useMarket } from "./MarketFeed";
 import "./research-agent.css";
 
@@ -52,7 +54,7 @@ function Sources({sources}:{sources:ResearchSource[]}) {
       const first=entries[0];
       return <div className="agent-source" key={url}>
         <a href={first.url} target="_blank" rel="noreferrer">{first.title} <ExternalLink size={12}/></a>
-        <small>{new URL(url).hostname}{first.date && ` · ${first.dateLabel}: ${first.date}`}</small>
+        <small>{new URL(url).hostname}{first.provenance && " · "+first.provenance}{first.date && ` · ${first.dateLabel}: ${first.date}`}</small>
         {entries.map((s,i)=>s.quote && <blockquote key={i}>
           {entries.length>1 && <strong>{s.title}: </strong>}{s.quote}
         </blockquote>)}
@@ -107,6 +109,11 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
     active.current.abort();
     active.current = null;
     setStatus("cancelled");
+  }
+  function adjust(c:Choices) {
+    if (!result?.criteria) return;
+    if (included===result) onInclude(null);
+    setReports({...reports,products:scoreReport(result,c)});
   }
   function changeGoal(next:Task) {
     setGoal(next);
@@ -210,8 +217,8 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
           </div>}
           {web && product && !result && !working && <div className="agent-empty">
             <ScanSearch size={25}/><h3>{product.name}</h3>
-            <p>Search for alternatives in {product.topic}. Only compare listed issuers when both vendors document the use.</p>
-            <p>Exa receives the public product name and category. If search is unavailable, the agent checks approved vendor sites directly.</p>
+            <p>Search for alternatives in {product.topic}. Check filings and reviewed product documents if a page is unavailable. You decide which products to shortlist.</p>
+            <p>Exa receives the public product name and category. If search is unavailable, the agent uses other approved sources.</p>
           </div>}
           {!online && !web && status==="idle" && <div className="agent-empty">
             <ScanSearch size={25}/>
@@ -239,6 +246,8 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
             {result.summary && <div className="discovery-summary">
               <strong>{result.trace[0]?.outcome}</strong><p>{result.summary}</p>
             </div>}
+            {result.criteria && product && <WeightControls topic={product.topic} weights={result.criteria.weights}
+              change={weights=>adjust({...result.criteria!,weights})}/>}
             <div className="agent-filters" role="group" aria-label="Filter findings">
               {(Object.keys(filters) as Filter[]).map(key=>{
                 const count=result.findings.filter(f=>key==="all" || f.kind===key).length;
@@ -246,13 +255,15 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
                   onClick={()=>setFilter(key)}>{filters[key]} <b>{count}</b></button>;
               })}
             </div>
-            {visible.map((f,i)=><article className="agent-finding" data-kind={f.kind} key={goal+filter+i}>
+            {visible.map((f,i)=><article className="agent-finding" data-kind={f.kind} key={goal+filter+(f.product?.ticker??i)}>
               <div className="agent-finding-title"><h3>{f.label}</h3><span>{labels[f.kind]}</span></div>
               {f.product && <>
                 <div className="discovery-kind">{f.product.ticker} · {originLabels[f.product.via]} · {f.product.topic}</div>
+                {result.criteria && <FitCard finding={f} choices={result.criteria} change={adjust}/>}
                 <div className="agent-web-pair">
-                  {f.sources.map((s,j)=><a key={s.id} href={s.url} target="_blank" rel="noreferrer">
+                  {f.sources.slice(0,2).map((s,j)=><a key={s.id} href={s.url} target="_blank" rel="noreferrer">
                     <b>{j===0 ? f.product!.anchor : f.label} <ExternalLink size={12}/></b>
+                    <small style={{display:"block"}}>{s.documentType} · {s.date}</small>
                     <blockquote>{s.quote}</blockquote>
                   </a>)}
                 </div>

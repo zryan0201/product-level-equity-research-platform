@@ -14,6 +14,8 @@ import RevenueScenarios from "../components/RevenueScenarios";
 import { RecentFilings } from "../components/MarketFeed";
 import { QuarterlyFilingCard, useQuarterlyFiling } from "../components/QuarterlyFilingCard";
 import LocalEvidenceAssistant from "../components/LocalEvidenceAssistant";
+import { ProductStudio } from "../components/ProductStudio";
+import { webSources } from "../lib/productResearch";
 import ResearchAgent from "../components/ResearchAgent";
 import type { Investigation } from "../lib/researchAgent";
 
@@ -92,11 +94,15 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
   },[hash,ticker]);
   const offerings = useMemo(()=>buildOfferings(bundle.profile,bundle.info),[bundle]);
   const selected = params.get("offering");
-  const companyScope = !selected && (params.get("scope")==="company" || params.get("agent")==="products");
+  const webOptions=webSources(ticker);
+  const custom=!selected && webOptions.length>0 && params.get("comparison")==="similarity";
+  const webId=params.get("product")??webOptions[0]?.id;
+  const companyScope = !selected && (custom || params.get("scope")==="company" || params.get("agent")==="products");
   const offering = companyScope ? undefined : selected ? offerings.find(o=>o.id===selected) : offerings[0];
   const [approved,setApproved] = useState<Investigation | null>(null);
   const subjectId = offering?.id ?? null;
-  const included = approved?.offeringId === subjectId && approved.ticker === ticker ? approved : null;
+  const sameProduct = !custom || (approved?.goal==="products" && approved.subject===webOptions.find(p=>p.id===webId)?.name);
+  const included = sameProduct && approved?.offeringId === subjectId && approved.ticker === ticker ? approved : null;
   useEffect(()=>setApproved(null),[subjectId]);
   const tab = views.some(v=>v.id===params.get("view")) ? params.get("view")! :
     !offering ? "revenue" : offering.peers.length ? "compare" : offering.references.length ? "revenue" : "evidence";
@@ -110,8 +116,11 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
   function choose(key:string, value:string) {
     const next = new URLSearchParams(params);
     next.set(key, value);
+    next.delete("agent");
     if (key === "offering") {
       next.delete("scope");
+      if (custom) next.delete("comparison");
+      next.delete("product");
       if (tab === "compare" && params.get("comparison") === "library") next.set("view", "compare");
       next.delete("peer");
     }
@@ -123,7 +132,7 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
     (hash==="#comparison" && peers.length===0);
   const peer = params.has("peer") ? peers.find(p=>p.id === params.get("peer")) : peers[0];
   const captions = {
-    compare: inferred ? `${inferred} analyst inference${inferred > 1 ? "s" : ""}` :
+    compare: custom ? "Your criteria" : inferred ? `${inferred} analyst inference${inferred > 1 ? "s" : ""}` :
       peers.length ? "Candidate links" : "No supported pair",
     revenue: named.length ? "Scoped references" : "No linked disclosure",
     evidence: offering ? (reviewed ? "Reviewed profile" : "Machine match") : "Needs evidence",
@@ -150,8 +159,13 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
   }
   function exportBrief() {
     download({...researchBrief(ticker,offering,anchors,null),
-      selection:{view:tab, comparison:tab==="compare" && !libraryView ? peer?.id ?? null : null},
+      selection:{view:tab, comparison:custom ? webId : tab==="compare" && !libraryView ? peer?.id ?? null : null},
       ...(included ? { agent_review: included } : {}),
+      ...(included?.criteria ? { selected_comparables: included.findings.flatMap(f=>
+        f.product && included.criteria!.shortlist.includes(f.product.ticker)
+          ? [{anchor:included.subject,product:f.label,ticker:f.product.ticker,cik:f.product.cik,
+              similarity_percent:f.similarity?.percent??null,coverage_percent:f.similarity?.coverage}]
+          : []) } : {}),
       ...(update ? { quarterly_company_update: update } : {})},`${ticker}-research-brief.json`);
   }
   return <>
@@ -201,10 +215,17 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
         <div id="research-panel" role="tabpanel" aria-labelledby={`research-tab-${tab}`}>
           {tab==="compare" && <><div className="research-controls comparison-view-controls">
             <div className="library-switch" aria-label="Comparison views">
+              {webOptions.length>0 && !custom && <Link className="research-source"
+                to={`/research/${ticker}?scope=company&view=compare&comparison=similarity&product=${webOptions.find(o=>o.name===offering?.name)?.id??webOptions[0].id}#comparison`}>
+                <SlidersHorizontal size={14}/> Define similarity</Link>}
+              {custom && <button onClick={()=>choose("comparison","library")}>Complete comparable library<ArrowUpRight size={14}/></button>}
               {libraryView && offering && <button onClick={()=>choose("comparison","offering")}>← Selected offering analysis</button>}
               {!libraryView && <button onClick={()=>choose("comparison","library")}>Complete comparable library<ArrowUpRight size={14}/></button>}
             </div></div>
-            {libraryView ? <ComparisonLibrary ticker={ticker} offering={offering}/> :
+            {custom ? <ProductStudio key={webId} id={webId} ticker={ticker}
+              select={id=>{if(included?.goal==="products")setApproved(null);choose("product",id);}}
+              approved={included} include={setApproved} download={exportBrief}/> :
+              libraryView ? <ComparisonLibrary ticker={ticker} offering={offering}/> :
               !peer && params.has("peer") ? <div className="research-warning" role="alert">
                 This comparison is not in the current profile. <button onClick={()=>choose("offering",offering!.id)}>Reset comparison</button>
               </div> :

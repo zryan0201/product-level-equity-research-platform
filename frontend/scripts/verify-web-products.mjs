@@ -18,7 +18,7 @@ try {
   const demo=p.getByRole("link",{name:/Web products/});
   await demo.click();
   const covered=new Set();
-  for(const [ticker,id] of [["MSFT","blobs"],["CRWD","falcon"],["NVDA","blackwell"],["MSFT","sentinel"],["CIEN","wavelogic"]]) {
+  for(const [ticker,id] of [["MSFT","blobs"],["CRWD","falcon"],["NVDA","blackwell"],["MSFT","sentinel"],["CIEN","wavelogic"],["CIEN","blueplanet"]]) {
     if(id!=="blobs") await p.goto(base+"/research/"+ticker+"?agent=products&product="+id);
     const d=p.locator("dialog.agent-drawer");
     await d.getByRole("button",{name:"Search web"}).waitFor();
@@ -38,8 +38,9 @@ try {
       covered.add(ticker);
       await pairs.first().scrollIntoViewIfNeeded();
       assert.equal(await pairs.first().locator("a").count(),2);
-      assert.equal(await pairs.first().locator("a").first().getAttribute("href"),data.anchor.url);
-      assert.equal(await pairs.first().locator("a").last().getAttribute("href"),data.matches[0].url);
+      assert.equal((await pairs.first().locator("a").first().getAttribute("href")).split("#")[0],data.anchor.url);
+      const peerURL=await pairs.first().locator("a").last().getAttribute("href");
+      assert(data.matches.some(m=>m.url===peerURL.split("#")[0]));
     }
     await d.getByRole("button",{name:"Add to brief"}).click();
     const saved=p.waitForEvent("download");
@@ -51,8 +52,8 @@ try {
     for(const f of review.findings.filter(f=>f.product)){
       const other=data.matches.find(m=>m.cik===f.product.cik);
       assert(other.cik!==data.anchor.cik);
-      assert.deepEqual(f.sources.map(s=>s.quote),[data.anchor.quote,other.quote]);
-      assert.deepEqual(f.sources.map(s=>s.sha256),[data.anchor.sha256,other.sha256]);
+      assert.deepEqual(f.sources.slice(0,2).map(s=>s.quote),[data.anchor.quote,other.quote]);
+      assert.deepEqual(f.sources.slice(0,2).map(s=>s.sha256),[data.anchor.sha256,other.sha256]);
     }
   }
   assert(covered.size>=2,"At least two distinct companies must return documented pairs");
