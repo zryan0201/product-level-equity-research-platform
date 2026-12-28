@@ -40,3 +40,27 @@ jobs:
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -m "Refresh SEC listings and filing coverage"
           git push origin HEAD:refs/heads/sec-feed
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install the filing parser and check discovery rules
+        working-directory: frontend
+        run: |
+          npm ci --ignore-scripts --omit=dev
+          node --experimental-strip-types --test scripts/discovery.test.mjs
+      - name: Refresh competition passages and peer reports
+        working-directory: frontend
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: node --experimental-strip-types scripts/build-discovery.mjs ../published
+      - name: Publish validated discovery index
+        working-directory: published
+        run: |
+          set -euo pipefail
+          git add -- discovery/*.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Refresh SEC competition evidence"
+          git push origin HEAD:refs/heads/sec-feed

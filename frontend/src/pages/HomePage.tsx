@@ -101,6 +101,9 @@ export default function HomePage() {
             <GitCompareArrows size={18}/><strong>Compare products</strong>
             <span>PLTR · AIP vs. Microsoft Foundry</span><ArrowUpRight size={16}/>
           </Link>
+          <Link className="discovery-start" to="/research/CIEN?agent=online">
+            <span>Discover online</span> Who competes with Blue Planet? <ArrowUpRight size={14}/>
+          </Link>
           <MarketStatus/>
           <p className="research-entry-status"><Database size={14}/>{release
             ? <span><strong>{release.quarter.replace("Q", " Q")} baseline</strong> · {release.counts.verified ?? 0}/{release.companies} with quarterly revenue · No live prices</span>

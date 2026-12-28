@@ -9,6 +9,10 @@
 .research-entry-status { display:flex; align-items:center; gap:8px; margin-top:15px; font-size:12px; color:#8da3b7; font-weight:500; }
 .research-entry-status strong { font-weight:650; color:#b9cadb; }
 .research-entry-status svg { flex-shrink:0; }
+.discovery-start { display:flex; align-items:center; gap:8px; margin-top:14px; color:#b9cadb; font-size:13px; flex-wrap:wrap; }
+.discovery-start span { color:#80e9d7; font-weight:700; }
+.discovery-start:hover span { text-decoration:underline; }
+@media(max-width:500px) { .discovery-start span { width:100%; } }
 .research-entry-status + .research-entry-status { margin-top:5px; }
 .compare-start { display:flex; gap:10px; align-items:center; margin-top:14px; padding:13px 16px; color:#70ebd3; background:linear-gradient(100deg,#123339,#10232f); border:1px solid #295653; border-radius:12px; font-size:14px; }
 .compare-start:hover,.compare-start:focus-visible { border-color:#63e8cd; }

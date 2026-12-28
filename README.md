@@ -45,11 +45,44 @@ Company screeners usually compare issuers at a sector or company level. Filings 
 - **Similarity enters a review queue, not a conclusion.** The comparison library preserves provenance and review status. Functional overlap, historical records, and ecosystem ties do not become validated substitutes.
 - **The assistant works on evidence you can inspect.** It ranks records in the browser for the selected issuer or offering, suggests what to verify, and links back to sources. No API key or generative model is required.
 
+## Discover Online
+
+[Try Blue Planet](https://product-intel-297.netlify.app/research/CIEN?agent=online) → **Search filings**. Or open any research profile, choose **Research agent → Discover online** and ask a competitor question. Check the quoted text before adding the result to a brief. The question is included in your approved JSON export.
+
+The hosted tool searches an online SEC excerpt index maintained by GitHub Actions, not an unrestricted web search. The daily job checks for new annual reports using the exchange directory and filing feed. It reuses unchanged documents for up to 14 days, follows a bounded set of peer issuers and keeps the prior index if a refresh fails. The filing, retrieval and index dates are distinct. An index older than seven days is not used.
+
+| Evidence | What you can conclude |
+| --- | --- |
+| Named in filing | The starting company discussed that issuer as competition. Check whether it refers to the selected product or another business. |
+| Named by peer | The other issuer mentioned the starting company in its competition discussion. This is directional evidence. |
+| Shared capability | Both issuers describe a capability in their filings. This is a research lead, not proof of competition. |
+
+The [planner](frontend/src/lib/onlineResearch.ts) ranks question terms and follows up on up to three exchange-listed issuers. If the browser already has an on-device language model available, it can choose among supported filing topics; it cannot create facts, links or peers. Otherwise term ranking runs without a model. This is scoped competitor research, not open-ended investment advice. No automatic promotion into the curated comparison library, no product revenue estimates.
+
+### Before-and-after check
+
+December 28, 2026: the index had 219 annual reports. One oversized report (ASML) was omitted. In a six-product replay, the old peer tool returned two leads. **Outside the existing product profiles**, discovery surfaced eight issuer-named leads, three reverse mentions and six shared-capability leads. All quoted excerpts in the six runs were checked against original filings. These are issuer-level leads, not 17 verified product substitutes or a precision benchmark.
+
+- Ciena Blue Planet: Cisco, Nokia and Amdocs appeared in a product-specific [competition disclosure](https://www.sec.gov/Archives/edgar/data/936395/000162828026078523/cien-20261031.htm).
+- NVIDIA Blackwell and Arista CloudVision: additional issuer-level competition discussions, not proof of comparable products.
+- CrowdStrike Falcon, Palantir AIP and Microsoft Azure: the agent found evidence from the opposite direction or shared product capabilities.
+
+To reproduce, start the API, install the frontend dependencies and run these commands in `frontend` with a local checkout of the `sec-feed` data branch:
+
+~~~sh
+npm run test:research
+node --experimental-strip-types scripts/evaluate-discovery.mjs /path/to/sec-feed
+# Optional: re-read original reports using SEC_USER_AGENT from the environment
+node --experimental-strip-types scripts/evaluate-discovery.mjs /path/to/sec-feed --verify-sec
+~~~
+
+With `SEC_USER_AGENT` set in the shell before `npm run dev`, the local server can query submissions, annual reports and the EDGAR full-text search index on demand. Only tickers and short filing terms go to the server, never the full question. The app falls back to indexed sources when available. A separate server-only function secret and `VITE_LIVE_DISCOVERY=true` would enable that mode in a hosted deployment. Do not put contact information in a browser variable.
+
 ## Run a Research Agent
 
 **What can I say about Palantir AIP revenue, and which Microsoft product should I compare it with?** This is a useful test because the evidence answers the two halves differently.
 
-The **local evidence assistant** ranks records already on screen. The **research agent** makes additional read-only calls to the snapshot API, chooses the next check from the results and records why it stopped. The decision rules run in the browser. There is no hosted LLM, live crawl or API key requirement.
+The **local evidence assistant** ranks records already on screen. The three **catalog tasks** make additional read-only calls to the snapshot API, chooses the next check from the results and records why it stopped. The decision rules run in the browser. There is no hosted LLM, live crawl or API key requirement.
 
 ### Try it in one minute
 
@@ -71,7 +104,7 @@ The **local evidence assistant** ranks records already on screen. The **research
 | Revenue audit | Requires an explicit product link. Compares period, currency, geography, customers, sales scope and XBRL dimensions. | Withholds conflicts, preserves lower bounds and labels broader reporting context. A similar filing label is a lead, not an allocation. |
 | Public peers | Requires an unambiguous link to a listed issuer in the snapshot and at least two matching document URLs. Checks up to two leads in peer catalogs. | Excludes partners and quarantined records. An incomplete comparison library stops the screen. A failed read is not a finding of no competition. |
 
-**Execution limits:** seven API reads per run, ten seconds per read and a 20-second overall request budget. Stop an active run or retry an interrupted check. Matching another row from the same filing is a consistency check, not independent corroboration. Company pages and both coverage tables also offer a direct agent shortcut.
+**Catalog execution limits:** seven API reads per run, ten seconds per read and a 20-second overall request budget. Stop an active run or retry an interrupted check. Matching another row from the same filing is a consistency check, not independent corroboration. Company pages and both coverage tables also offer a direct agent shortcut.
 
 ## How It Works
 

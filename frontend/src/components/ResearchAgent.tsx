@@ -8,7 +8,13 @@ import type { ResearchSource } from "../lib/research";
 import {
   investigate, missions, type Goal, type Investigation, type Step, type Subject,
 } from "../lib/researchAgent";
+import { investigateOnline } from "../lib/onlineResearch";
+import { discoveryTools } from "../lib/discoveryTools";
+import { useMarket } from "./MarketFeed";
 import "./research-agent.css";
+
+const tasks = {...missions, online:{label:"Discover online",plan:"Search annual filings for competitors and shared capabilities."}};
+type Task = Goal | "online";
 
 interface Props {
   subject: Subject;
@@ -61,25 +67,30 @@ type Filter = keyof typeof filters;
 export default function ResearchAgent({subject,included,onInclude,onCompare,onExport}:Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const active = useRef<AbortController | null>(null);
-  const [goal,setGoal] = useState<Goal>("brief");
+  const {market}=useMarket();
+  const location = useLocation();
+  const discoveryLink=new URLSearchParams(location.search).get("agent")==="online";
+  const [goal,setGoal] = useState<Task>(discoveryLink ? "online" : "brief");
+  const [question,setQuestion]=useState("");
+  const online=goal==="online";
   // Results live only for the current issuer/product, never across route changes.
-  const [reports,setReports] = useState<Partial<Record<Goal,Investigation>>>({});
+  const [reports,setReports] = useState<Partial<Record<Task,Investigation>>>({});
   const [filter,setFilter] = useState<Filter>("all");
   const [steps,setSteps] = useState<Step[]>([]);
   const [status,setStatus] = useState<"idle"|"working"|"cancelled"|"failed"|"done">("idle");
   const working = status === "working";
-  const result = working ? undefined : reports[goal];
+  const previous=reports[goal];
+  const result = working || (online && previous?.question!==question.trim()) ? undefined : previous;
   const failedReads = result?.trace.filter(s=>s.state==="failed") ?? [];
   const visible = result?.findings.filter(f=>filter==="all" || f.kind===filter) ?? [];
   const {ticker,offering} = subject;
-  const location = useLocation();
   const navigate = useNavigate();
   const catalogMatch = !offering && typeof location.state?.catalogMatch === "string" ? location.state.catalogMatch : null;
 
   // Open on an explicit search action only. Running tools remains opt-in.
   useEffect(()=>{
-    if (location.state?.openAgent && !dialog.current?.open) dialog.current?.showModal();
-  },[location.key,location.state]);
+    if ((discoveryLink || location.state?.openAgent) && !dialog.current?.open) dialog.current?.showModal();
+  },[location.key,location.state,discoveryLink]);
 
   // The parent keys this panel by issuer and product. Ignore late responses
   // even when a transport does not honor AbortSignal.
@@ -90,7 +101,7 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
     active.current = null;
     setStatus("cancelled");
   }
-  function changeGoal(next:Goal) {
+  function changeGoal(next:Task) {
     setGoal(next);
     setFilter("all");
     setSteps([]);
@@ -104,9 +115,10 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
     setFilter("all");
     setSteps([]);
     try {
-      const report = await investigate(subject,goal,api,controller.signal,trace=>{
-        if (!controller.signal.aborted) setSteps(trace);
-      });
+      const progress=(trace:Step[])=>{ if (!controller.signal.aborted) setSteps(trace); };
+      const report = online
+        ? await investigateOnline(subject,question,discoveryTools(market),controller.signal,progress)
+        : await investigate(subject,goal,api,controller.signal,progress);
       if (controller.signal.aborted) return;
       setReports(previous=>({...previous,[goal]:report}));
       setStatus("done");
@@ -144,22 +156,36 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
             </select>
           </label>}
           <div role="group" aria-label="Research goal" className="agent-goals">
-            {(Object.keys(missions) as Goal[]).map(key=>
+            {(Object.keys(tasks) as Task[]).map(key=>
               <button key={key} type="button" disabled={working || (!offering && key==="peers")}
-                aria-pressed={key===goal} onClick={()=>{if (goal!==key) changeGoal(key);}}>{missions[key].label}</button>)}
+                aria-pressed={key===goal} onClick={()=>{if (goal!==key) changeGoal(key);}}>{tasks[key].label}</button>)}
           </div>
-          {!result && <p className="agent-plan">{offering ? missions[goal].plan : goal==="brief" && subject.catalog?.length
+          {online && <form className="discovery-form" onSubmit={event=>{event.preventDefault();run();}}>
+            <label htmlFor="discovery-question">What should we investigate?</label>
+            <input id="discovery-question" value={question} maxLength={240} disabled={working}
+              placeholder={`Who competes with ${offering?.name ?? ticker}?`}
+              onChange={e=>{setQuestion(e.target.value);setFilter("all");setStatus("idle");}}/>
+            <small>Optional. Specify a capability like optical networking or endpoint security. Your full question stays on this device.</small>
+          </form>}
+          {!result && !online && <p className="agent-plan">{offering ? tasks[goal].plan : goal==="brief" && subject.catalog?.length
             ? "Check company disclosures and show product examples. Choose a product for peer research."
             : "Check issuer disclosures only. Company totals are not product revenue."}</p>}
           <div className="agent-controls" data-working={working}>
             {result ? <span title={result.completedAt}><ListChecks size={15}/>
-              {result.trace.length} checks · {result.requests} API {result.requests===1 ? "read" : "reads"}</span>
-              : <span><Activity size={14}/> Read-only · Snapshot data</span>}
+              {result.trace.length} checks · {result.requests} {online ? "tool" : "API"} {result.requests===1 ? "read" : "reads"}</span>
+              : <span><Activity size={14}/> {online ? "SEC filings · Read-only" : "Read-only · Snapshot data"}</span>}
             {working
               ? <button onClick={stop}><Square size={13}/> Stop</button>
-              : <button onClick={run}><Play size={14}/> {status==="idle" ? "Run agent" : "Run again"}</button>}
+              : <button onClick={run}><Play size={14}/> {status==="idle" ? (online ? "Search filings" : "Run agent") : "Run again"}</button>}
           </div>
-          {status==="idle" && <div className="agent-empty">
+          {online && !working && !result && <div className="agent-empty">
+            <ScanSearch size={25}/><h3>Beyond the catalog</h3>
+            <p>Read the annual report, identify listed rivals and check up to three other issuers. Shared capabilities are leads, not proof of substitution.</p>
+            <p>{import.meta.env.PROD && import.meta.env.VITE_LIVE_DISCOVERY!=="true"
+              ? "Searches a scheduled online index of SEC excerpts, not the whole web."
+              : "Searches EDGAR with a scheduled index as backup."} An on-device model can help select terms if available.</p>
+          </div>}
+          {!online && status==="idle" && <div className="agent-empty">
             <ScanSearch size={25}/>
             <h3>What gets checked?</h3>
             {goal!=="peers" && <p>Revenue has to match the selected reporting scope. Missing amounts stay unknown.</p>}
@@ -182,6 +208,9 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
           </div>
           {working && <Timeline steps={steps}/>}
           {result && <>
+            {result.summary && <div className="discovery-summary">
+              <strong>{result.trace[0]?.outcome}</strong><p>{result.summary}</p>
+            </div>}
             <div className="agent-filters" role="group" aria-label="Filter findings">
               {(Object.keys(filters) as Filter[]).map(key=>{
                 const count=result.findings.filter(f=>key==="all" || f.kind===key).length;
@@ -191,7 +220,21 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
             </div>
             {visible.map((f,i)=><article className="agent-finding" data-kind={f.kind} key={goal+filter+i}>
               <div className="agent-finding-title"><h3>{f.label}</h3><span>{labels[f.kind]}</span></div>
+              {f.discovery && <div className="discovery-kind">
+                {f.discovery.scope==="named" ? "Named in filing" : f.discovery.scope==="reverse" ? "Named by peer" : f.discovery.scope==="prospective" ? "Possible future competition" : "Shared capability"}
+                {offering && (f.discovery.known ? " · Already in profile" : " · Outside product profile")}
+              </div>}
               <p>{f.text}</p>
+              {f.discovery && <>
+                {!visible.slice(0,i).some(prev=>prev.discovery && prev.sources.length===1 && f.sources.length===1 && prev.sources[0].quote===f.sources[0].quote) && <div className="discovery-pair">
+                  {f.sources.map(s=><div key={s.id}><strong>{s.title.split(" · ")[0]}</strong><p>{s.quote}</p></div>)}
+                </div>}
+                <div className="agent-links">
+                  <Link to={`/${f.discovery.catalog ? "research":"listing"}/${f.discovery.ticker}`}>
+                    Inspect {f.discovery.ticker} <ArrowUpRight size={14}/>
+                  </Link>
+                </div>
+              </>}
               {f.sources.length>0 && <Sources sources={f.sources}/>}
               {f.peerId && <div className="agent-links">
                 <button onClick={()=>{dialog.current?.close();onCompare(f.peerId!);}}>Open comparison <ArrowUpRight size={14}/></button>
@@ -206,7 +249,7 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
           </>}
         </div>
         {!working && (result || included) && <footer>
-          <span>{included ? `${missions[included.goal].label} included.` : "Draft only. Review before adding."}
+          <span>{included ? `${tasks[included.goal].label} included.` : "Draft only. Review before adding."}
             {filter!=="all" && " Filters do not limit export."}</span>
           {included && <button className="agent-remove" onClick={()=>onInclude(null)}>Remove</button>}
           {included && included===result && <button className="agent-add" onClick={onExport}>

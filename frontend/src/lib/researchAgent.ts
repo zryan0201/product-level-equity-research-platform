@@ -25,12 +25,14 @@ export interface Subject {
 }
 type Tools = Pick<typeof api, "quarterlyUpdate" | "filingHighlights" | "comparisonLibrary" | "offerings" | "companyInformation">;
 export type Step = { tool: string; ticker: string; purpose: string; outcome: string; state: "working" | "done" | "failed" };
-type Finding = {
+export type Finding = {
   label: string; text: string; kind: "record" | "inference" | "gap";
   sources: ResearchSource[]; peerId?: string; target?: {ticker:string; offeringId:string};
+  discovery?: {ticker:string; cik:number; scope:"named"|"reverse"|"prospective"|"overlap"; catalog:boolean; known:boolean};
 };
 export interface Investigation {
-  version: 1; goal: Goal; ticker: string; offeringId: string | null; subject: string;
+  version: 1; goal: Goal | "online"; ticker: string; offeringId: string | null; subject: string;
+  question?: string; summary?: string;
   completedAt: string; findings: Finding[]; trace: Step[]; followUps: string[];
   status: "review" | "partial"; requests: number;
 }
