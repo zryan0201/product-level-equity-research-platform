@@ -9,7 +9,7 @@ import socket
 import subprocess
 import sys
 import time
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, build_opener
 
 ROOT = Path(__file__).resolve().parent
@@ -33,15 +33,17 @@ def free_port(start, end):
 
 
 def ready(url, process=None):
-    for _ in range(120):
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
         if process is not None and process.poll() is not None:
             raise RuntimeError(f"Server exited before {url} became ready. See the log above.")
         try:
             with HTTP.open(url, timeout=2) as response:
                 return response.read()
-        except URLError as error:
-            if hasattr(error, "code"):
-                raise RuntimeError(f"Startup check failed for {url}: {error}") from error
+        except HTTPError as error:
+            raise RuntimeError(f"Startup check failed for {url}: {error}") from error
+        except (URLError, ConnectionError, TimeoutError):
+            # Docker may bind the host port before the container accepts connections.
             time.sleep(0.25)
     raise RuntimeError(f"Timed out waiting for {url}.")
 

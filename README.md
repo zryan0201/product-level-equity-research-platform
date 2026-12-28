@@ -2,7 +2,7 @@
 
 **A capstone that turns SEC filings and product documentation into an auditable map of what public companies sell, how their products compete, and what revenue they actually disclose.**
 
-[Install locally](#run-it) · [中文安装](GETTING_ONLINE.md) · [Open ProductIntel](https://product-intel-297.netlify.app) · [Compare products](https://product-intel-297.netlify.app/research/PLTR?view=compare&offering=PLTR%3Aaip#comparison) · [SEC refresh status](https://github.com/zryan0201/product-level-equity-research-platform/actions/workflows/market.yml)
+[Install locally](#run-it) · [Demo checklist](GETTING_ONLINE.md) · [Open ProductIntel](https://product-intel-297.netlify.app) · [Compare products](https://product-intel-297.netlify.app/research/PLTR?view=compare&offering=PLTR%3Aaip#comparison) · [SEC refresh status](https://github.com/zryan0201/product-level-equity-research-platform/actions/workflows/market.yml)
 
 [2-page portfolio brief (PDF)](docs/product-intel-portfolio-brief.pdf) · [Engineering case study](docs/engineering-case-study.md) · [Research agent demo](#run-a-research-agent) · [Run locally](#run-it) · [Release checks](https://github.com/zryan0201/product-level-equity-research-platform/actions/workflows/verify.yml)
 
@@ -205,7 +205,7 @@ If your compatible interpreter is named `python` or `python3`, use that command 
 
 **3. Use the app.** Wait for `Verified 768 companies`, then open the address printed after `ProductIntel:` (usually [127.0.0.1:5173](http://127.0.0.1:5173)). The launcher selects free loopback ports and connects the UI to that API. Search `CIEN`, then try `PLTR` and **Product comparison**. Stop both servers with **Ctrl+C**. To check the installation and exit, run the same command with `--check`. With Google Chrome installed, `--browser-test` also replays search, comparison, revenue, the assistant and mobile-width layouts.
 
-**Snapshot vs. live sources.** A clean local start does not load the expanded listing directory or make live SEC queries by default. Use the [hosted app](https://product-intel-297.netlify.app) for the full online demo or follow [optional live setup](DEPLOY.md#optional-live-features). Agent requests can require external services. No live results or availability are guaranteed. [中文安装说明](GETTING_ONLINE.md)
+**Snapshot vs. live sources.** A clean local start does not load the expanded listing directory or make live SEC queries by default. Use the [hosted app](https://product-intel-297.netlify.app) for the full online demo or follow [optional live setup](DEPLOY.md#optional-live-features). Agent requests can require external services. No live results or availability are guaranteed. See the [demo checklist](GETTING_ONLINE.md) to verify your setup.
 
 ### Manual development setup
 
