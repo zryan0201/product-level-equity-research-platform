@@ -33,7 +33,7 @@ const features:[string,RegExp][]=[
   ["Threat detection",/threat detection|detect(?:s|ing)? threats/i],
   ["Investigation",/investigat(?:e|es|ion|ions)/i],["Automated response",/automat\w* (?:incident )?response/i],
   ["Data integration",/consolidat\w*|unif(?:ies|y)\b/i],["Security analytics",/security analytics|analyzes? threat/i],
-  ["Replication",/replicat(?:e|ion)|redundan/i],["Scale",/\bscal(?:e|able|ability|ing)\b/i],
+  ["Replication",/replicat(?:e|ion)|redundan/i],
   ["Durability",/durab(?:le|ility)/i],["Access controls",/access control|permissions/i],
   ["S3 compatibility",/s3.compatible|S3 API/i],["Encryption",/encrypt/i],
   ["Model training",/\btraining\b/i],["GPU",/\bgpus?\b/i],["TPU",/\btpus?\b/i],
@@ -41,6 +41,29 @@ const features:[string,RegExp][]=[
   ["Automation",/automat(?:ed|ion|e)/i],["Inventory",/inventory management/i],
   ["Multi-vendor",/multi[ -]?vendor|across domains and vendors/i],["Routing",/rout(?:e optimization|ing)/i],
 ];
+// A generic call to "scale AI" is not evidence of a storage capability.
+// Keep domain-specific claims separate so generic keywords do not determine
+// the entire feature score for a different industry.
+const byTopic:Record<string,[string,RegExp][]>={
+  "Object storage":[
+    ["Scale",/\b(?:scalability|scalable|auto.?scaling|elastic scaling|horizontal scaling)\b/i],
+    ["Availability",/\b(?:data|high|service) availability\b/i],
+    ["Security",/\bsecurity\b/i],
+    ["Versioning",/\b(?:object )?versioning\b/i],
+    ["Retention",/\bretention\b|\bobject lock\b/i],
+    ["Lifecycle policies",/\blifecycle (?:policies|rules|management)\b/i],
+    ["Tiering",/\btiering\b|\bstorage (?:classes|tiers)\b/i],
+  ],
+  "AI accelerators":[
+    ["Confidential computing",/\bconfidential (?:computing|AI)\b/i],
+    ["Federated learning",/\bfederated learning\b/i],
+    ["Mixture of experts",/\bmixture.of.experts\b|\bMoE\b/i],
+    ["Reasoning",/\breasoning\b/i],
+    ["Open software",/\bopen(?:.source)? software\b/i],
+    ["Fine-tuning",/\bfine[ -]?tuning\b/i],
+    ["Low precision",/\b(?:FP[48]|INT[48]|low.precision)\b/i],
+  ],
+};
 const context:[string,RegExp][]=[
   ["Cloud",/\bcloud\b/i],["Multi-cloud",/multi[ -]?cloud/i],["Hybrid",/\bhybrid\b/i],
   ["Security operations",/\bsoc\b|security operations/i],
@@ -53,7 +76,8 @@ const context:[string,RegExp][]=[
 ];
 export const dimensionName=(topic:string,key:Dimension)=>topic==="Coherent optical transport" && key==="features" ? "Process node (exact)" : labels[key];
 function tags(quotes:string[],vocabulary:[string,RegExp][],topic:string) {
-  return vocabulary.filter(([label,rx])=>(label!=="Scale" || topic==="Object storage") && quotes.some(q=>rx.test(q))).map(([label])=>label);
+  const rules=vocabulary===features ? [...features,...(byTopic[topic]??[])] : vocabulary;
+  return rules.filter(([,rx])=>quotes.some(q=>rx.test(q))).map(([label])=>label);
 }
 function overlap(left:string[],right:string[]) {
   if (!left.length || !right.length) return null;

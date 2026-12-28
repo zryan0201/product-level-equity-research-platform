@@ -25,6 +25,24 @@ test("only current, single-issuer, supported SEC documents can become evidence",
   assert.deepEqual(productHits({hits:{hits}},cien.cik,Date.parse("2026-07-31")).map(p=>p.file),["deck.htm"]);
 });
 
+test("one shared keyword does not erase documented differences in storage or accelerator products",()=>{
+  function compare(topic,a,b) {
+    return similarity({product:{topic,anchorCik:1,cik:2},
+      sources:[{issuerCik:1,quote:a},{issuerCik:2,quote:b}]},presets.Balanced);
+  }
+  const storage=compare("Object storage","Scalable cloud object storage",
+    "Cloud object storage with scalability, data availability and security");
+  assert.equal(storage.rows[1].fraction,1/3);
+  assert.equal(storage.percent,77);
+  const sparse=compare("Object storage","Scalable cloud object storage","Scale AI with object storage");
+  assert.equal(sparse.percent,null);
+  const compute=compare("AI accelerators","Confidential AI training, inference and federated learning",
+    "Chips optimized for training and inference");
+  assert.equal(compute.rows[1].fraction,1/3);
+  assert.equal(compute.percent,69);
+  assert(!compute.rows[1].left.includes("Scale"));
+});
+
 test("filing excerpts must show the exact model and use together, not hidden or negative text",()=>{
   const passage=html=>filingPassage(cien,{html},{form:"8-K",type:"EX-99.2",file:"presentation.htm"},
     {evidence:/coherent solution/i});

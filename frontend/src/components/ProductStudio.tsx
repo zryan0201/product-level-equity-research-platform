@@ -25,7 +25,7 @@ export function WeightControls({topic,weights,change}:{topic:string;weights:Weig
     <details><summary>How the percentage works</summary>
       <p>Set a weight to zero to ignore that dimension. We normalize the remaining weights. Primary use matches when both sources support the same task. Feature and deployment scores count shared tags divided by all distinct tags in the cited text.</p>
       {keys.includes("rate") && <p>Rate class compares the smaller advertised number with the larger, after unit conversion. Process node is an exact match, not a measure of chip quality. Neither is a controlled speed test. Reach, channel basis and network conditions can differ.</p>}
-      <p>Missing data is excluded, not scored zero. Coverage is the share of your weights with evidence on both sides. A score needs two dimensions and at least 50% coverage. Compare coverage before ranking. This is not the probability of competition.</p>
+      <p>Missing data is excluded, not scored zero. Coverage is the share of your weights with evidence on both sides. A score needs two dimensions and at least 50% coverage. Compare coverage before ranking. Even 100% means only that the scored mentions overlap, not that two products are interchangeable.</p>
     </details>
   </section>;
 }
@@ -66,6 +66,8 @@ export function FitCard({finding,choices,change}:{finding:Finding;choices:Choice
         <span>{r.right.join(" · ")||"Not documented"}</span>
       </div>)}
     </div>
+    {score.percent!==null && (score.percent===100 || score.coverage<100) &&
+      <p className="fit-warning">Overlap in cited passages only. Missing disclosures can change this score. Open a row to check both sides.</p>}
     {score.rows.some(r=>r.dimension==="rate") && <p className="fit-warning">Advertised classes only. Reach, spectrum and channel basis are not matched.</p>}
   </div>;
 }
