@@ -19,7 +19,7 @@ export function filingUrl(cik:number, accession:string) {
 
 export function validMarket(m:Market) {
   return m?.version === 1 && iso(m.asOf) && iso(m.through) && m.through<=m.asOf &&
-    m.core && m.updates && Array.isArray(m.listings) && m.listings.length>0 &&
+    m.core && m.updates && m.filings && Array.isArray(m.listings) && m.listings.length>0 &&
     m.listings.every(l=>/^[A-Z0-9][A-Z0-9.-]{0,14}$/.test(l.ticker) &&
       typeof l.name==="string" && typeof l.exchange==="string" && Number.isSafeInteger(l.cik) && l.cik>0 &&
       (!l.firstSeen || iso(l.firstSeen))) &&

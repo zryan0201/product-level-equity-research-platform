@@ -103,7 +103,7 @@ export default function HomePage() {
           </Link>
           <MarketStatus/>
           <p className="research-entry-status"><Database size={14}/>{release
-            ? <span><strong>{release.quarter.replace("Q", " Q")} SEC snapshot</strong> · {release.counts.verified ?? 0}/{release.companies} with quarterly revenue · No live prices</span>
+            ? <span><strong>{release.quarter.replace("Q", " Q")} baseline</strong> · {release.counts.verified ?? 0}/{release.companies} with quarterly revenue · No live prices</span>
             : "Technology snapshot · No live prices"}</p>
         </div>
         <ResearchLayers/>

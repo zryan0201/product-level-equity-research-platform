@@ -27,7 +27,10 @@ export default function RevenueHierarchy({root, rows, onEvidence, onOfferings, h
             {open ? <ChevronDown size={16}/> : <ChevronRight size={16}/>} {row.name}</button> : <span>{row.name}</span>}
           <small>{rounded ? "Rounded official disclosure" : row.method === "sum_disclosed_geographies" ? "Calculated subtotal" : "Direct filing fact"}</small>
           {hasOfferings?.(row) && <button className="offering-icon" title="Associated offerings, not a revenue allocation" aria-label={`Show offerings associated with ${row.name}`} onClick={() => onOfferings?.(row)}><Layers3 size={17}/></button>}
-          {node.unavailable_note && <small className="hierarchy-note">{node.unavailable_note}</small>}
+          {node.unavailable_note && <small className="hierarchy-note">{node.unavailable_note.replace(
+            "U.S. Government / Commercial amounts are not verified for this period.",
+            "U.S. Government / Commercial split: no supporting figures linked for this period."
+          )}</small>}
         </td>
         <td>{rounded ? "~ " : ""}{money(row.revenue_amount!)}</td>
         <td>{rounded ? "~ " : ""}{pct(row.share_of_company_percent)}</td><td>{depth ? `${rounded ? "~ " : ""}${pct(node.share_of_parent_percent)}` : "Not applicable"}</td>

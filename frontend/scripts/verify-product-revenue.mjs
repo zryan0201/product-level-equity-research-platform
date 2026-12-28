@@ -50,7 +50,7 @@ try {
     assert((await page.locator("tbody tr").textContent()).includes("Unity"));
     await page.getByLabel("Evidence status").selectOption("named_revenue_available");
     await page.getByLabel("Search revenue coverage").fill("BLND");
-    await page.locator("tbody a").click();
+    await page.locator('tbody a[href="/company/BLND"]').click();
     await evidence().getByTestId("revenue-summary").waitFor();
     assert(page.url().endsWith("/company/BLND"));
   });

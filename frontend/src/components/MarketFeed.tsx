@@ -45,9 +45,10 @@ export function MarketProvider({children}:{children:ReactNode}) {
 export function MarketStatus() {
   const {market,failed} = useMarket();
   if (!url) return null;
+  const delayed = failed || (market && Date.now()-Date.parse(market.asOf)>72*60*60*1000);
   return <p className="research-entry-status" role="status"><FileText size={14} aria-hidden="true"/>
     <span>{market ? <><strong>SEC filings through {market.through}</strong> · {market.listings.length.toLocaleString("en-US")} exchange listings · Checked {market.asOf}
-      {failed && " · Refresh delayed"}</> : failed ? "SEC directory unavailable. Showing the research snapshot." : "Checking SEC directory..."}</span>
+      {delayed && " · Refresh delayed"}</> : failed ? "SEC directory unavailable. Showing the research snapshot." : "Checking SEC directory..."}</span>
   </p>;
 }
 
