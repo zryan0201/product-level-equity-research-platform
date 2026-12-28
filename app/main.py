@@ -1,6 +1,6 @@
 """Product-Level Equity Intelligence API.
 
-Run (from app_backend/):
+Run (from the repository root):
     uvicorn app.main:app --reload --port 8000
 
 Interactive docs: http://127.0.0.1:8000/docs

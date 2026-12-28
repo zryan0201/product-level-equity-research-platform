@@ -12,7 +12,7 @@ DB_PATH = Path(os.environ.get(
 
 
 def get_db():
-    con = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True, check_same_thread=False)
+    con = sqlite3.connect(DB_PATH.resolve().as_uri() + "?mode=ro", uri=True, check_same_thread=False)
     con.row_factory = sqlite3.Row
     try:
         yield con

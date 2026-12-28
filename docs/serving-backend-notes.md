@@ -6,7 +6,7 @@ FastAPI, built from `Technology Full Pipeline/technology/outputs/current_release
 ## Layout
 
 ```
-app_backend/
+product-level-equity-research-platform/
 ├── etl/
 │   ├── schema.sql          # normalized serving schema (9 tables + FTS5 index)
 │   ├── parsers.py          # parsers for the 210-col wide-table string formats
@@ -25,13 +25,7 @@ app_backend/
 
 ## Quick start
 
-```bash
-cd app_backend
-pip install -r requirements.txt
-python3 -m etl.build_database        # rebuild DB from the release folder
-uvicorn app.main:app --reload        # http://127.0.0.1:8000/docs
-python3 -m pytest tests/ -q          # smoke tests
-```
+Use the [local setup instructions](../README.md#run-it) or [API-only guide](../DEPLOY.md). The release database is already included. The layout and counts below describe the original serving snapshot.
 
 ## Data model
 

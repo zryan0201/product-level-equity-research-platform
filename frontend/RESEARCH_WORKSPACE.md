@@ -204,7 +204,7 @@ company-wide history alongside the newer evidence layer. A replayable URL is
 `https://product-intel-297.netlify.app/research/PLTR?view=compare&comparison=library`.
 The company overview also links directly to this library.
 
-The read-only adapter in `../app_backend/app/comparison_library.py` accounts for
+The read-only adapter in `../app/comparison_library.py` accounts for
 all 4,481 legacy company records (701 anchors) and 14,235 product-match records
 (630 anchors). These are record counts, not counts of independently validated
 competitors. Exact identity duplicates within the same origin and scope are

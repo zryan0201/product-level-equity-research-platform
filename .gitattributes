@@ -1,2 +1,5 @@
 *.bat text eol=crlf
 *.pdf binary
+# Snapshot manifests check exact bytes, even with core.autocrlf enabled.
+data/**/*.json text eol=lf
+product_intel.db binary

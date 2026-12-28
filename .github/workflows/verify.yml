@@ -52,8 +52,38 @@ jobs:
           npm run test:research
           npm run build
 
+  install:
+    name: Clean install (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Install from the public snapshot and replay a browser session
+        run: python run_local.py --install --browser-test
+      - name: Verify a second launch without reinstalling
+        run: python run_local.py --check
+      - name: Validate the API container on Linux
+        if: runner.os == 'Linux'
+        run: |
+          docker build -t productintel-check .
+          docker run --name snapshot -d -p 127.0.0.1:8099:8000 productintel-check
+          trap 'docker stop snapshot' EXIT
+          python -c "from run_local import check_api; check_api('http://127.0.0.1:8099')"
+
   publish:
-    needs: checks
+    needs: [checks, install]
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     concurrency: netlify-production

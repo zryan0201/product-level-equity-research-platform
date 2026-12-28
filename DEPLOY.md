@@ -1,105 +1,63 @@
-# Deploying the API
+# Deploy ProductIntel
 
-The serving layer is a **read-only FastAPI app over a prebuilt SQLite file**
-(`product_intel.db`). There is no database server to run. Each release ships an
-immutable data snapshot baked into the container image — "rebuild offline,
-release with the version." This is the cheapest, lowest-ops way to give the
-frontend a real API, and it stays appropriate until you need concurrent writes,
-multiple app servers, or live updates (then migrate to Postgres — see the bottom
-of this file).
+For a new laptop, follow [Run It](README.md#run-it). This guide distinguishes the local web app, the read-only API image and the hosted research functions. Run commands from the cloned repository root, not an `app_backend` subfolder.
 
-## What's here
+## API only
 
-| File | Purpose |
-| --- | --- |
-| `Dockerfile` | Builds the serving image (deps + `app/` + `product_intel.db`) |
-| `requirements-serve.txt` | Runtime deps only (FastAPI + uvicorn; no pandas) |
-| `.dockerignore` | Keeps ETL/data/tests out of the image |
-| `render.yaml` | One-click Render Blueprint |
-| `fly.toml` | Fly.io config |
+The committed SQLite database and evidence snapshots are ready to serve. They must stay together. Do not rebuild the database, initialize Git again, or copy personal configuration to a new computer.
 
-The app reads `DB_PATH` (env var) or defaults to the baked-in
-`product_intel.db`. It opens the DB read-only. CORS is currently open
-(`allow_origins=["*"]`) — see "Before going public" below.
+With a Python virtual environment active:
 
-## Run locally
+~~~sh
+python -m pip install -r requirements-serve.txt
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+~~~
 
-Without Docker:
+Alternatively, with a running Docker engine:
 
-```bash
-cd app_backend
-pip install -r requirements-serve.txt
-uvicorn app.main:app --port 8000
-# docs: http://127.0.0.1:8000/docs   health: http://127.0.0.1:8000/health
-```
-
-With Docker (mirrors production):
-
-```bash
-cd app_backend
+~~~sh
 docker build -t product-intel-api .
-docker run -p 8000:8000 product-intel-api
-curl localhost:8000/health
-```
+docker run --rm -p 127.0.0.1:8000:8000 product-intel-api
+~~~
 
-## Deploy
+This starts **only the API**. Visit [health](http://127.0.0.1:8000/health), [company search](http://127.0.0.1:8000/search?q=CIEN) and [API docs](http://127.0.0.1:8000/docs). To test the API and JSON evidence stores from another terminal:
 
-You need the repo on GitHub first. Pick one platform:
+~~~sh
+python -c "from run_local import check_api; check_api('http://127.0.0.1:8000')"
+~~~
 
-### Render (simplest — uses `render.yaml`)
-1. Push the repo to GitHub.
-2. Render → **New → Blueprint** → select the repo. It reads `render.yaml`.
-3. Deploy. Render injects `$PORT`; the Dockerfile binds to it. Health check
-   hits `/health`. Free plan sleeps when idle (first request after idle is slow).
+For a separately started UI, run `npm ci` and `npm run dev` inside `frontend`. The local default is port 8000. The API accepts the local Vite origins on ports 5100–5199 and the configured production and preview origins; see [app/main.py](app/main.py). A custom domain needs its own explicit origin. A custom `DB_PATH` overrides the default read-only DB, not the accompanying JSON snapshots.
 
-### Fly.io (uses `fly.toml`)
-```bash
-cd app_backend
-fly launch --no-deploy   # accept the existing fly.toml; pick an app name/region
-fly deploy
-```
+## Optional live features
 
-### Railway
-New Project → Deploy from GitHub repo. Railway auto-detects the `Dockerfile`
-and injects `$PORT`. No extra config needed.
+For the expanded SEC search directory, set the public feed URL before launching the app. For live EDGAR reads set a real project identifier and monitored contact in the **server-only** `SEC_USER_AGENT` environment variable. Never put this contact in a `VITE_` variable, Git, or screenshots. It is optional for the frozen demo. These commands assume the first local installation is complete.
 
-## Updating the data (the normal workflow)
+macOS/Linux, using a shell where the optional contact is already configured:
 
-Data changes (new SEC filings, more backfill, growth refresh) are **offline**:
+~~~sh
+export VITE_SEC_FEED_URL=https://raw.githubusercontent.com/zryan0201/product-level-equity-research-platform/sec-feed/market.json
+python3.11 run_local.py
+~~~
 
-```bash
-cd app_backend
-python3 -m etl.build_database     # rebuilds product_intel.db from the pipeline
-python3 -m etl.build_growth       # refreshes the growth layer
-python3 -m pytest tests/ -q       # sanity check (expects 31 passing)
-git add product_intel.db && git commit -m "data refresh" && git push
-```
+Windows PowerShell:
 
-The push triggers a redeploy (Render/Railway `autoDeploy`; `fly deploy` for Fly),
-and the new snapshot goes live. No migrations, no downtime concerns at this size.
+~~~powershell
+$env:VITE_SEC_FEED_URL = "https://raw.githubusercontent.com/zryan0201/product-level-equity-research-platform/sec-feed/market.json"
+py -3.11 run_local.py
+~~~
 
-### Alternative: swap data without rebuilding the image
-If you'd rather upload a new `.db` to a mounted disk instead of rebaking:
-1. Attach a persistent disk (Render: uncomment the `disk:` block in `render.yaml`;
-   Fly: `fly volumes create data`).
-2. Set `DB_PATH=/data/product_intel.db`.
-3. Upload the new file to the disk and restart.
-Useful later; for a demo, baking into the image is simpler.
+The Vite development server runs the local research handlers. Without live SEC access, a recent scheduled index may still cover some companies. Filings, official web pages and search services have independent coverage and rate limits. Do not interpret missing evidence as a zero score.
 
-## Before going public
-- **Tighten CORS**: in `app/main.py`, replace `allow_origins=["*"]` with your
-  frontend's domain(s).
-- **Custom domain / HTTPS**: all three platforms provide HTTPS automatically;
-  add a custom domain in their dashboard.
-- The API is read-only and has no secrets, so there's nothing else to lock down
-  for a demo.
+## Hosted deployment
 
-## When to migrate to Postgres
-This SQLite setup is right until you hit one of: writing to the DB **while**
-serving (not rebuild+release), running **multiple** app instances against one DB,
-or needing users to see new data **without** a redeploy. At that point move to a
-serverless Postgres (Neon/Supabase). Migration cost is bounded: most SQL ports
-directly, but the **FTS5 full-text search** (in `etl/schema.sql` /
-`app/routers/search.py`) must be re-implemented with Postgres `tsvector`/
-`pg_trgm`. Keeping the ETL clean (it is) means migrating = "point the writer at
-Postgres," not a rewrite.
+- **API:** use the repository-root [Dockerfile](Dockerfile) and [Render blueprint](render.yaml) or an equivalent container host. Bind to the injected `PORT` and check `/health`. The image includes the serving database and four evidence stores, not the frontend.
+- **Web:** use `frontend` as the base directory, `npm run build` as the build command and `dist` as the publish directory. Configure the public `VITE_API_BASE` at build time for your own API. The production default points to the original project. See [netlify.toml](frontend/netlify.toml) and [functions](frontend/netlify/functions). Serving only the static bundle does not deploy the functions.
+- **Live tools:** provision `SEC_USER_AGENT` in the functions environment and set the public build flag `VITE_LIVE_DISCOVERY=true` to enable live reads. The scheduled data job uses a separate GitHub secret. Forks do not inherit secrets. Review [refresh and publication settings](README.md#what-updates-automatically) before enabling publishing in a fork.
+- **Release gate:** the [workflow](.github/workflows/verify.yml) checks application tests, fresh setup, browser replay and a second start on three operating systems, plus the Linux API container. Publishing requires the checks and the production build hook. A passing local test is not evidence that a hosted deployment has completed.
+
+## Troubleshooting
+
+- Keep the database and JSON files from one revision. If the old Windows checkout converted line endings, use a fresh clone in another folder. Do not disable checksums or delete your existing work.
+- Do not copy `.venv` or `node_modules` between machines. After a dependency change, rerun the installer.
+- If a manual server reports a port conflict, use the launcher instead. Open the printed UI URL, not the API URL.
+- Data rebuilds are a separate [offline workflow](docs/research-methodology.md#rebuilding-and-testing). They are not part of installation.

@@ -2,7 +2,7 @@
 
 **A capstone that turns SEC filings and product documentation into an auditable map of what public companies sell, how their products compete, and what revenue they actually disclose.**
 
-[Open ProductIntel](https://product-intel-297.netlify.app) · [Compare products](https://product-intel-297.netlify.app/research/PLTR?view=compare&offering=PLTR%3Aaip#comparison) · [SEC refresh status](https://github.com/zryan0201/product-level-equity-research-platform/actions/workflows/market.yml)
+[Install locally](#run-it) · [中文安装](GETTING_ONLINE.md) · [Open ProductIntel](https://product-intel-297.netlify.app) · [Compare products](https://product-intel-297.netlify.app/research/PLTR?view=compare&offering=PLTR%3Aaip#comparison) · [SEC refresh status](https://github.com/zryan0201/product-level-equity-research-platform/actions/workflows/market.yml)
 
 [2-page portfolio brief (PDF)](docs/product-intel-portfolio-brief.pdf) · [Engineering case study](docs/engineering-case-study.md) · [Research agent demo](#run-a-research-agent) · [Run locally](#run-it) · [Release checks](https://github.com/zryan0201/product-level-equity-research-platform/actions/workflows/verify.yml)
 
@@ -181,11 +181,35 @@ flowchart LR
 
 The **2026 Q3 release** selects actual fiscal quarters ending July 1 to September 30, with filings through December 10, 2026. SEC Company Facts supplied 516 amounts; one additional quarter was verified from an [SEC-filed earnings exhibit](https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm). Missing coverage is explicit for the other 251 issuers. This update does **not** re-date older product evidence or validate new competitive relationships. [Selection rules and refresh steps](docs/research-methodology.md#quarterly-company-revenue).
 
-The release check covers API and ETL contracts, extraction, the mobile backend, and the TypeScript build. The browser sweep additionally exercised all four research views for every issuer. It did not evaluate production traffic or measure matching accuracy. See the [engineering case study](docs/engineering-case-study.md#validation-and-limitations) for evidence depth and the next evaluation milestone.
+The release check covers API and ETL contracts, extraction, the mobile backend, the TypeScript build and clean desktop setup on Windows, macOS and Linux. The browser sweep additionally exercised all four research views for every issuer. It did not evaluate production traffic or measure matching accuracy. See the [engineering case study](docs/engineering-case-study.md#validation-and-limitations) for evidence depth and the next evaluation milestone.
 
 ## Run It
 
-Use Python 3.11+ and Node.js 22.12 or newer. The committed serving snapshot supports local exploration without rebuilding the upstream crawl. Start the API from the repository root:
+For the **local web app**, use a current desktop browser, Python 3.11 with SQLite FTS5 and Node.js 22.12+ with npm. Git is only needed for the clone option. Use a normal, writable folder (for example `C:\src` on Windows). No Docker, Xcode, Flutter, cloud account, API key or data rebuild is needed for the included research snapshot.
+
+**1. Get the code.** Use [Download ZIP](https://github.com/zryan0201/product-level-equity-research-platform/archive/refs/heads/main.zip) and open a terminal in the extracted folder containing `run_local.py`, or run:
+
+~~~sh
+git clone --depth 1 https://github.com/zryan0201/product-level-equity-research-platform.git
+cd product-level-equity-research-platform
+~~~
+
+**2. Install and start both servers.** Pick one command. The first run downloads Python and npm dependencies into `.venv` and `frontend/node_modules`. The installer runs `npm ci`, replacing that generated dependency folder.
+
+| Desktop | First start | Later starts |
+| --- | --- | --- |
+| Windows PowerShell or Command Prompt | `py -3.11 run_local.py --install` | `py -3.11 run_local.py` |
+| macOS or Linux | `python3.11 run_local.py --install` | `python3.11 run_local.py` |
+
+If your compatible interpreter is named `python` or `python3`, use that command instead. On Linux, install the matching venv package if Python reports that ensurepip is unavailable. No PowerShell activation script is needed.
+
+**3. Use the app.** Wait for `Verified 768 companies`, then open the address printed after `ProductIntel:` (usually [127.0.0.1:5173](http://127.0.0.1:5173)). The launcher selects free loopback ports and connects the UI to that API. Search `CIEN`, then try `PLTR` and **Product comparison**. Stop both servers with **Ctrl+C**. To check the installation and exit, run the same command with `--check`. With Google Chrome installed, `--browser-test` also replays search, comparison, revenue, the assistant and mobile-width layouts.
+
+**Snapshot vs. live sources.** A clean local start does not load the expanded listing directory or make live SEC queries by default. Use the [hosted app](https://product-intel-297.netlify.app) for the full online demo or follow [optional live setup](DEPLOY.md#optional-live-features). Agent requests can require external services. No live results or availability are guaranteed. [中文安装说明](GETTING_ONLINE.md)
+
+### Manual development setup
+
+The alternative below is for contributors using two terminals on macOS/Linux. Run from the repository root. The larger requirements file includes test and ETL dependencies; the launcher uses only `requirements-serve.txt`.
 
 ~~~sh
 python -m venv .venv

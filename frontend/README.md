@@ -3,20 +3,9 @@
 React UI for the product-intelligence API. Development uses the local
 snapshot server; the public web build uses the hosted API.
 
-## Older Public Demo
+[Hosted demo](https://product-intel-297.netlify.app) · [Install the full app](../README.md#run-it) · [Live directory and SEC configuration](../DEPLOY.md#optional-live-features)
 
-Published October 5, 2026:
-
-- Main app: https://product-intel-297.netlify.app
-- Offering research example: https://product-intel-297.netlify.app/research/PLTR
-- Full company directory: https://product-intel-297.netlify.app/company-information
-
-These links do not require a local server or a login. The hosted API may take
-longer to respond after inactivity. This is a snapshot-based prototype, not a live
-filing feed. Evidence depth varies by company; product revenue is not fabricated
-when it is undisclosed. See `RESEARCH_WORKSPACE.md` for current feature boundaries.
-Deployment metadata and public-browser checks are in
-`verification/deployment-20261005/`.
+The hosted site includes a scheduled SEC directory and optional live research functions. The default local catalog uses the included snapshot. A standalone frontend build is not a replacement for the API or those functions.
 
 ## Run locally
 
@@ -64,11 +53,6 @@ React 18 · Vite · TypeScript · Tailwind · react-router.
 Theme tokens live in `tailwind.config.js`; subsector colors + formatters in
 `src/lib/format.ts`; typed API client in `src/api/`.
 
-## Future deployments
+## Deployment
 
-Build is a static SPA (`npm run build` → `dist/`). Host on Vercel / Netlify /
-Render Static Site. Two notes for whichever host:
-1. Add an SPA rewrite (all paths → `/index.html`) so deep links like
-   `/company/NVDA` work on refresh.
-2. Set `VITE_API_BASE` as a build env var if the API URL changes, and tighten
-   the API's CORS (`allow_origins`) to the frontend's domain.
+Use the [repository deployment guide](../DEPLOY.md#hosted-deployment) for the frontend build, server-side functions, API origin and publication checks.

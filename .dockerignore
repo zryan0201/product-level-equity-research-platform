@@ -38,3 +38,10 @@ frontend/
 pipelines/
 prototypes/
 docs/
+
+# Local installs, test results and private configuration are never image inputs.
+.venv/
+venv/
+**/.env
+**/.env.*
+.github/
