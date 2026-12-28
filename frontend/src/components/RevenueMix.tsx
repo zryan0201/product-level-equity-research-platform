@@ -200,7 +200,7 @@ function SegmentRow({
           {/* comparable companies for this segment */}
           <div className="text-[11px] uppercase tracking-wider text-faint mb-2 flex items-center gap-2">
             Segment comparable candidates
-            <span className="normal-case text-faint/70">· keyword association, not verified product equivalence</span>
+            <span className="normal-case text-faint/70">· shared keywords only, not evidence of equivalence</span>
           </div>
           {segMatches.length === 0 ? (
             <div className="text-sm text-faint">No product-level matches mapped for this segment.</div>

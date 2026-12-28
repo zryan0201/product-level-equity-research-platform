@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Check, CircleHelp, Download, ExternalLink, FileText, GitCompareArrows,
   History, Layers3, RefreshCw, Search, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { api, ApiError } from "../api/client";
@@ -11,6 +11,7 @@ import { buildAnchors, buildOfferings, humanize, money, observedValue,
 import "./research.css";
 import ComparisonLibrary from "../components/ComparisonLibrary";
 import RevenueScenarios from "../components/RevenueScenarios";
+import { RecentFilings } from "../components/MarketFeed";
 import { QuarterlyFilingCard, useQuarterlyFiling } from "../components/QuarterlyFilingCard";
 import LocalEvidenceAssistant from "../components/LocalEvidenceAssistant";
 import ResearchAgent from "../components/ResearchAgent";
@@ -83,6 +84,12 @@ export default function ResearchPage() {
 function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; retry:()=>void }) {
   const [params,setParams] = useSearchParams();
   const quarter = useQuarterlyFiling(ticker);
+  const {hash} = useLocation();
+  useEffect(()=>{
+    if (hash!=="#comparison") return;
+    const frame = requestAnimationFrame(()=>document.getElementById("research-tab-compare")?.scrollIntoView({block:"start"}));
+    return ()=>cancelAnimationFrame(frame);
+  },[hash,ticker]);
   const offerings = useMemo(()=>buildOfferings(bundle.profile,bundle.info),[bundle]);
   const selected = params.get("offering");
   const companyScope = !selected && params.get("scope")==="company";
@@ -112,12 +119,13 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
   }
   const peers = offering?.peers ?? [];
   const inferred = peers.filter(p=>p.status==="inferred").length;
-  const libraryView = params.get("comparison")==="library" || !offering;
+  const libraryView = params.get("comparison")==="library" || !offering ||
+    (hash==="#comparison" && peers.length===0);
   const peer = params.has("peer") ? peers.find(p=>p.id === params.get("peer")) : peers[0];
   const captions = {
     compare: inferred ? `${inferred} analyst inference${inferred > 1 ? "s" : ""}` :
-      peers.length ? "Unverified links" : "No verified peers",
-    revenue: named.length ? "Scoped references" : "Not verified",
+      peers.length ? "Candidate links" : "No supported pair",
+    revenue: named.length ? "Scoped references" : "No linked disclosure",
     evidence: offering ? (reviewed ? "Reviewed profile" : "Machine match") : "Needs evidence",
     scenario: "Test assumptions",
   };
@@ -158,6 +166,7 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
       <Link className="research-source" to={`/research/${ticker}`}> Reset selection</Link>
     </div>}
     <QuarterlyFilingCard state={quarter}/>
+    <RecentFilings ticker={ticker}/>
     {bundle.unavailable.length > 0 && <div className="research-warning" role="status">Temporarily unavailable: {bundle.unavailable.join(", ")}. This is not evidence of zero revenue or no products. <button className="research-icon" aria-label="Retry research sources" title="Retry sources" onClick={retry}><RefreshCw size={16}/></button></div>}
     <div className="research-snapshot"><ShieldCheck size={15}/><span>{reviewed ? "Selected editorial profile" : "Machine-checked partial catalog"} · Snapshot {snapshot ?? "not recorded"}</span><span>Not a live market feed</span></div>
     <div className="research-layout">
@@ -214,7 +223,7 @@ function Comparison({ offering, selected, onSelect }: {
 }) {
   const peer = offering?.peers.find(p=>p.id===selected);
   return <div className="research-band">
-    <h3 className="sr-only">Offering-to-offering comparison</h3>
+    <h3 className="mb-3 font-semibold">Offering-to-offering comparison</h3>
     {peer ? <>
       {offering!.peers.length > 1 && <label className="research-select-label">Comparison <select aria-label="Comparison offering" value={selected} onChange={e=>onSelect(e.target.value)}>{offering!.peers.map(p=><option key={p.id} value={p.id}>{p.company} · {p.name}{p.status === "ecosystem" ? " (ecosystem)" : ""}</option>)}</select></label>}
       <div className="research-comparison-head"><div><small>Selected function / component</small><h4>{peer.anchor}</h4><p>{offering!.name}</p></div><GitCompareArrows size={22}/><div><small>{peer.company}</small><h4>{peer.name}</h4>{peer.ticker ? <Link className="research-source" to={`/research/${encodeURIComponent(peer.ticker)}`}>Research {peer.ticker}<ArrowUpRight size={14}/></Link> : <p className="research-muted">No public ticker assigned in this profile</p>}</div></div>
@@ -242,7 +251,7 @@ function RevenueBoundaries({ anchors, offering }: { anchors:RevenueAnchor[]; off
   const period=periods.includes(selectedPeriod) ? selectedPeriod : periods[0];
   const shown=dimensionRows.filter(a=>`${a.observation.period_end}|${a.observation.period_type}`===period);
   return <div className="research-band"><h3>What the numbers actually cover</h3>
-    <div className="research-financial-states"><div><span>Named-scope disclosures</span><strong>{anchors.some(a=>a.relation==="named_reference") ? "Available at stated scope" : "Not verified"}</strong></div><div><span>Product allocation</span><strong>Not performed</strong></div><div><span>Model product forecast</span><strong>Not released</strong></div></div>
+    <div className="research-financial-states"><div><span>Named-scope disclosures</span><strong>{anchors.some(a=>a.relation==="named_reference") ? "Available at stated scope" : "No linked disclosure"}</strong></div><div><span>Product allocation</span><strong>Not performed</strong></div><div><span>Model product forecast</span><strong>Not released</strong></div></div>
     <div className="research-controls"><div className="research-segmented" aria-label="Revenue evidence basis">{[["named_reference","Named references"],["reporting_context","Broader context"]].map(([key,name])=><button key={key} aria-pressed={basis===key} onClick={()=>{setBasis(key);setPeriod("");setDimension("all");}}>{name}</button>)}</div>
       {periods.length>0 && <label className="research-select-label">Period<select aria-label="Research revenue period" value={period} onChange={e=>setPeriod(e.target.value)}>{periods.map(p=><option key={p} value={p}>{p.replace("|"," · ")}</option>)}</select></label>}</div>
     {dimensions.length>1 && <label className="research-select-label">Reporting dimension<select aria-label="Revenue reporting dimension" value={selectedDimension} onChange={e=>{setDimension(e.target.value);setPeriod("");}}><option value="all">All disclosed dimensions (not additive)</option>{dimensions.map(d=><option key={d} value={d}>{humanize(d)}</option>)}</select></label>}

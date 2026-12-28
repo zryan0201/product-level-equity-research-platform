@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Routes, Route, Link, NavLink, useLocation } from "react-router-dom";
 import CommandPalette from "./components/CommandPalette";
 import HomePage from "./pages/HomePage";
+import { ListingPage } from "./components/MarketFeed";
 import LoadingHint from "./components/LoadingHint";
 import { ChartNoAxesCombined, Building2, Compass, Search } from "lucide-react";
 
@@ -70,6 +71,7 @@ export default function App() {
           <Suspense fallback={<div className="py-16" role="status"><LoadingHint label="Opening workspace…" /></div>}>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/listing/:ticker" element={<ListingPage />} />
             <Route path="/company/:ticker" element={<CompanyPage />} />
             <Route path="/revenue-coverage" element={<RevenueCoveragePage />} />
             <Route path="/company-information" element={<CompanyInformationCoveragePage />} />

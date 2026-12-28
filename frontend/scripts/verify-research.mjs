@@ -112,7 +112,7 @@ try {
     assert(await page.getByText("Identity-backed candidate only",{exact:true}).isVisible());
     const empty=coverage.companies.find(c=>!c.named_offerings&&!c.selected_editorial_profile_available);assert(empty);
     await open(empty.ticker);assert.equal(await heading().textContent(),"Offering evidence not established");
-    await tab("Revenue boundaries");assert((await page.locator("#research-panel").textContent()).includes("Not verified"));
+    await tab("Revenue boundaries");assert((await page.locator("#research-panel").textContent()).includes("No linked disclosure"));
   });
   await check("Partial API outage is explicit and preserves available evidence",async()=>{
     await page.route("**/companies/PLTR/information",route=>route.fulfill({status:503,contentType:"application/json",body:'{"detail":"test outage"}'}));

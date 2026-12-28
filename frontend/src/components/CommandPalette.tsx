@@ -3,7 +3,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, Building2, Layers3, Search, Workflow, X } from "lucide-react";
 import { agentPath } from "./AgentLink";
 import { api } from "../api/client";
-import type { SearchResult } from "../api/types";
+import { mergeListings, type SearchHit as SearchResult } from "../lib/market";
+import { useMarket } from "./MarketFeed";
 
 type SearchOutcome = { results: SearchResult[]; failed: boolean };
 
@@ -31,6 +32,7 @@ export default function CommandPalette({ onClose }: { onClose: () => void }) {
 
 export function ProductSearch({onClose}: {onClose?: () => void}) {
   const inline = !onClose;
+  const {market} = useMarket();
   const id = useId();
   const navigate = useNavigate();
   const research = useLocation().pathname.startsWith("/research/");
@@ -49,6 +51,7 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
   const show = !inline || (focused && !!query);
 
   function target(r: SearchResult) {
+    if (r.listing) return "Filings";
     if (agentMode) return r.kind === "company" ? "Company" : r.offering_id ? "Product" : "Company only";
     if (r.kind === "company") return research ? "Research" : "Company";
     return r.offering_id ? "Product" : "Catalog";
@@ -57,7 +60,8 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
   function pick(r: SearchResult, agent = agentMode) {
     const ticker = encodeURIComponent(r.ticker);
     onClose?.();
-    if (agent) {
+    if (r.listing) navigate(`/listing/${ticker}`);
+    else if (agent) {
       const product = r.kind === "product";
       navigate(agentPath(r.ticker,product ? r.offering_id : undefined), {
         state:{openAgent:true,catalogMatch:product && !r.offering_id ? r.name : undefined},
@@ -82,9 +86,12 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
     if (!query) return;
     const controller = new AbortController();
     const timer = window.setTimeout(() => {
-      api.search(query, { limit: 12 }, controller.signal)
-        .then((r) => {
+      const local = mergeListings(market,query,[]);
+      const exactListing = local[0]?.ticker===query.toUpperCase() && !Object.prototype.hasOwnProperty.call(market?.core ?? {},local[0].ticker);
+      const search = exactListing ? Promise.resolve({results:[]}) : api.search(query, { limit: 12 }, controller.signal);
+      search.then((response) => {
           if (controller.signal.aborted) return;
+          const r = {results:mergeListings(market,query,response.results)};
           const submitted = pendingSubmit.current;
           pendingSubmit.current = null;
           if (submitted?.query === query && r.results.length) {
@@ -99,15 +106,16 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
         })
         .catch(() => {
           if (controller.signal.aborted) return;
+          if (pendingSubmit.current?.query===query && local.length) pick(local[0]);
           pendingSubmit.current = null;
-          setOutcome({ results: [], failed: true });
+          setOutcome({ results: local, failed: true });
         });
     }, 160);
     return () => {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [query, attempt]);
+  }, [query, attempt, market]);
 
   function updateQuery(value: string) {
     if (!value.trim()) setAgentMode(false);
@@ -168,7 +176,7 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
       </button>}
     </div>
     {show && <div className="search-results break-words">
-        {results.length>0 && <div className="search-mode" role="group" aria-label="Open search matches with">
+        {results.some(r=>!r.listing) && <div className="search-mode" role="group" aria-label="Open search matches with">
           <button type="button" aria-pressed={!agentMode} onMouseDown={e=>e.preventDefault()}
             onClick={()=>{setAgentMode(false);inputRef.current?.focus();}}>Open result</button>
           <button type="button" aria-pressed={agentMode} onMouseDown={e=>e.preventDefault()}
@@ -186,7 +194,7 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
           </div>}
           {loading && <p role="status" className="px-4 py-5 text-sm text-dim">Searching the snapshot…</p>}
           {outcome?.failed && <div role="alert" className="flex flex-wrap items-center justify-between gap-3 px-4 py-5 text-sm text-dim">
-            <span>Search is temporarily unavailable. No results were evaluated.</span>
+            <span>{results.length ? "Research catalog unavailable. Showing SEC listings only." : "Search is temporarily unavailable. No results were evaluated."}</span>
             <button type="button" className="chip hover:text-ink" onClick={retry}>Retry search</button>
           </div>}
           {query && outcome && !outcome.failed && !results.length && (
@@ -208,7 +216,7 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium">{r.name}</span>
                   <span className="block truncate text-xs text-dim">
-                    {r.kind === "company" ? "Company" : `${r.company_name} · ${prettyClass(r.name_class)}`} {r.subsector_label && `· ${r.subsector_label}`}
+                    {r.listing ? "SEC listing" : r.kind === "company" ? "Company" : `${r.company_name} · ${prettyClass(r.name_class)}`} {r.subsector_label && `· ${r.subsector_label}`}
                   </span>
                 </span>
                 <span className="text-right font-mono text-xs text-accent2">{r.ticker}<small className="block text-dim">{target(r)}</small></span>
@@ -220,7 +228,7 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
 
         <div className="hidden sm:flex justify-between gap-2 border-t border-edge px-4 py-3 text-xs text-faint">
           <span>↑ ↓ Navigate &nbsp; Enter Open &nbsp; Esc {inline ? "Clear" : "Close"}</span>
-          {results[selected] && <span>{agentMode ? "Open research agent →" : target(results[selected]) === "Catalog" ? "Catalog only · opens company" : `Open ${target(results[selected]).toLowerCase()} →`}</span>}
+          {results[selected] && <span>{results[selected].listing ? "Open SEC filings →" : agentMode ? "Open research agent →" : target(results[selected]) === "Catalog" ? "Catalog only · opens company" : `Open ${target(results[selected]).toLowerCase()} →`}</span>}
         </div>
     </div>}
   </div>;

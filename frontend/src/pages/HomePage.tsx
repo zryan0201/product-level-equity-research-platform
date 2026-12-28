@@ -7,6 +7,7 @@ import type { QuarterlyCoverage } from "../api/quarterly-filings";
 import LoadingHint from "../components/LoadingHint";
 import ResearchLayers from "../components/ResearchLayers";
 import { ProductSearch } from "../components/CommandPalette";
+import { MarketStatus } from "../components/MarketFeed";
 import { pct, pctColor } from "../lib/format";
 import "./home.css";
 
@@ -96,6 +97,11 @@ export default function HomePage() {
           <h1 id="research-entry-title">Start with what<br/> companies <em>build.</em></h1>
           <p className="research-entry-copy">Compare products, unpack revenue, and trace each claim back to its source.</p>
           <ProductSearch/>
+          <Link className="compare-start" to="/research/PLTR?view=compare&offering=PLTR%3Aaip#comparison">
+            <GitCompareArrows size={18}/><strong>Compare products</strong>
+            <span>PLTR · AIP vs. Microsoft Foundry</span><ArrowUpRight size={16}/>
+          </Link>
+          <MarketStatus/>
           <p className="research-entry-status"><Database size={14}/>{release
             ? <span><strong>{release.quarter.replace("Q", " Q")} SEC snapshot</strong> · {release.counts.verified ?? 0}/{release.companies} with quarterly revenue · No live prices</span>
             : "Technology snapshot · No live prices"}</p>

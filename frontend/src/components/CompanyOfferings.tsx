@@ -5,7 +5,7 @@ import type { OfferingProfile, OfferingRevenue } from "../api/types";
 import "./company-offerings.css";
 import RevenueHierarchy from "./RevenueHierarchy";
 
-const money = (n: number | null) => n == null ? "Not verified" : "$" + (n / 1e6).toLocaleString("en-US", {maximumFractionDigits: 3}) + "M";
+const money = (n: number | null) => n == null ? "Unavailable" : "$" + (n / 1e6).toLocaleString("en-US", {maximumFractionDigits: 3}) + "M";
 const percent = (n: number | null, unit = "%") => n == null ? "Unavailable" : n.toFixed(2) + unit;
 const human = (s: string) => s.replace(/_/g, " ");
 
@@ -59,7 +59,7 @@ export default function CompanyOfferings({data, reportingPeriod, onPeriodChange}
           <td>{r.value_qualifier === "reported_rounded" ? "~ " : ""}{money(r.revenue_amount)}</td><td>{percent(r.share_of_company_percent)}</td><td>{percent(r.yoy_percent)}</td><td>{r.period_type === "FY" ? "Not applicable" : percent(r.qoq_percent)}</td><td>{percent(r.yoy_growth_contribution_pp, " pp")}</td>
           <td><button className="offering-icon" aria-label={`Inspect ${r.name} revenue evidence`} title="Inspect revenue evidence" onClick={() => setEvidence(r)}><FileCheck2 size={18}/></button></td></tr>)}
       </tbody></table></div>}
-      {!rows.length && !(dimension === "hierarchy" && tree) && <p className="offering-muted">This dimension is not verified for the selected period.</p>}
+      {!rows.length && !(dimension === "hierarchy" && tree) && <p className="offering-muted">No linked breakdown for this reporting period.</p>}
       <p className="offering-warning">Reporting scopes may overlap. Do not add across dimensions or assign broad revenue to named offerings. Missing quarters are not filled.</p>
       {evidence && <aside className="offering-evidence"><strong>{evidence.name} · {evidence.period_start} to {evidence.period_end}</strong>
         <p>{human(evidence.method)} · Filed {evidence.source_filed_date}</p>

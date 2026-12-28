@@ -31,7 +31,7 @@ function evidenceItems(offering: ResearchOffering | undefined, anchors: RevenueA
       view: "evidence", links: linksOf(offering.sources),
     });
     for (const peer of offering.peers) {
-      const classification = { inferred: "Analyst inference, not validated substitution", candidate: "Identity-only candidate, unverified overlap",
+      const classification = { inferred: "Analyst inference, not validated substitution", candidate: "Identity-only candidate, overlap needs review",
         ecosystem: "Ecosystem relationship, not a competitor claim" }[peer.status];
       items.push({ id: peer.id, topic: "comparison", title: `${peer.name} / ${peer.company}`,
         text: `${classification}. ${peer.overlap} ${peer.difference}`, keywords: `${peer.ticker ?? ""} ${peer.anchor}`,

@@ -5,6 +5,8 @@ import type { QuarterlyFact, QuarterlyUpdate } from "../api/quarterly-filings";
 import { safeSourceUrl } from "../lib/research";
 import { validRelease } from "../lib/disclosureChecks";
 import "./quarterly-filing.css";
+import { useMarket } from "./MarketFeed";
+import { rollingQuarter } from "../lib/market";
 
 type FilingState = { status: "loading" | "unavailable" } | { status: "ready"; update: QuarterlyUpdate };
 
@@ -20,7 +22,14 @@ export function useQuarterlyFiling(ticker: string): FilingState {
     });
     return () => controller.abort();
   }, [ticker]);
-  return result?.ticker === ticker ? result.state : { status: "loading" };
+  const latest = rollingQuarter(useMarket().market,ticker);
+  const state = result?.ticker === ticker ? result.state : undefined;
+  const base = state?.status==="ready" ? state.update : undefined;
+  if (latest && (!base || (latest.as_of>=base.as_of && (!base.fact ||
+      latest.fact.end>base.fact.end || (latest.fact.end===base.fact.end && latest.fact.filed>base.fact.filed))))) {
+    return {status:"ready",update:latest};
+  }
+  return state ?? {status:"loading"};
 }
 
 export function reportedAmount(fact: QuarterlyFact) {

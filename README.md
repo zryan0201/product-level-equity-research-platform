@@ -2,13 +2,28 @@
 
 **A capstone that turns SEC filings and product documentation into an auditable map of what public companies sell, how their products compete, and what revenue they actually disclose.**
 
+[Open ProductIntel](https://product-intel-297.netlify.app) · [Compare products](https://product-intel-297.netlify.app/research/PLTR?view=compare&offering=PLTR%3Aaip#comparison) · [SEC refresh status](https://github.com/zryan0201/product-level-equity-research-platform/actions/workflows/market.yml)
+
 [2-page portfolio brief (PDF)](docs/product-intel-portfolio-brief.pdf) · [Engineering case study](docs/engineering-case-study.md) · [Research agent demo](#run-a-research-agent) · [Run locally](#run-it) · [Release checks](https://github.com/zryan0201/product-level-equity-research-platform/actions/workflows/verify.yml)
 
-| Company universe | 2026 Q3 filing coverage | Browser verification |
+| Reviewed research universe | Frozen 2026 Q3 filing coverage | Browser verification |
 | :--- | :--- | :--- |
 | **768** Technology issuers searchable | **517 / 768** with reported consolidated company revenue | **3,072** research views rendered across all 768 issuers |
 
 *Search coverage, filing coverage, and rendering coverage measure different things. None is a measure of matching accuracy. See the [validation record](docs/verification/q3-2026.json).*
+
+## What Updates Automatically
+
+- **Website:** the [release workflow](.github/workflows/verify.yml) tests every push to `main`. Only a passing commit that is still the tip of `main` can advance `netlify-production` and request a Netlify build. The API is hosted separately. A successful hook request is not confirmation that the build went live.
+- **SEC directory and filings:** [daily refresh](.github/workflows/market.yml) at 08:27 UTC, also available under Actions → Refresh SEC market data → Run workflow. [The importer](etl/refresh_market.py) reads the [SEC ticker/exchange directory](https://www.sec.gov/files/company_tickers_exchange.json) and the current and previous quarterly EDGAR indexes. It publishes [market.json](https://github.com/zryan0201/product-level-equity-research-platform/tree/sec-feed) separately from the app. The hosted UI checks on load and hourly while open. Look at **filings through** for the index date and **checked** for the refresh date. This is not real time.
+- **Search:** try `HOOD` for [filings only](https://product-intel-297.netlify.app/listing/HOOD), `CIEN` for [company research](https://product-intel-297.netlify.app/company/CIEN), and `PLTR` for a [product comparison](https://product-intel-297.netlify.app/research/PLTR?view=compare&offering=PLTR%3Aaip#comparison). The directory covers selected US exchanges, not OTC. Symbols can be share classes or other securities; first seen does not imply an IPO. The eight most recent selected filings link to EDGAR, with a link to the issuer's full history.
+- **Financial evidence:** a new periodic filing can trigger a Company Facts refresh for an existing research issuer with matching ticker and CIK. Only eligible newer quarterly company amounts replace the displayed baseline. A 10-K link does not imply a standalone Q4 number. New filings do not automatically establish product revenue or prove a competitor relationship. The 768-issuer product research catalog, historical charts and replay metrics remain versioned separately.
+
+### Operations
+
+The project uses two Actions secrets: `SEC_USER_AGENT` (project name plus monitored email, sent only to SEC by the refresh job) and `NETLIFY_BUILD_HOOK` (for the production branch). Never use a `VITE_` variable for either. Failed refreshes leave the published branch unchanged. Check the Actions logs for failures; run the workflow manually after resolving them. If scheduled workflows are disabled by GitHub, re-enable them in Actions.
+
+For a local refresh, supply `SEC_USER_AGENT` via your environment and run `python -m etl.refresh_market /tmp/market.json` from the root. Development mode uses the frozen API snapshot unless `VITE_SEC_FEED_URL` is set to a public feed URL. Production defaults to the project's public data branch. For a fork, seed your own `sec-feed` branch with the generated file and override that public URL.
 
 ## A 60-Second Walkthrough
 
@@ -134,4 +149,4 @@ The [catalog replay](frontend/scripts/verify-agent-coverage.mjs) runs against th
 | 28 peer leads followed; 26 catalog names matched | These are leads for review, not 26 verified substitutes. |
 | 2,177 tool calls across the product briefs | Down from 3,203 on the same local replay after skipping unnecessary library reads. This counts logical calls, not network traffic or elapsed time. |
 
-The [older hosted preview](https://product-intel-297.netlify.app) is not the release shown above. Use the screenshots or a local run to review the latest UI. This is a research tool, not a real-time market feed or investment recommendation.
+[Open the live research workspace](https://product-intel-297.netlify.app/research/PLTR). This is a research tool, not a real-time market feed or investment recommendation.

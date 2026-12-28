@@ -47,7 +47,7 @@ export default function FilingHighlights({ticker, reportingPeriod, onPeriodChang
           <div><h3>{h.label}</h3><span className="offering-muted">{human(h.scope_kind)} · {human(h.basis)}</span>
             {!h.is_global_product_total && h.sales_scope === "regional_or_customer_subset" && <p className="offering-warning">Limited scope: {human(h.geography)}; {human(h.customer_scope)}. Not a global product total.</p>}
           </div><div className="highlight-value"><strong>{["reported_rounded", "approximately_reported"].includes(h.value_qualifier) ? "~ " : ""}{amount(h)}</strong>
-            <span className="offering-muted">{h.yoy_percent == null ? "YoY not verified" : `${h.yoy_percent >= 0 ? "+" : ""}${h.yoy_percent.toFixed(2)}% YoY`}</span></div>
+            <span className="offering-muted">{h.yoy_percent == null ? "YoY unavailable" : `${h.yoy_percent >= 0 ? "+" : ""}${h.yoy_percent.toFixed(2)}% YoY`}</span></div>
           <button className="offering-icon" title="Inspect filing highlight evidence" aria-label={`Inspect ${h.label} highlight evidence`} onClick={() => setSelected(h)}><FileCheck2 size={18}/></button>
         </article>)}</div>
         {entries.length > 6 && <button className="highlight-more" aria-expanded={all} onClick={() => setAll(v => !v)}>{all ? <ChevronUp size={16}/> : <ChevronDown size={16}/>} {all ? "Show fewer" : `All ${entries.length} reported scopes`}</button>}

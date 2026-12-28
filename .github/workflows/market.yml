@@ -1,0 +1,42 @@
+name: Refresh SEC market data
+on:
+  schedule:
+    - cron: "27 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    concurrency: sec-feed
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: python -m unittest discover -s tests -p test_market.py -v
+      - uses: actions/checkout@v6
+        with:
+          ref: sec-feed
+          path: published
+      - name: Check exchange directory, EDGAR indexes and quarterly disclosures
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m etl.refresh_market published/market.json
+      - name: Publish only a complete feed
+        working-directory: published
+        run: |
+          set -euo pipefail
+          git add -- market.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Refresh SEC listings and filing coverage"
+          git push origin HEAD:refs/heads/sec-feed

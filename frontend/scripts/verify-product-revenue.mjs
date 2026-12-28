@@ -83,7 +83,7 @@ try {
     await screenshot("desktop-h20-scope",true);
     await evidence().getByRole("tab",{name:"Products",exact:true}).click();
     assert(await evidence().locator(".revenue-product-row").count() > 0);
-    assert((await evidence().textContent()).includes("Product revenue not verified"));
+    assert((await evidence().textContent()).includes("No direct revenue link"));
     await screenshot("desktop-products",true);
     assert(!(await page.locator("body").textContent()).includes("allocated estimate"));
     assert(!(await page.locator("body").textContent()).includes("Seasonal-naive projection"));

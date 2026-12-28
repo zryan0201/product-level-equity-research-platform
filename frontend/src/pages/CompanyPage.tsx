@@ -18,6 +18,7 @@ import ProductRevenue from "../components/ProductRevenue";
 import CompanyOfferings from "../components/CompanyOfferings";
 import FilingHighlights from "../components/FilingHighlights";
 import CompanyInformation from "../components/CompanyInformation";
+import { RecentFilings } from "../components/MarketFeed";
 import { CompanyQuarterlyFiling } from "../components/QuarterlyFilingCard";
 import { GitCompareArrows } from "lucide-react";
 import { CompanyAgentLink } from "../components/AgentLink";
@@ -141,11 +142,12 @@ export default function CompanyPage() {
 
       <div className="mx-auto max-w-[1100px] px-5 py-6 space-y-5">
         <div className="company-paths">
-          <Link to={`/research/${encodeURIComponent(t)}`}><GitCompareArrows size={17}/> Open product research</Link>
+          <Link to={`/research/${encodeURIComponent(t)}?view=compare#comparison`}><GitCompareArrows size={17}/> Compare products</Link>
+          <Link to={`/research/${encodeURIComponent(t)}`}>Open product research</Link>
           <CompanyAgentLink ticker={t} catalogMatch={typeof catalogMatch==="string" ? catalogMatch : undefined}/>
-          <Link to={`/research/${encodeURIComponent(t)}?view=compare&comparison=library`}>Comparable library →</Link>
         </div>
         <CompanyQuarterlyFiling ticker={t}/>
+        <RecentFilings ticker={t}/>
         {offerings?.status === "available" ? <FilingHighlights key={`filings:${t}`} ticker={t} reportingPeriod={reportingPeriod} onPeriodChange={setReportingPeriod}/> :
           <details className="text-sm text-dim"><summary className="cursor-pointer">Existing revenue-dataset highlights</summary><FilingHighlights key={`filings:${t}`} ticker={t}/></details>}
         {offerings?.status === "available" && <CompanyOfferings key={`offerings:${t}`} data={offerings} reportingPeriod={reportingPeriod} onPeriodChange={setReportingPeriod}/>}

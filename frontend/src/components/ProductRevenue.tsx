@@ -14,7 +14,7 @@ export function revenueValue(row: RevenueObservation) {
   if (row.estimated_revenue_low != null && row.estimated_revenue_high != null)
     return `${dollars(row.estimated_revenue_low)} to ${dollars(row.estimated_revenue_high)}`;
   const value = row.revenue_amount ?? row.lower_bound;
-  if (value == null) return "Not verified";
+  if (value == null) return "Unavailable";
   const amount = dollars(value);
   if (row.lower_bound != null) return (row.value_qualifier === "at_least" ? ">= " : "> ") + amount;
   return row.value_qualifier === "approximately_reported" || row.value_qualifier === "reported_rounded" ? "~ " + amount : amount;
@@ -97,7 +97,7 @@ export default function ProductRevenue({ ticker, matches }: { ticker: string; ma
         : products.map(p => <article key={p.product_id} className="revenue-product-row">
           <div className="revenue-item-heading"><h3>{p.name}</h3><span className="revenue-badge">{human(p.entity_type)}</span></div>
           <p>{p.description || "A source-verified identity is available; its product description needs further evidence."}</p>
-          <div className="revenue-product-footer"><span className={p.same_scope_ids.length ? "revenue-good" : "revenue-muted"}>{p.same_scope_ids.length ? "Same-name reporting scope available" : "Product revenue not verified"}</span>
+          <div className="revenue-product-footer"><span className={p.same_scope_ids.length ? "revenue-good" : "revenue-muted"}>{p.same_scope_ids.length ? "Same-name reporting scope available" : "No direct revenue link"}</span>
           {p.source_url && <a href={p.source_url} target="_blank" rel="noreferrer">Product source <ExternalLink size={14}/></a>}
           {p.same_scope_ids.length > 0 && <button className="revenue-text-link" onClick={() => {
             const target = data.named_scopes.find(s => s.scope_id === p.same_scope_ids[0]);
