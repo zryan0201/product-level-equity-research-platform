@@ -28,6 +28,7 @@ try {
   await node.locator("summary").click();
   assert.match(await node.innerText(),/3nm silicon/);
   assert.match(await node.innerText(),/5nm coherent/);
+  await item.screenshot({path:join(output,"product-citations.png")});
   await node.locator("summary").click();
   await studio.scrollIntoViewIfNeeded();
   await p.setViewportSize({width:1360,height:1550});

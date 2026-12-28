@@ -9,7 +9,7 @@ export default async function handler(request) {
   const ticker=params.get("ticker"),topic=params.get("topic") || "";
   const error=(reason,status)=>Response.json({reason},{status,headers:{"Cache-Control":"no-store"}});
   if (request.method!=="GET") return error("method",405);
-  if (!ticker || !/^[A-Z][A-Z0-9.-]{0,11}$/.test(ticker) ||
+  if (!ticker || !/^[A-Z0-9][A-Z0-9.-]{0,14}$/.test(ticker) ||
     (topic && (!/^[a-z0-9][a-z0-9 -]{3,54}$/.test(topic) || topic.trim()!==topic))) return error("query",400);
   if (!process.env.SEC_USER_AGENT?.includes("@")) return error("configuration",503);
   try {

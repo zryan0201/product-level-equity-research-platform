@@ -1,0 +1,88 @@
+{
+  "tested_at": "2026-12-28T07:29:55.823Z",
+  "source": "Local browser replay and automated checks, not a benchmark of competitor accuracy",
+  "catalog": {
+    "tested_at": "2026-12-28T07:29:55.823Z",
+    "canonical_companies": 768,
+    "companies_tested": 768,
+    "companies_passed": 768,
+    "api_checks": 3840,
+    "view_checks": 3072,
+    "with_named_offerings": 162,
+    "with_editorial_profiles": 4,
+    "with_reporting_context": 715,
+    "with_named_revenue_references": 6,
+    "with_eligible_sensitivity_baselines": 715,
+    "with_inferred_comparisons": 4,
+    "with_candidate_comparisons": 7,
+    "protected_inputs_unchanged": true,
+    "with_legacy_company_peers": 701,
+    "with_legacy_product_matches": 630,
+    "legacy_company_records": 4481,
+    "legacy_product_records": 14235,
+    "comparison_groups": 16230,
+    "limitations": [
+      "Passing means route, API and view functionality, not exhaustive or equally deep evidence.",
+      "All four views rendered for every canonical company; detailed interactions are in verify-research.mjs.",
+      "Comparison candidates are not validated substitutes; sensitivity is not a fitted forecast."
+    ]
+  },
+  "agent": {
+    "company_briefs": 768,
+    "offering_briefs": 1056,
+    "issuers_with_offerings": 162,
+    "product_tool_reads": 2177
+  },
+  "directory": {
+    "as_of": "2026-12-28",
+    "exact_ticker_checks": 7589,
+    "identity_matches_to_catalog": 721,
+    "listing_routes": 6868,
+    "lookup_eligible_symbols": 7577,
+    "excluded_on_identity": 12,
+    "live_report_for_every_symbol_tested": false,
+    "product_identity_routes": 22,
+    "product_issuers": 14
+  },
+  "browser_tests": {
+    "filing_comparisons": [
+      [
+        "HOOD",
+        "IBKR"
+      ],
+      [
+        "WMT",
+        "COST"
+      ],
+      [
+        "PLTR",
+        "MSFT"
+      ]
+    ],
+    "product_searches": [
+      "MSFT/blobs",
+      "CRWD/falcon",
+      "NVDA/blackwell",
+      "MSFT/sentinel",
+      "CIEN/wavelogic",
+      "CIEN/blueplanet"
+    ],
+    "assertions": [
+      "Desktop and mobile widths",
+      "Exact-phrase refusal",
+      "Cited score components",
+      "Shortlist and export",
+      "Separate issuer and product scopes"
+    ]
+  },
+  "replay_from_frontend": [
+    "npm run test:research",
+    "npm run test:agent-coverage",
+    "npm run test:agent-ui",
+    "npm run test:universe",
+    "npm run test:listing-search",
+    "npm run test:filing-ui",
+    "npm run test:similarity",
+    "npm run test:web-products"
+  ]
+}

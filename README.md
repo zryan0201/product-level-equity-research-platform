@@ -12,11 +12,36 @@
 
 *Search coverage, filing coverage, and rendering coverage measure different things. None is a measure of matching accuracy. See the [validation record](docs/verification/q3-2026.json).*
 
+## Two Ways to Compare
+
+| Start here | What the percentage measures |
+| --- | --- |
+| [Ciena vs. Nokia](https://product-intel-297.netlify.app/research/CIEN?scope=company&view=compare&comparison=similarity&product=wavelogic#comparison) · **Find similar products** | A specific pair of products. Change the weights, expand the supporting passages, then decide which candidates belong on your shortlist. |
+| [Robinhood vs. Interactive Brokers](https://product-intel-297.netlify.app/listing/HOOD?agent=filings&against=IBKR) · **Compare disclosures** | Overlap in the two issuers' annual reports. It does not label the companies' products as substitutes. Try [Walmart vs. Costco](https://product-intel-297.netlify.app/listing/WMT?agent=filings&against=COST) or [Palantir vs. Microsoft](https://product-intel-297.netlify.app/research/PLTR?scope=company&agent=filings&against=MSFT) next. |
+
+![Ciena and Nokia product comparison with adjustable weights, score breakdown and source access](docs/screenshots/ProductIntel-similarity.png)
+
+*In this capture, the same evidence produces 58% with balanced weights and 48% when technical criteria take priority. [Open a citation](docs/screenshots/product-citations.png) · [Mobile view](docs/screenshots/ProductIntel-weighted.png) · [Filing comparison](docs/screenshots/filing-overlap.png). These are browser captures, not mockups or fixed benchmark scores.*
+
+### Coverage and limits
+
+[December 28, 2026 checks](docs/verification/search-coverage.json) separate three questions:
+
+- **Does search reach the right issuer?** All 7,589 symbols in the SEC feed passed the exact-symbol routing test. The snapshot has 721 matching directory entries; 6,868 other entries route to SEC listing pages. Twelve of those have unresolved or conflicting historical issuer IDs. Their current documents remain accessible, but automatic comparisons are blocked. Listings are not unique companies. This test did not download 7,589 annual reports.
+- **What works outside the snapshot?** Search a listed ticker and press **Shift + Enter** for the research agent. Use **Discover online** for leads, or **Compare filings** to enter a second ticker. A matching issuer ID, recent supported annual filing and usable passages are still required. The 7,577 eligible symbols are lookup candidates, not guaranteed scores.
+- **How deep is the evidence?** The 768-company snapshot includes 1,056 selectable offerings across 162 issuers. The live product search starts from [22 reviewed product identities across 14 issuers](frontend/src/lib/productSources.json), including companies outside the snapshot. Search for `Amazon S3` to try one. Neither figure measures match accuracy.
+
+### How filing overlap works
+
+The [filing comparison](frontend/src/lib/filingComparison.ts) checks the ticker and SEC issuer ID on each side. Optional product or business phrases filter passages locally; a missing phrase will not broaden the comparison to the entire company. The [extractor](frontend/src/lib/filingSignals.ts) selects up to eight business passages per issuer that add terms to the comparison. Activity, channel and customer tags are compared using intersection divided by union. Two supported dimensions, at least half of the chosen weight and a shared business activity are required. Different vocabulary, reporting dates and disclosure depth affect this screen. A missing score is not 0%.
+
+**Add to brief → Export brief** keeps separate fields for selected disclosure comparisons and selected product candidates. Both retain the review log, assumptions, source excerpts, filing dates and weights. A shortlist is a user decision.
+
 ## What Updates Automatically
 
 - **Website:** the [release workflow](.github/workflows/verify.yml) tests every push to `main`. Only a passing commit that is still the tip of `main` can advance `netlify-production` and request a Netlify build. The API is hosted separately. A successful hook request is not confirmation that the build went live.
 - **SEC directory and filings:** [daily refresh](.github/workflows/market.yml) at 08:27 UTC, also available under Actions → Refresh SEC market data → Run workflow. [The importer](etl/refresh_market.py) reads the [SEC ticker/exchange directory](https://www.sec.gov/files/company_tickers_exchange.json) and the current and previous quarterly EDGAR indexes. It publishes [market.json](https://github.com/zryan0201/product-level-equity-research-platform/tree/sec-feed) separately from the app. The hosted UI checks on load and hourly while open. Look at **filings through** for the index date and **checked** for the refresh date. This is not real time.
-- **Search:** try `HOOD` for [filings only](https://product-intel-297.netlify.app/listing/HOOD), `CIEN` for [company research](https://product-intel-297.netlify.app/company/CIEN), and `PLTR` for a [product comparison](https://product-intel-297.netlify.app/research/PLTR?view=compare&offering=PLTR%3Aaip#comparison). The directory covers selected US exchanges, not OTC. Symbols can be share classes or other securities; first seen does not imply an IPO. The eight most recent selected filings link to EDGAR, with a link to the issuer's full history.
+- **Search:** try `HOOD` for [SEC research](https://product-intel-297.netlify.app/listing/HOOD), `CIEN` for [company research](https://product-intel-297.netlify.app/company/CIEN), and `PLTR` for a [product comparison](https://product-intel-297.netlify.app/research/PLTR?view=compare&offering=PLTR%3Aaip#comparison). The directory covers selected US exchanges, not OTC. Symbols can be share classes or other securities; first seen does not imply an IPO. The eight most recent selected filings link to EDGAR, with a link to the issuer's full history.
 - **Financial evidence:** a new periodic filing can trigger a Company Facts refresh for an existing research issuer with matching ticker and CIK. Only eligible newer quarterly company amounts replace the displayed baseline. A 10-K link does not imply a standalone Q4 number. New filings do not automatically establish product revenue or prove a competitor relationship. The 768-issuer product research catalog, historical charts and replay metrics remain versioned separately.
 
 ### Operations
@@ -29,11 +54,11 @@ For a local refresh, supply `SEC_USER_AGENT` via your environment and run `pytho
 
 Start with the [actual research workspace](docs/screenshots/workspace-assistant.png). The Palantir example demonstrates the critical product decision: **keep the comparison, the disclosure, and the inference separate.**
 
-1. **Find a product.** Type `Blue Planet` and press Enter to open the exact Ciena product. Compare that with [WaveLogic](docs/screenshots/local-search.png): it has a catalog hit but no unique research profile, so the interface explains why it opens Ciena instead.
+1. **Find a product.** Type `Blue Planet` and press Enter to open the exact Ciena product. A broad [WaveLogic](docs/screenshots/local-search.png) match opens Ciena when no unique offering is mapped. With the live directory loaded, the exact name `WaveLogic 6 Extreme` opens the product comparison.
 2. **Inspect the comparison.** Open [Palantir AIP Chatbot Studio vs. Microsoft Foundry Agent Service](docs/screenshots/offering-comparison.png). The workspace identifies overlap in agent-building workflows, explains the differences, and does not claim the two products are proven substitutes.
 3. **Verify the financial boundary.** The [Q3 filing card and local assistant](docs/screenshots/workspace-assistant.png) link to Palantir's filing and label its revenue as company-wide, not AIP revenue. [Azure's scoped disclosure](docs/screenshots/revenue-boundary.png) shows how the same UI preserves a reported lower bound rather than treating it as an exact value.
 
-![ProductIntel search with product comparison, revenue and evidence examples](docs/screenshots/local-home.png)
+[Earlier search layout](docs/screenshots/local-home.png)
 
 *Actual browser captures: [mobile search](docs/screenshots/mobile-home.png) · [product comparison](docs/screenshots/offering-comparison.png) · [mobile workspace](docs/screenshots/mobile-research.png) · [local assistant](docs/screenshots/workspace-assistant.png) · [saved scenarios](docs/screenshots/revenue-scenarios.png).*
 
@@ -192,6 +217,17 @@ To replay the agent checks from `frontend`:
 npm run test:research        # Unit tests with snapshot fixtures
 npm run test:agent-coverage  # All issuers and selectable offerings, local API required
 npm run test:agent-ui        # Both servers and Chrome; desktop, mobile, stop, retry and export
+npm run test:universe        # All four views on every catalog route, local servers only
+npm run test:listing-search  # One public directory read, then offline routing checks
+~~~
+
+For live browser checks with Chrome, use the published site or a local instance with both the directory and server-only SEC contact configured. The site can receive the public test tickers; no login is needed. Availability and passages change over time. Set `VERIFY_OUT` to choose a screenshot folder.
+
+~~~sh
+export UI_BASE=https://product-intel-297.netlify.app
+npm run test:filing-ui
+npm run test:similarity
+npm run test:web-products
 ~~~
 
 ### Agent verification

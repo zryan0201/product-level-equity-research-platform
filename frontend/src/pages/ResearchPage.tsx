@@ -1,3 +1,4 @@
+import {briefFields,download} from "../lib/briefExport";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Check, CircleHelp, Download, ExternalLink, FileText, GitCompareArrows,
@@ -30,11 +31,6 @@ const views = [
   {id:"scenario",label:"Your scenario",Icon:SlidersHorizontal},
 ] as const;
 
-function download(value: unknown, filename: string) {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:"application/json"}));
-  const a = document.createElement("a"); a.href=url; a.download=filename; a.click();
-  setTimeout(() => URL.revokeObjectURL(url),1000);
-}
 function SourceLink({ source }: { source: ResearchSource }) {
   const href = safeSourceUrl(source.url);
   return href ? <a className="research-source" href={href} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={13}/></a> : <span className="research-muted">Source link unavailable</span>;
@@ -101,7 +97,7 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
   const offering = companyScope ? undefined : selected ? offerings.find(o=>o.id===selected) : offerings[0];
   const [approved,setApproved] = useState<Investigation | null>(null);
   const subjectId = offering?.id ?? null;
-  const sameProduct = !custom || (approved?.goal==="products" && approved.subject===webOptions.find(p=>p.id===webId)?.name);
+  const sameProduct = !custom || approved?.goal!=="products" || approved.subject===webOptions.find(p=>p.id===webId)?.name;
   const included = sameProduct && approved?.offeringId === subjectId && approved.ticker === ticker ? approved : null;
   useEffect(()=>setApproved(null),[subjectId]);
   const tab = views.some(v=>v.id===params.get("view")) ? params.get("view")! :
@@ -160,12 +156,7 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
   function exportBrief() {
     download({...researchBrief(ticker,offering,anchors,null),
       selection:{view:tab, comparison:custom ? webId : tab==="compare" && !libraryView ? peer?.id ?? null : null},
-      ...(included ? { agent_review: included } : {}),
-      ...(included?.criteria ? { selected_comparables: included.findings.flatMap(f=>
-        f.product && included.criteria!.shortlist.includes(f.product.ticker)
-          ? [{anchor:included.subject,product:f.label,ticker:f.product.ticker,cik:f.product.cik,
-              similarity_percent:f.similarity?.percent??null,coverage_percent:f.similarity?.coverage}]
-          : []) } : {}),
+      ...briefFields(included),
       ...(update ? { quarterly_company_update: update } : {})},`${ticker}-research-brief.json`);
   }
   return <>
@@ -200,7 +191,7 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
         <div className="research-offering-head"><p className="research-eyebrow">{offering ? humanize(offering.kind) : "COMPANY CONTEXT"}</p>
           <div className="agent-title-row">
             <h2>{companyScope ? "Company research" : offering?.name ?? "Offering evidence not established"}</h2>
-            {(!selected || offering) && <ResearchAgent key={subjectId ?? "company"}
+            {(!selected || offering) && <ResearchAgent key={[subjectId,params.get("agent"),params.get("against"),params.get("product")].join(":")}
               subject={{ticker,offering,anchors,update,unavailable:bundle.unavailable,
                 catalog:offering ? undefined : offerings}}
               included={included} onInclude={setApproved} onExport={exportBrief} onCompare={id=>openView("compare",id)}/>}
@@ -215,9 +206,12 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
         <div id="research-panel" role="tabpanel" aria-labelledby={`research-tab-${tab}`}>
           {tab==="compare" && <><div className="research-controls comparison-view-controls">
             <div className="library-switch" aria-label="Comparison views">
+              {(!selected || offering) && <Link className="research-source"
+                to={`/research/${ticker}?view=compare&agent=filings&${offering?"offering="+encodeURIComponent(offering.id):"scope=company"}#comparison`}>
+                <FileText size={14}/> Compare filings</Link>}
               {webOptions.length>0 && !custom && <Link className="research-source"
                 to={`/research/${ticker}?scope=company&view=compare&comparison=similarity&product=${webOptions.find(o=>o.name===offering?.name)?.id??webOptions[0].id}#comparison`}>
-                <SlidersHorizontal size={14}/> Define similarity</Link>}
+                <SlidersHorizontal size={14}/> {offering && !webOptions.some(o=>o.name===offering.name) ? "Other products · "+ticker : "Define similarity"}</Link>}
               {custom && <button onClick={()=>choose("comparison","library")}>Complete comparable library<ArrowUpRight size={14}/></button>}
               {libraryView && offering && <button onClick={()=>choose("comparison","offering")}>← Selected offering analysis</button>}
               {!libraryView && <button onClick={()=>choose("comparison","library")}>Complete comparable library<ArrowUpRight size={14}/></button>}

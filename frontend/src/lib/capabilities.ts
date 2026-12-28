@@ -15,6 +15,10 @@ export const capabilities = [
   "document management","digital media","video conferencing","project management","workflow automation",
   "payment processing","online brokerage","options trading","cryptocurrency trading","digital payments",
   "digital advertising","search advertising","e-commerce","cloud gaming","video streaming","mobile gaming",
+  "brokerage services","investment advisory","wealth management","asset management","margin lending",
+  "retail stores","membership warehouses","grocery delivery","pharmacy services","private label",
+  "health insurance","life insurance","medical equipment","diagnostic testing","food service",
+  "freight transportation","renewable energy","wind energy","natural gas","commercial banking",
   "autonomous driving","electric vehicles","energy storage","solar energy","medical devices","clinical trials",
 ];
 

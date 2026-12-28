@@ -9,8 +9,8 @@ import {databasePath, protectedSnapshotPaths} from "./backend-fixtures.mjs";
 
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || "playwright");
-const base=process.env.UI_BASE || "http://127.0.0.1:5175";
-const api=process.env.API_BASE || "http://127.0.0.1:8011";
+const base=process.env.UI_BASE || "http://127.0.0.1:5173";
+const api=process.env.API_BASE || "http://127.0.0.1:8000";
 const out=path.resolve(process.env.VERIFY_OUT || "verification/research-universe");fs.mkdirSync(out,{recursive:true});
 const compiled=ts.transpileModule(fs.readFileSync("src/lib/research.ts","utf8"),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2020}}).outputText;
 const {buildOfferings,buildAnchors,scenarioBlockReason,matchResearchCompanies}=await import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
@@ -64,6 +64,10 @@ async function worker() {
           }
           await page.getByRole("tabpanel").getByRole("heading",{name:title,exact:true}).waitFor();
           if(view==="compare") {
+            const filingLink=page.getByRole("tabpanel").getByRole("link",{name:"Compare filings",exact:true});
+            const url=new URL(await filingLink.getAttribute("href"),base);
+            assert.equal(url.pathname,"/research/"+encodeURIComponent(ticker));
+            assert.equal(url.searchParams.get("agent"),"filings");
             const response=await libraryResponse;assert(response.ok());const library=await response.json();
             assert.equal(library.ticker,ticker);record.api_checks++;
             Object.assign(record,{legacy_company_records:library.summary.legacy_company_records,

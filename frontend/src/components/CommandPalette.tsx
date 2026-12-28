@@ -51,7 +51,8 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
   const show = !inline || (focused && !!query);
 
   function target(r: SearchResult) {
-    if (r.listing) return "Filings";
+    if (r.webProductId) return "Compare";
+    if (r.listing) return agentMode ? "SEC agent" : "Filings";
     if (agentMode) return r.kind === "company" ? "Company" : r.offering_id ? "Product" : "Company only";
     if (r.kind === "company") return research ? "Research" : "Company";
     return r.offering_id ? "Product" : "Catalog";
@@ -60,7 +61,12 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
   function pick(r: SearchResult, agent = agentMode) {
     const ticker = encodeURIComponent(r.ticker);
     onClose?.();
-    if (r.listing) navigate(`/listing/${ticker}`);
+    if (r.webProductId) {
+      const product=encodeURIComponent(r.webProductId);
+      if(r.listing) navigate(`/listing/${ticker}?agent=products&product=${product}`);
+      else navigate(`/research/${ticker}?scope=company&product=${product}`+
+        (agent?"&agent=products":"&view=compare&comparison=similarity#comparison"));
+    } else if (r.listing) navigate(`/listing/${ticker}${agent?"?agent=online":""}`);
     else if (agent) {
       const product = r.kind === "product";
       navigate(agentPath(r.ticker,product ? r.offering_id : undefined), {
@@ -106,9 +112,10 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
         })
         .catch(() => {
           if (controller.signal.aborted) return;
-          if (pendingSubmit.current?.query===query && local.length) pick(local[0]);
+          const fallback=mergeListings(market,query,[],true);
+          if (pendingSubmit.current?.query===query && fallback.length) pick(fallback[0],pendingSubmit.current.agent);
           pendingSubmit.current = null;
-          setOutcome({ results: local, failed: true });
+          setOutcome({ results: fallback, failed: true });
         });
     }, 160);
     return () => {
@@ -216,7 +223,7 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium">{r.name}</span>
                   <span className="block truncate text-xs text-dim">
-                    {r.listing ? "SEC listing" : r.kind === "company" ? "Company" : `${r.company_name} · ${prettyClass(r.name_class)}`} {r.subsector_label && `· ${r.subsector_label}`}
+                    {r.webProductId ? r.company_name : r.listing ? "SEC listing" : r.kind === "company" ? "Company" : `${r.company_name} · ${prettyClass(r.name_class)}`} {r.subsector_label && `· ${r.subsector_label}`}
                   </span>
                 </span>
                 <span className="text-right font-mono text-xs text-accent2">{r.ticker}<small className="block text-dim">{target(r)}</small></span>
@@ -228,7 +235,7 @@ export function ProductSearch({onClose}: {onClose?: () => void}) {
 
         <div className="hidden sm:flex justify-between gap-2 border-t border-edge px-4 py-3 text-xs text-faint">
           <span>↑ ↓ Navigate &nbsp; Enter Open &nbsp; Esc {inline ? "Clear" : "Close"}</span>
-          {results[selected] && <span>{results[selected].listing ? "Open SEC filings →" : agentMode ? "Open research agent →" : target(results[selected]) === "Catalog" ? "Catalog only · opens company" : `Open ${target(results[selected]).toLowerCase()} →`}</span>}
+          {results[selected] && <span>{results[selected].webProductId ? "Compare product →" : agentMode ? "Open research agent →" : results[selected].listing ? "Open SEC filings →" : target(results[selected]) === "Catalog" ? "Catalog only · opens company" : `Open ${target(results[selected]).toLowerCase()} →`}</span>}
         </div>
     </div>}
   </div>;

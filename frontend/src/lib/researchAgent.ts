@@ -30,13 +30,15 @@ export type Finding = {
   label: string; text: string; kind: "record" | "inference" | "gap";
   sources: ResearchSource[]; peerId?: string; target?: {ticker:string; offeringId:string};
   similarity?: Similarity;
+  filingPair?: {anchor:string;anchorCik:number;ticker:string;cik:number;topic:string};
   product?: {anchor:string;anchorCik:number;ticker:string;cik:number;topic:string;via:"search"|"directory"|"inventory"|"filing"|"archive"|"reviewed";catalog:boolean};
   discovery?: {ticker:string; cik:number; scope:"named"|"reverse"|"prospective"|"overlap"; catalog:boolean; known:boolean};
 };
 export interface Investigation {
-  version: 1; goal: Goal | "online" | "products"; ticker: string; offeringId: string | null; subject: string;
+  version: 1; goal: Goal | "online" | "products" | "filings";
+  filingQuery?: import("./filingComparison.ts").FilingQuery; ticker: string; offeringId: string | null; subject: string;
   question?: string; summary?: string;
-  criteria?: Choices & {method:"documented-overlap-v1"};
+  criteria?: Choices & {method:"documented-overlap-v1" | "filing-overlap-v1"};
   completedAt: string; findings: Finding[]; trace: Step[]; followUps: string[];
   status: "review" | "partial"; requests: number;
 }

@@ -13,13 +13,16 @@ import { discoveryTools } from "../lib/discoveryTools";
 import { investigateProducts, originLabels, webSources } from "../lib/productResearch";
 import { FitCard, WeightControls } from "./ProductStudio";
 import { scoreReport, type Choices } from "../lib/similarity";
+import {compareFilings,validTicker,type FilingQuery} from "../lib/filingComparison";
+import {filingTopic} from "../lib/filingSignals";
 import { useMarket } from "./MarketFeed";
 import "./research-agent.css";
 
-const tasks = {...missions, online:{label:"Discover online",plan:"Search annual filings for competitors and shared capabilities."}, products:{label:"Web products",plan:"Compare official product pages."}};
-type Task = Goal | "online" | "products";
+const tasks = {...missions, filings:{label:"Compare filings",plan:"Compare two listed issuers using annual reports."}, online:{label:"Discover online",plan:"Search annual filings for competitors and shared capabilities."}, products:{label:"Web products",plan:"Compare official product pages."}};
+type Task = Goal | "online" | "products" | "filings";
 
 interface Props {
+  listingOnly?:boolean;
   subject: Subject;
   included: Investigation | null;
   onInclude: (run: Investigation | null) => void;
@@ -67,18 +70,26 @@ const filters = {all:"All",record:"Records",inference:"Inferences",gap:"Gaps"};
 const labels = {record:"Record",inference:"Inference",gap:"Gap"};
 type Filter = keyof typeof filters;
 
-export default function ResearchAgent({subject,included,onInclude,onCompare,onExport}:Props) {
+export default function ResearchAgent({listingOnly=false,subject,included,onInclude,onCompare,onExport}:Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const active = useRef<AbortController | null>(null);
   const {market}=useMarket();
   const location = useLocation();
   const params=new URLSearchParams(location.search);
-  const discoveryLink=params.get("agent")==="online" || params.get("agent")==="products";
-  const choices=webSources(subject.ticker);
+  const pairLink=params.get("agent")==="filings";
+  const discoveryLink=pairLink || params.get("agent")==="online" || params.get("agent")==="products";
+  const choices=webSources(subject.ticker).filter(p=>params.get("comparison")!=="similarity" ||
+    !params.get("product") || params.get("product")===p.id);
   const [productId,setProductId]=useState(params.get("product") ?? "");
   const product=subject.offering ? choices.find(item=>item.name===subject.offering?.name) :
     choices.find(item=>item.id===productId) ?? (!productId ? choices[0]:undefined);
-  const [goal,setGoal] = useState<Task>(params.get("agent")==="products" ? "products" : discoveryLink ? "online" : "brief");
+  const [goal,setGoal] = useState<Task>(pairLink?"filings":params.get("agent")==="products" && choices.length ? "products" : discoveryLink || listingOnly ? "online" : "brief");
+  const pair=goal==="filings";
+  const [query,setQuery]=useState<FilingQuery>({peer:params.get("against")?.toUpperCase()??"",
+    left:subject.offering?.name??"",right:""});
+  const invalidPair=pair && (!validTicker(query.peer) || query.peer===subject.ticker ||
+    [query.left,query.right].some(s=>s && !/[a-z0-9]{2}/i.test(s)));
+  const peer=query.peer ? market?.listings.find(l=>l.ticker===query.peer) : undefined;
   const web=goal==="products";
   const [question,setQuestion]=useState("");
   const online=goal==="online";
@@ -89,7 +100,7 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
   const [status,setStatus] = useState<"idle"|"working"|"cancelled"|"failed"|"done">("idle");
   const working = status === "working";
   const previous=reports[goal];
-  const result = working || (web && previous?.subject!==product?.name) || (online && previous?.question!==question.trim()) ? undefined : previous;
+  const result = working || (pair && previous?.filingQuery!==query) || (web && previous?.subject!==product?.name) || (online && previous?.question!==question.trim()) ? undefined : previous;
   const failedReads = result?.trace.filter(s=>s.state==="failed") ?? [];
   const visible = result?.findings.filter(f=>filter==="all" || f.kind===filter) ?? [];
   const {ticker,offering} = subject;
@@ -110,10 +121,14 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
     active.current = null;
     setStatus("cancelled");
   }
+  function changeQuery(next:FilingQuery) {
+    if(included?.goal==="filings") onInclude(null);
+    setQuery(next); setStatus("idle"); setFilter("all"); setSteps([]);
+  }
   function adjust(c:Choices) {
     if (!result?.criteria) return;
     if (included===result) onInclude(null);
-    setReports({...reports,products:scoreReport(result,c)});
+    setReports({...reports,[goal]:scoreReport(result,c)});
   }
   function changeGoal(next:Task) {
     setGoal(next);
@@ -122,7 +137,7 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
     setStatus(reports[next] ? "done" : "idle");
   }
   async function run() {
-    if (active.current || (web && !product)) return;
+    if (active.current || invalidPair || (web && !product)) return;
     const controller = new AbortController();
     active.current = controller;
     setStatus("working");
@@ -130,12 +145,14 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
     setSteps([]);
     try {
       const progress=(trace:Step[])=>{ if (!controller.signal.aborted) setSteps(trace); };
-      const report = goal==="products"
+      const report = pair ? await compareFilings(subject,query,discoveryTools(market),controller.signal,progress)
+        : goal==="products"
         ? await investigateProducts(subject,product!,controller.signal,progress)
         : online
         ? await investigateOnline(subject,question,discoveryTools(market),controller.signal,progress)
         : await investigate(subject,goal,api,controller.signal,progress);
       if (controller.signal.aborted) return;
+      if(included && included===previous && (pair || web)) onInclude(null);
       setReports(previous=>({...previous,[goal]:report}));
       setStatus("done");
     } catch {
@@ -172,24 +189,41 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
             </select>
           </label>}
           <div role="group" aria-label="Research goal" className="agent-goals">
-            {(Object.keys(tasks) as Task[]).map(key=>
+            {(Object.keys(tasks) as Task[]).filter(k=>!listingOnly || k==="online" || k==="filings" || (k==="products" && choices.length>0)).map(key=>
               <button key={key} type="button" disabled={working || (!offering && key==="peers")}
                 aria-pressed={key===goal} onClick={()=>{if (goal!==key) changeGoal(key);}}>{tasks[key].label}</button>)}
           </div>
+          {pair && <div className="discovery-form">
+            <label htmlFor="filing-peer">Compare {ticker} with</label>
+            <input id="filing-peer" value={query.peer} disabled={working} placeholder="Another listed ticker" autoCapitalize="characters"
+              autoComplete="off" maxLength={15} onChange={e=>changeQuery({...query,peer:e.target.value.toUpperCase().trim()})}/>
+            {invalidPair && query.peer ? <small>Choose a different listed ticker. Each optional phrase needs at least two adjacent letters or digits.</small> :
+              peer && <small>{peer.name} · {peer.exchange}</small>}
+            <label htmlFor="left-line">{ticker} product or business line</label>
+            <input id="left-line" value={query.left} disabled={working || !!offering} maxLength={120} placeholder="Optional exact phrase"
+              onChange={e=>changeQuery({...query,left:e.target.value})}/>
+            <label htmlFor="right-line">{query.peer||"Peer"} product or business line</label>
+            <input id="right-line" value={query.right} disabled={working} maxLength={120} placeholder="Optional exact phrase"
+              onChange={e=>changeQuery({...query,right:e.target.value})}/>
+            {offering && <Link to={`/research/${ticker}?scope=company&agent=filings&against=${encodeURIComponent(query.peer)}`}>Compare company disclosures instead</Link>}
+            <small>Blank fields compare issuer disclosures. A phrase restricts that side to matching passages. Only tickers leave this device. Overlap does not establish product equivalence.</small>
+          </div>}
           {web && !offering && choices.length>0 && <label className="agent-scope">
             Product to verify
             <select aria-label="Product to verify" value={product?.id??""} disabled={working} onChange={e=>{
+              if(included?.goal==="products")onInclude(null);
               setProductId(e.target.value);setStatus("idle");setFilter("all");setSteps([]);
             }}>
               {!product && <option disabled value="">Select a supported product</option>}
               {choices.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
           </label>}
-          {web && !product && <p className="agent-catalog-note">
+          {web && !product && <div className="agent-catalog-note">
             {offering && choices.length ? <Link to={`/research/${ticker}?scope=company&agent=products`}>
               This exact offering is not covered. Choose another {ticker} product <ArrowUpRight size={14}/></Link> :
               choices.length ? "Select a product to begin." : "No official product sources for this issuer yet. Use Discover online for SEC evidence."}
-          </p>}
+            <button type="button" onClick={()=>changeGoal("filings")}>Compare two tickers using filings <ArrowUpRight size={14}/></button>
+          </div>}
           {online && <form className="discovery-form" onSubmit={event=>{event.preventDefault();run();}}>
             <label htmlFor="discovery-question">What should we investigate?</label>
             <input id="discovery-question" value={question} maxLength={240} disabled={working}
@@ -197,16 +231,16 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
               onChange={e=>{setQuestion(e.target.value);setFilter("all");setStatus("idle");}}/>
             <small>Optional. Specify a capability like optical networking or endpoint security. Your full question stays on this device.</small>
           </form>}
-          {!result && !online && !web && <p className="agent-plan">{offering ? tasks[goal].plan : goal==="brief" && subject.catalog?.length
+          {!result && !online && !pair && !web && <p className="agent-plan">{offering ? tasks[goal].plan : goal==="brief" && subject.catalog?.length
             ? "Check company disclosures and show product examples. Choose a product for peer research."
             : "Check issuer disclosures only. Company totals are not product revenue."}</p>}
           <div className="agent-controls" data-working={working}>
             {result ? <span title={result.completedAt}><ListChecks size={15}/>
-              {result.trace.length} checks · {result.requests} {online || web ? "tool" : "API"} {result.requests===1 ? "read" : "reads"}</span>
-              : <span><Activity size={14}/> {web ? "Product pages" : online ? "SEC filings · Read-only" : "Read-only · Snapshot data"}</span>}
+              {result.trace.length} checks · {result.requests} {online || web || pair ? "tool" : "API"} {result.requests===1 ? "read" : "reads"}</span>
+              : <span><Activity size={14}/> {web ? "Product pages" : online || pair ? "SEC filings · Read-only" : "Read-only · Snapshot data"}</span>}
             {working
               ? <button onClick={stop}><Square size={13}/> Stop</button>
-              : <button disabled={web && !product} onClick={run}><Play size={14}/> {status==="idle" ? (web ? "Search web" : online ? "Search filings" : "Run agent") : "Run again"}</button>}
+              : <button disabled={invalidPair || (web && !product)} onClick={run}><Play size={14}/> {status==="idle" ? (pair ? "Compare disclosures" : web ? "Search web" : online ? "Search filings" : "Run agent") : "Run again"}</button>}
           </div>
           {online && !working && !result && <div className="agent-empty">
             <ScanSearch size={25}/><h3>Beyond the catalog</h3>
@@ -220,7 +254,7 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
             <p>Search for alternatives in {product.topic}. Check filings and reviewed product documents if a page is unavailable. You decide which products to shortlist.</p>
             <p>Exa receives the public product name and category. If search is unavailable, the agent uses other approved sources.</p>
           </div>}
-          {!online && !web && status==="idle" && <div className="agent-empty">
+          {!online && !web && !pair && status==="idle" && <div className="agent-empty">
             <ScanSearch size={25}/>
             <h3>What gets checked?</h3>
             {goal!=="peers" && <p>Revenue has to match the selected reporting scope. Missing amounts stay unknown.</p>}
@@ -246,7 +280,7 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
             {result.summary && <div className="discovery-summary">
               <strong>{result.trace[0]?.outcome}</strong><p>{result.summary}</p>
             </div>}
-            {result.criteria && product && <WeightControls topic={product.topic} weights={result.criteria.weights}
+            {result.criteria && (pair || product) && <WeightControls topic={pair?filingTopic:product!.topic} weights={result.criteria.weights}
               change={weights=>adjust({...result.criteria!,weights})}/>}
             <div className="agent-filters" role="group" aria-label="Filter findings">
               {(Object.keys(filters) as Filter[]).map(key=>{
@@ -257,6 +291,7 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
             </div>
             {visible.map((f,i)=><article className="agent-finding" data-kind={f.kind} key={goal+filter+(f.product?.ticker??i)}>
               <div className="agent-finding-title"><h3>{f.label}</h3><span>{labels[f.kind]}</span></div>
+              {f.filingPair && result.criteria && <FitCard finding={f} choices={result.criteria} change={adjust}/>}
               {f.product && <>
                 <div className="discovery-kind">{f.product.ticker} · {originLabels[f.product.via]} · {f.product.topic}</div>
                 {result.criteria && <FitCard finding={f} choices={result.criteria} change={adjust}/>}
@@ -278,6 +313,10 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
                   {f.sources.map(s=><div key={s.id}><strong>{s.title.split(" · ")[0]}</strong><p>{s.quote}</p></div>)}
                 </div>}
                 <div className="agent-links">
+                  <button type="button" onClick={()=>{
+                    changeGoal("filings");changeQuery({...query,peer:f.discovery!.ticker,right:""});
+                    dialog.current?.querySelector(".agent-scroll")?.scrollTo(0,0);
+                  }}>Compare filings <ArrowUpRight size={14}/></button>
                   <Link to={`/${f.discovery.catalog ? "research":"listing"}/${f.discovery.ticker}`}>
                     Inspect {f.discovery.ticker} <ArrowUpRight size={14}/>
                   </Link>
@@ -300,7 +339,7 @@ export default function ResearchAgent({subject,included,onInclude,onCompare,onEx
           </>}
         </div>
         {!working && (result || included) && <footer>
-          <span>{included ? `${included.goal==="products" ? included.subject:tasks[included.goal].label} included.` : "Draft only. Review before adding."}
+          <span>{included ? `${included.goal==="products" || included.goal==="filings" ? included.subject:tasks[included.goal].label} included.` : "Draft only. Review before adding."}
             {filter!=="all" && " Filters do not limit export."}</span>
           {included && <button className="agent-remove" onClick={()=>onInclude(null)}>Remove</button>}
           {included && included===result && <button className="agent-add" onClick={onExport}>

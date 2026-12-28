@@ -1,3 +1,4 @@
+import {filingTags,filingLabels,filingTopic} from "./filingSignals.ts";
 import type { Finding, Investigation } from "./researchAgent.ts";
 
 export const labels={
@@ -74,7 +75,7 @@ const context:[string,RegExp][]=[
   ["HPC",/\bhpc\b|high.performance computing/i],["Long haul",/long[ -]haul/i],
   ["Subsea",/subsea|submarine/i],["Metro",/\bmetro\b/i],
 ];
-export const dimensionName=(topic:string,key:Dimension)=>topic==="Coherent optical transport" && key==="features" ? "Process node (exact)" : labels[key];
+export const dimensionName=(topic:string,key:Dimension)=>topic===filingTopic && key!=="rate" ? filingLabels[key] : topic==="Coherent optical transport" && key==="features" ? "Process node (exact)" : labels[key];
 function tags(quotes:string[],vocabulary:[string,RegExp][],topic:string) {
   const rules=vocabulary===features ? [...features,...(byTopic[topic]??[])] : vocabulary;
   return rules.filter(([,rx])=>quotes.some(q=>rx.test(q))).map(([label])=>label);
@@ -96,8 +97,9 @@ function rate(quotes:string[]) {
 }
 
 export function similarity(f:Finding,weights:Weights):Similarity {
-  if (!f.product || f.sources.length<2) throw Error("Two product sources required");
-  const {topic,anchorCik,cik}=f.product;
+  const pair=f.product??f.filingPair;
+  if (!pair || f.sources.length<2 || pair.cik===pair.anchorCik) throw Error("Two issuers required");
+  const {topic,anchorCik,cik}=pair;
   const quotes=(id:number)=>f.sources.filter(s=>s.issuerCik===id).map(s=>s.quote).filter(Boolean);
   const a=quotes(anchorCik), b=quotes(cik);
   const indexes=(supports:(q:string,i:number)=>boolean)=>f.sources.flatMap((s,i)=>
@@ -109,12 +111,12 @@ export function similarity(f:Finding,weights:Weights):Similarity {
         fraction:x && y ? Math.min(x,y)/Math.max(x,y) : null,
         sourceIndexes:indexes(q=>rate([q])!==null)};
     }
-    const terms=(q:string[])=>dimension==="use" ? (q.length?[topic]:[]) :
+    const terms=(q:string[])=>f.filingPair ? filingTags(dimension,q) : dimension==="use" ? (q.length?[topic]:[]) :
       topic==="Coherent optical transport" && dimension==="features" ? nodes(q) :
       tags(q,dimension==="context"?context:features,topic);
     const left=terms(a),right=terms(b);
     return {dimension,left,right,fraction:overlap(left,right),
-      sourceIndexes:indexes((q,i)=>dimension==="use" ? i<2 : terms([q]).length>0)};
+      sourceIndexes:indexes((q,i)=>!f.filingPair && dimension==="use" ? i<2 : terms([q]).length>0)};
   });
   let total=0,included=0,points=0,count=0;
   for (const row of rows) {
@@ -126,13 +128,15 @@ export function similarity(f:Finding,weights:Weights):Similarity {
     count++;
     points+=weight*row.fraction;
   }
+  // A common channel and audience cannot substitute for a shared activity.
+  const linked=!f.filingPair || (rows[0].fraction??0)>0;
   return {rows,coverage:total?Math.round(100*included/total):0,
-    percent:count>=2 && included>=total/2 ? Math.round(100*points/included):null};
+    percent:linked && count>=2 && included>=total/2 ? Math.round(100*points/included):null};
 }
 
 export function scoreReport(report:Investigation,choices:Choices):Investigation {
-  const findings=report.findings.map(f=>f.product?{...f,similarity:similarity(f,choices.weights)}:f);
+  const findings=report.findings.map(f=>f.product||f.filingPair?{...f,similarity:similarity(f,choices.weights)}:f);
   findings.sort((a,b)=>(b.similarity?.percent??-1)-(a.similarity?.percent??-1) ||
     (b.similarity?.coverage??0)-(a.similarity?.coverage??0));
-  return {...report,findings,criteria:{...choices,method:"documented-overlap-v1"}};
+  return {...report,findings,criteria:{...choices,method:report.goal==="filings"?"filing-overlap-v1":"documented-overlap-v1"}};
 }

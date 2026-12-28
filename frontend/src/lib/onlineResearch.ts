@@ -108,6 +108,7 @@ export async function investigateOnline(subject:Subject,question:string,tools:Di
   const lines=passages(anchor.text);
   const topics=capabilities.filter(topic=>lines.some(l=>normalizeText(l).includes(topic) && !weak.test(l)));
   const score=(t:string)=>100*Number(q.includes(t))+10*relevance(t,topicWords)+
+    8*Number(!!passageFor(lines,t,topicWords))+
     5*Number(!!product && lines.some(l=>normalizeText(l).includes(product) && normalizeText(l).includes(t)));
   topics.sort((a,b)=>score(b)-score(a));
   const explicit=capabilities.find(t=>q.includes(t));

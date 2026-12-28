@@ -32,11 +32,11 @@ export function businessText(html) {
   flush();
   const body = paragraphs.join("\n");
   // Avoid matching a table of contents or treating legal exhibits as product evidence.
-  const start = [...body.matchAll(/\bitem\s+(1[.:\s]+business|4[.:\s]+information on the company)\b/gi)]
+  const start = [...body.matchAll(/(?:^|\n)[ \t]*item\s+(1[.:\s\u2013\u2014-]+business|4[.:\s\u2013\u2014-]+information on the company)\b/gi)]
     .filter(m=>m.index<45000).at(-1)?.index ?? 0;
   const section = body.slice(start,start+115000);
-  const end = section.search(/\bitem\s+(?:1a[.:\s]+risk factors|5[.:\s]+operating and financial review)\b/i);
-  return (end>1500 ? section.slice(0,end) : section).trim();
+  const end = section.search(/\n[ \t]*item\s+(?:1a[.:\s\u2013\u2014-]+risk factors|5[.:\s\u2013\u2014-]+operating and financial review)\b/i);
+  return (end>=0 ? section.slice(0,end) : section).trim();
 }
 
 // Only SEC paths constructed from validated filing identities may receive the SEC contact.
@@ -90,7 +90,7 @@ export function issuerIndex(feed, now) {
   if (feed.version!==1 || !Number.isFinite(age) || age < -day || age>7*day) throw Error("directory");
   const tickers = new Map(), issuers = new Map();
   for (const l of feed.listings) {
-    if (!Number.isSafeInteger(l.cik) || l.cik<=0 || !/^[A-Z][A-Z0-9.-]{0,11}$/.test(l.ticker) ||
+    if (!Number.isSafeInteger(l.cik) || l.cik<=0 || !/^[A-Z0-9][A-Z0-9.-]{0,14}$/.test(l.ticker) ||
         !l.name || !["NYSE","NYSE American","Nasdaq","CBOE","Cboe","BATS"].includes(l.exchange)) continue;
     // Historical profiles with a conflicting or missing CIK must not inherit a reused ticker.
     if (Object.hasOwn(feed.core,l.ticker) && feed.core[l.ticker]!==l.cik) continue;
@@ -105,13 +105,16 @@ const suffix = /(?:[,.\s]+(?:incorporated|inc|corp(?:oration)?|limited|ltd|plc|h
 function aliases(index) {
   const names = new Map();
   for (const l of index.issuers.values()) {
-    if (index.core[l.ticker]!==l.cik) continue;
+    const catalog=index.core[l.ticker]===l.cik;
     const legal = l.name.replace(/\s*\/[A-Z]{2,4}\/?$/i,"").replace(/[.,]+$/,"")
       .replace(suffix,"").trim().toLowerCase();
+    // Outside the catalog, require an unambiguous multi-word name. A common
+    // word or an acronym from a new listing cannot establish competition.
+    if (!catalog && (legal.length<9 || !/\s/.test(legal))) continue;
     const keys = [legal];
     const brand = legal.replace(/\s+(?:systems|technologies|technology|networks|communications|software|platforms)$/,"");
-    if (brand.length>=5) keys.push(brand);
-    if (/^[A-Z]{3,5}$/.test(l.ticker) && l.name.split(/\s+/).map(w=>w[0]).join("").startsWith(l.ticker)) keys.push(l.ticker.toLowerCase());
+    if (catalog && brand.length>=5) keys.push(brand);
+    if (catalog && /^[A-Z]{3,5}$/.test(l.ticker) && l.name.split(/\s+/).map(w=>w[0]).join("").startsWith(l.ticker)) keys.push(l.ticker.toLowerCase());
     for (const key of new Set(keys)) {
       if (key.length<3 || /^(?:other|advanced|on|global|power|network|international|sales|software|technology|services|enterprise|data|cloud|information|digital|systems|integrated|communications|supply|broad|security|solutions|app|all|new|customer|mobile|capital|business|partners|united|the|our|internet|future|group|first|companies|customers|key|industry|open|energy|marketing|product|hardware|products|online|providers|markets|performance|access|public|world|direct|range|primary|major|third|large|local|american|smart|common|core|platform|design|contents|target|future|real|service|management)$/i.test(key)) continue;
       if (names.has(key) && names.get(key)?.cik!==l.cik) names.set(key,null);
@@ -244,7 +247,7 @@ export async function discover(ticker,topic,signal) {
   });
   if (!topic) return doc;
   if (!doc.text.toLowerCase().includes(topic)) throw Error("unsupported");
-  return cached("topic:"+issuer.cik+":"+topic,async()=>{
+  return cached("topic:"+issuer.cik+":"+ticker+":"+doc.filing.accession+":"+topic,async()=>{
     const params=new URLSearchParams({q:`"${topic}"`,forms:"10-K,20-F,40-F",dateRange:"custom",
       startdt:new Date(now-450*day).toISOString().slice(0,10),enddt:new Date(now).toISOString().slice(0,10)});
     const response=await read("https://efts.sec.gov/LATEST/search-index?"+params,signal);

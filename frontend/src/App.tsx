@@ -2,10 +2,11 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Routes, Route, Link, NavLink, useLocation } from "react-router-dom";
 import CommandPalette from "./components/CommandPalette";
 import HomePage from "./pages/HomePage";
-import { ListingPage } from "./components/MarketFeed";
+
 import LoadingHint from "./components/LoadingHint";
 import { ChartNoAxesCombined, Building2, Compass, Search } from "lucide-react";
 
+const ListingPage = lazy(() => import("./pages/ListingPage"));
 const CompanyPage = lazy(() => import("./pages/CompanyPage"));
 const RevenueCoveragePage = lazy(() => import("./pages/RevenueCoveragePage"));
 const CompanyInformationCoveragePage = lazy(() => import("./pages/CompanyInformationCoveragePage"));

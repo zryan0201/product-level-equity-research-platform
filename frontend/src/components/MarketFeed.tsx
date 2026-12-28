@@ -1,10 +1,11 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { Link, useParams } from "react-router-dom";
+
 import { ArrowUpRight, FileText } from "lucide-react";
 import { filingUrl, validMarket, type Listing, type Market } from "../lib/market";
 
 const url = import.meta.env.VITE_SEC_FEED_URL ?? (import.meta.env.PROD
   ? "https://raw.githubusercontent.com/zryan0201/product-level-equity-research-platform/sec-feed/market.json" : "");
+export const feedEnabled=!!url;
 const Feed = createContext<{market?:Market; failed?:boolean}>({});
 export const useMarket = () => useContext(Feed);
 
@@ -52,7 +53,7 @@ export function MarketStatus() {
   </p>;
 }
 
-function Documents({market,listing}:{market:Market;listing:Listing}) {
+export function Documents({market,listing}:{market:Market;listing:Listing}) {
   const rows = market.filings[listing.cik] ?? [];
   return <div className="mt-3 text-sm">
     {rows.map(f=><a key={f.accession} className="flex flex-wrap items-center gap-3 border-t border-edge py-3 hover:text-accent"
@@ -77,25 +78,4 @@ export function RecentFilings({ticker}:{ticker:string}) {
     </summary>
     <Documents market={market} listing={listing}/>
   </details>;
-}
-
-export function ListingPage() {
-  const ticker=useParams().ticker?.toUpperCase();
-  const {market,failed}=useMarket();
-  const listing=market?.listings.find(l=>l.ticker===ticker);
-  return <section className="mx-auto max-w-3xl px-5 py-10 space-y-5">
-    <Link className="text-sm text-accent2" to="/">Back to search</Link>
-    {!market || !listing ? <p role="status">{!market && !failed && url ? "Checking the SEC directory..." :
-      "This listing is unavailable in the current directory. Search for another ticker."}</p> : <>
-      <p className="font-mono text-sm text-accent2">{ticker} · {listing.exchange} · CIK {listing.cik}</p>
-      <h1 className="text-3xl font-bold tracking-tight break-words">{listing.name}</h1>
-      <p className="text-dim">SEC filing coverage only. A product comparison requires a separate, evidence-backed product profile.</p>
-      <div className="card p-5">
-        <h2 className="text-lg font-semibold">Recent SEC filings</h2>
-        <p className="text-sm text-dim">Index through <time className="whitespace-nowrap">{market.through}</time> · <span className="whitespace-nowrap">Checked {market.asOf}</span>
-          {listing.firstSeen && ` · First seen in directory ${listing.firstSeen}`}</p>
-        <Documents market={market} listing={listing}/>
-      </div>
-    </>}
-  </section>;
 }

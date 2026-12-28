@@ -1,3 +1,4 @@
+import products from "./productSources.json" with {type:"json"};
 import type { SearchResult } from "../api/types";
 import type { QuarterlyUpdate } from "../api/quarterly-filings";
 import { validRelease } from "./disclosureChecks.ts";
@@ -36,13 +37,13 @@ export function rollingQuarter(m:Market | undefined,ticker:string) {
   return u;
 }
 
-export type SearchHit = SearchResult & { listing?:Listing };
+export type SearchHit = SearchResult & { listing?:Listing; webProductId?:string };
 
-export function mergeListings(m:Market | undefined, query:string, catalog:SearchResult[]):SearchHit[] {
+export function mergeListings(m:Market | undefined, query:string, catalog:SearchResult[],directoryOnly=false):SearchHit[] {
   if (!m) return catalog;
   const key = query.trim().toUpperCase();
   if (!key) return catalog;
-  const supplemental = m.listings.filter(l=>m.core[l.ticker]!==l.cik);
+  const supplemental = directoryOnly ? m.listings : m.listings.filter(l=>m.core[l.ticker]!==l.cik);
   const matches = supplemental.filter(l=>l.ticker===key ||
     (key.length>=2 && (l.ticker.startsWith(key) || l.name.toUpperCase().includes(key))));
   const rank = (l:Listing)=>l.ticker===key ? 0 : l.name.toUpperCase().startsWith(key) ? 1 :
@@ -52,7 +53,21 @@ export function mergeListings(m:Market | undefined, query:string, catalog:Search
     company_name:listing.name, primary_subsector_code:null, subsector_label:listing.exchange,
     quality_score:null, rank:rank(listing),
   }));
-  const reassigned = new Set(supplemental.filter(l=>m.core[l.ticker]).map(l=>l.ticker));
+  const reassigned = new Set(supplemental.filter(l=>Object.prototype.hasOwnProperty.call(m.core,l.ticker)).map(l=>l.ticker));
   const original = catalog.filter(r=>!reassigned.has(r.ticker));
-  return [...extra.filter(r=>r.rank===0), ...original, ...extra.filter(r=>r.rank>0)];
+  // The product inventory also contains issuers outside the frozen catalog.
+  // Require an exact name and the current ticker/CIK before opening a product.
+  const exact:SearchHit[]=[];
+  for (const p of products) {
+    if(p.name.toUpperCase()!==key || original.some(r=>r.offering_id && r.ticker===p.ticker &&
+      r.name.toUpperCase()===key)) continue;
+    const listing=m.listings.find(l=>l.ticker===p.ticker && l.cik===p.cik);
+    if(!listing || (Object.prototype.hasOwnProperty.call(m.core,p.ticker) && m.core[p.ticker]!==p.cik)) continue;
+    exact.push({ticker:p.ticker,kind:"product",name:p.name,webProductId:p.id,
+      listing:directoryOnly || m.core[p.ticker]!==p.cik ? listing : undefined,
+      company_name:listing.name,name_class:"specific_product",quality_score:null,
+      rank:0,primary_subsector_code:null,subsector_label:p.topic});
+  }
+  return [...extra.filter(r=>r.rank===0),...exact,...original.filter(r=>!exact.some(e=>
+    r.kind==="product" && e.ticker===r.ticker && r.name.toUpperCase()===key)),...extra.filter(r=>r.rank>0)];
 }

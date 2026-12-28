@@ -3,6 +3,7 @@ import {Check, ChevronDown, ExternalLink, SlidersHorizontal} from "lucide-react"
 import type {Finding, Investigation} from "../lib/researchAgent";
 import {dimensions,dimensionName,presets,scoreReport,type Choices,type Weights} from "../lib/similarity";
 import {investigateProducts,webSources} from "../lib/productResearch";
+import {filingTopic} from "../lib/filingSignals";
 import "./similarity.css";
 
 export function WeightControls({topic,weights,change}:{topic:string;weights:Weights;change:(w:Weights)=>void}) {
@@ -13,7 +14,7 @@ export function WeightControls({topic,weights,change}:{topic:string;weights:Weig
       <h4><SlidersHorizontal size={15}/> What matters to you?</h4>
       <div className="fit-presets">{Object.entries(presets).map(([name,p])=>
         <button key={name} type="button" aria-pressed={keys.every(k=>weights[k]===p[k])}
-          onClick={()=>change(p)}>{name}</button>)}</div>
+          onClick={()=>change(p)}>{topic===filingTopic && name!=="Balanced" ? (name==="Technical"?"Channels":"Customers") : name}</button>)}</div>
     </div>
     <div className="fit-weights">{keys.map(key=>
       <label key={key}>{dimensionName(topic,key)}
@@ -23,7 +24,7 @@ export function WeightControls({topic,weights,change}:{topic:string;weights:Weig
       </label>)}
     </div>
     <details><summary>How the percentage works</summary>
-      <p>Set a weight to zero to ignore that dimension. We normalize the remaining weights. Primary use matches when both sources support the same task. Feature and deployment scores count shared tags divided by all distinct tags in the cited text.</p>
+      <p>Set a weight to zero to ignore that dimension. We normalize the remaining weights. {topic===filingTopic ? "Each score compares shared terms to all distinct terms in that dimension. A shared business activity is required. We check up to eight passages per issuer; absent terms do not establish a difference." : "Primary use matches when both sources support the same task. Feature and deployment scores count shared tags divided by all distinct tags in the cited text."}</p>
       {keys.includes("rate") && <p>Rate class compares the smaller advertised number with the larger, after unit conversion. Process node is an exact match, not a measure of chip quality. Neither is a controlled speed test. Reach, channel basis and network conditions can differ.</p>}
       <p>Missing data is excluded, not scored zero. Coverage is the share of your weights with evidence on both sides. A score needs two dimensions and at least 50% coverage. Compare coverage before ranking. Even 100% means only that the scored mentions overlap, not that two products are interchangeable.</p>
     </details>
@@ -39,14 +40,14 @@ function Passage({source:s}:{source:Finding["sources"][number]}) {
 }
 
 export function FitCard({finding,choices,change}:{finding:Finding;choices:Choices;change:(c:Choices)=>void}) {
-  const f=finding.product,score=finding.similarity;
+  const f=finding.product??finding.filingPair,score=finding.similarity;
   if (!score || !f) return null;
   const picked=choices.shortlist.includes(f.ticker);
   return <div className="fit-card">
     <div className="fit-bar">
       <div className="fit-result" aria-live="polite">
         <strong>{score.percent===null?"Not scored":score.percent+"%"}</strong>
-        <span>{score.percent===null?"Insufficient dimensions":"Similarity"}<small>{score.coverage}% criteria covered</small></span>
+        <span>{score.percent===null?(finding.filingPair?"No shared activity or too little evidence":"Insufficient dimensions"):finding.filingPair?"Filing overlap":"Similarity"}<small>{score.coverage}% criteria covered</small></span>
       </div>
       <button type="button" className="fit-pick" aria-pressed={picked} onClick={()=>change({...choices,
         shortlist:picked ? choices.shortlist.filter(t=>t!==f.ticker):[...choices.shortlist,f.ticker]})}>
