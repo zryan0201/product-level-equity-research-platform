@@ -184,34 +184,6 @@ export interface EvidenceResponse {
   evidence: EvidenceItem[];
 }
 
-export interface GraphNode {
-  ticker: string;
-  name: string;
-  market_cap_usd: number | null;
-  primary_subsector_code: string;
-  subsector_label: string;
-  quality_score: number | null;
-  revenue_yoy_pct: number | null;
-  forecast_next_yoy_pct: number | null;
-}
-export interface GraphEdge {
-  source: string;
-  target: string;
-  peer_strength: number;
-  human_validated: boolean;
-  match_count: number;
-  top_match_score: number;
-  strength: number;
-}
-export interface GraphResponse {
-  center: string | null;
-  node_count: number;
-  edge_count: number;
-  nodes: GraphNode[];
-  edges: GraphEdge[];
-  legend: Record<string, string>;
-}
-
 export interface Comparable {
   level: string;
   anchor_product: string;
@@ -230,18 +202,6 @@ export interface ComparablesResponse {
   ticker: string;
   count: number;
   matches: Comparable[];
-}
-
-export interface Subsector {
-  code: string;
-  label: string;
-  sector_code: string;
-  sector_label: string;
-  company_count: number;
-}
-export interface SubsectorsResponse {
-  count: number;
-  subsectors: Subsector[];
 }
 
 export interface RevenueObservation {

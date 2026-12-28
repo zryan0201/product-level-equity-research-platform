@@ -45,11 +45,24 @@ Company screeners usually compare issuers at a sector or company level. Filings 
 - **Similarity enters a review queue, not a conclusion.** The comparison library preserves provenance and review status. Functional overlap, historical records, and ecosystem ties do not become validated substitutes.
 - **The assistant works on evidence you can inspect.** It ranks records in the browser for the selected issuer or offering, suggests what to verify, and links back to sources. No API key or generative model is required.
 
+## Product Competitor Search
+
+[Compare Azure Blob Storage](https://product-intel-297.netlify.app/research/MSFT?scope=company&agent=products&product=blobs) or [investigate Falcon Insight XDR](https://product-intel-297.netlify.app/research/CRWD?scope=company&agent=products&product=falcon). Choose **Search web**. Each candidate shows both products, short excerpts and links to the vendors. **Add to brief → Export brief** preserves the source URLs, retrieval dates, content hashes, and the agent's activity log.
+
+1. Start with a product in the [source inventory](frontend/src/lib/productSources.json), not a precomputed competitor pair. Check the issuer against the current listing directory and the product against its official page. A missing anchor stops the comparison.
+2. Ask [Exa's public web search](https://exa.ai/mcp) for candidate URLs using only the public product name and topic. Supplement this with vendor directory links and known product pages. A search hit alone is never evidence. If search is rate-limited, the summary identifies the official-sites-only run.
+3. [Read official pages](frontend/server/webSources.mjs) on approved HTTPS origins, subject to robots rules, time and size limits. No arbitrary URL input, credentials, SEC contact or user question goes to the search provider or vendors.
+4. [Compare documented uses](frontend/server/productWeb.mjs) across up to five distinct other listed issuers. Both products must pass identity and capability checks. The **inference** is overlap in a particular use, not guaranteed substitution, equivalent performance, or a product revenue estimate.
+
+Initial coverage: endpoint security, SIEM, object storage, AI accelerators, coherent optical transport and network orchestration. These are bounded source lists, not universal coverage. Access restrictions, client-rendered pages, stale listings, and missing evidence can withhold results. For unsupported products use **Discover online** for filing-level leads. Adding a new vendor requires verifying its official origin and listing identity; expanding into a different use case also needs a capability rule and tests.
+
+To reproduce: run `npm run test:research` in `frontend` for deterministic checks. With both local servers and Chrome running, `npm run test:web-products` exercises five live searches, the mobile layout and exports. Set `UI_BASE` to test a deployed site. Live results vary; the test requires documented pairs for at least two different starting companies.
+
 ## Discover Online
 
 [Try Blue Planet](https://product-intel-297.netlify.app/research/CIEN?agent=online) → **Search filings**. Or open any research profile, choose **Research agent → Discover online** and ask a competitor question. Check the quoted text before adding the result to a brief. The question is included in your approved JSON export.
 
-The hosted tool searches an online SEC excerpt index maintained by GitHub Actions, not an unrestricted web search. The daily job checks for new annual reports using the exchange directory and filing feed. It reuses unchanged documents for up to 14 days, follows a bounded set of peer issuers and keeps the prior index if a refresh fails. The filing, retrieval and index dates are distinct. An index older than seven days is not used.
+The filing tool queries SEC filings on demand with a scheduled excerpt index maintained by GitHub Actions as a backup. The activity log distinguishes SEC online reads from index reads. The daily job checks for new annual reports using the exchange directory and filing feed. It reuses unchanged documents for up to 14 days, follows a bounded set of peer issuers and keeps the prior index if a refresh fails. The filing, retrieval and index dates are distinct. An index older than seven days is not used.
 
 | Evidence | What you can conclude |
 | --- | --- |
@@ -76,13 +89,13 @@ node --experimental-strip-types scripts/evaluate-discovery.mjs /path/to/sec-feed
 node --experimental-strip-types scripts/evaluate-discovery.mjs /path/to/sec-feed --verify-sec
 ~~~
 
-With `SEC_USER_AGENT` set in the shell before `npm run dev`, the local server can query submissions, annual reports and the EDGAR full-text search index on demand. Only tickers and short filing terms go to the server, never the full question. The app falls back to indexed sources when available. A separate server-only function secret and `VITE_LIVE_DISCOVERY=true` would enable that mode in a hosted deployment. Do not put contact information in a browser variable.
+With `SEC_USER_AGENT` set in the shell before `npm run dev`, the local server can query submissions, annual reports and the EDGAR full-text search index on demand. Only tickers and short filing terms go to the server, never the full question. The app falls back to indexed sources when available. The hosted deployment uses a production Netlify secret for `SEC_USER_AGENT` and a public build switch `VITE_LIVE_DISCOVERY=true` for that mode. Do not put contact information in a browser variable.
 
 ## Run a Research Agent
 
 **What can I say about Palantir AIP revenue, and which Microsoft product should I compare it with?** This is a useful test because the evidence answers the two halves differently.
 
-The **local evidence assistant** ranks records already on screen. The three **catalog tasks** make additional read-only calls to the snapshot API, chooses the next check from the results and records why it stopped. The decision rules run in the browser. There is no hosted LLM, live crawl or API key requirement.
+The **local evidence assistant** ranks records already on screen. The three **catalog tasks** make additional read-only calls to the snapshot API, choose the next check from the results and record why they stopped. The decision rules run in the browser. These catalog tasks need neither a hosted LLM nor a live crawl. The separate web and filing tools run only on request.
 
 ### Try it in one minute
 

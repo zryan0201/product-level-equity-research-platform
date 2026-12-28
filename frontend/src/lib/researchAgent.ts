@@ -28,10 +28,11 @@ export type Step = { tool: string; ticker: string; purpose: string; outcome: str
 export type Finding = {
   label: string; text: string; kind: "record" | "inference" | "gap";
   sources: ResearchSource[]; peerId?: string; target?: {ticker:string; offeringId:string};
+  product?: {anchor:string;anchorCik:number;ticker:string;cik:number;topic:string;via:"search"|"directory"|"inventory";catalog:boolean};
   discovery?: {ticker:string; cik:number; scope:"named"|"reverse"|"prospective"|"overlap"; catalog:boolean; known:boolean};
 };
 export interface Investigation {
-  version: 1; goal: Goal | "online"; ticker: string; offeringId: string | null; subject: string;
+  version: 1; goal: Goal | "online" | "products"; ticker: string; offeringId: string | null; subject: string;
   question?: string; summary?: string;
   completedAt: string; findings: Finding[]; trace: Step[]; followUps: string[];
   status: "review" | "partial"; requests: number;

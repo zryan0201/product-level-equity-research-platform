@@ -2,7 +2,7 @@
 
 Added September 29, 2026. This is an additive presentation and evidence-navigation
 upgrade. No source release, legacy database, extraction model or revenue estimate
-was changed. The original company, galaxy and coverage pages remain available.
+was changed. The original company and coverage pages remain available.
 
 ## Demo routes
 

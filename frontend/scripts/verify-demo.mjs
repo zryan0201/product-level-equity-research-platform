@@ -24,8 +24,8 @@ try {
   await page.goto(base);
   await page.getByRole("heading", { name: /Start with what companies build/ }).waitFor();
   await page.getByText(/with quarterly revenue · No live prices/).waitFor();
-  await page.getByText(/\d+ companies · \d+ links/).waitFor();
-  await page.locator(".force-graph-container canvas").first().waitFor();
+  await page.getByRole("heading", {name:"Guided research"}).waitFor();
+  assert.equal(await page.locator("canvas").count(),0);
   await screenshot("01-home.png");
 
   const entry = page.getByRole("combobox", { name: "Company name, ticker, or product" });

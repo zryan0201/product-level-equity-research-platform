@@ -64,7 +64,7 @@ export default function CompanyPage() {
       <div className="mx-auto max-w-2xl px-5 py-20 text-center">
         <div className="text-2xl font-semibold mb-2">Unknown ticker “{t}”.</div>
         <p className="text-dim mb-6">It isn’t in the ICB Technology universe.</p>
-        <Link to="/" className="chip hover:!text-ink">← back to the galaxy</Link>
+        <Link to="/" className="chip hover:!text-ink">← back to search</Link>
       </div>
     );
   }

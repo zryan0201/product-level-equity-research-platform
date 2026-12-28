@@ -123,7 +123,7 @@ branded companies (77 candidates ≥ $5B still have <3 branded products):
   `python3 -m etl.llm_enrich_insights --limit 20`
 - Served at `GET /companies/{ticker}/insight`.
 
-## Company galaxy graph (backend for the frontend galaxy view)
+## Company graph API (retained for programmatic use)
 
 `GET /graph` returns nodes + weighted edges for force-directed rendering:
 ego mode (`?ticker=NVDA&depth=1`), subsector cluster (`?subsector=10102010`),

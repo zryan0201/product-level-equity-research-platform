@@ -1,19 +1,13 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Database, GitCompareArrows, Layers3, ShieldCheck } from "lucide-react";
 import { api } from "../api/client";
-import type { GraphResponse, Subsector } from "../api/types";
 import type { QuarterlyCoverage } from "../api/quarterly-filings";
-import LoadingHint from "../components/LoadingHint";
 import ResearchLayers from "../components/ResearchLayers";
 import { ProductSearch } from "../components/CommandPalette";
 import { MarketStatus } from "../components/MarketFeed";
 import { pct, pctColor } from "../lib/format";
 import "./home.css";
-
-const GalaxyGraph = lazy(() => import("../components/GalaxyGraph"));
-
-type Mode = { kind: "top"; n: number } | { kind: "sub"; code: string };
 
 const examples = [
   { ticker:"PLTR", id:"aip", name:"Palantir AIP", topic:"Compare with peers", view:"compare", Icon:GitCompareArrows },
@@ -23,15 +17,8 @@ const examples = [
 
 export default function HomePage() {
   const navigate = useNavigate();
-  const [subsectors, setSubsectors] = useState<Subsector[]>([]);
-  const [mode, setMode] = useState<Mode>({ kind: "top", n: 50 });
-  const [graph, setGraph] = useState<GraphResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [err, setErr] = useState<string | null>(null);
   const [leaders, setLeaders] = useState<Awaited<ReturnType<typeof api.leaders>>["leaders"] | null>(null);
-  const [attempt, setAttempt] = useState(0);
-  const mapHeading = useRef<HTMLDivElement>(null);
-  const [exploring, setExploring] = useState(false);
+  const [showLeaders, setShowLeaders] = useState(false);
   const [release, setRelease] = useState<QuarterlyCoverage>();
 
   useEffect(() => {
@@ -44,50 +31,13 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    if (!("IntersectionObserver" in window)) {setExploring(true); return;}
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        setExploring(true);
-        observer.disconnect();
-      }
-    }, {rootMargin:"150px"});
-    observer.observe(mapHeading.current!);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!exploring) return;
+    if (!showLeaders || leaders) return;
     let active = true;
-    api.subsectors().then((r) => {
-      if (active) setSubsectors(r.subsectors.filter((s) => s.code !== "OUT_OF_SCOPE" && s.company_count >= 5));
-    }).catch(() => {});
     api.leaders({ metric: "yoy_pct", limit: 12 }).then((r) => {
       if (active) setLeaders(r.leaders);
     }).catch(() => { if (active) setLeaders([]); });
     return () => { active = false; };
-  }, [attempt, exploring]);
-
-  useEffect(() => {
-    if (!exploring) return;
-    let cancelled = false;
-    setLoading(true);
-    setErr(null);
-    const req =
-      mode.kind === "top"
-        ? api.graph({ top: mode.n, max_edges: 500, min_strength: 0.4 })
-        : api.graph({ subsector: mode.code, max_edges: 600, min_strength: 0.45 });
-    req
-      .then((g) => !cancelled && setGraph(g))
-      .catch((e) => {
-        if (cancelled) return;
-        setGraph(null);
-        setErr(e instanceof Error ? e.message : "Unknown error");
-      })
-      .finally(() => !cancelled && setLoading(false));
-    return () => {
-      cancelled = true;
-    };
-  }, [mode, attempt, exploring]);
+  }, [showLeaders, leaders]);
 
   return (
     <div className="home-shell">
@@ -103,6 +53,9 @@ export default function HomePage() {
           </Link>
           <Link className="discovery-start" to="/research/CIEN?agent=online">
             <span>Discover online</span> Who competes with Blue Planet? <ArrowUpRight size={14}/>
+          </Link>
+          <Link className="discovery-start" to="/research/MSFT?scope=company&agent=products&product=blobs">
+            <span>Web products</span> Compare Azure Blob Storage <ArrowUpRight size={14}/>
           </Link>
           <MarketStatus/>
           <p className="research-entry-status"><Database size={14}/>{release
@@ -122,48 +75,12 @@ export default function HomePage() {
             </Link>)}
         </div>
       </section>
-      <div className="map-heading" ref={mapHeading}>
-        <h2 id="galaxy-title">Technology Galaxy</h2>
-        <select aria-label="Company map universe" value={mode.kind==="top" ? "" : mode.code}
-          onChange={e=>setMode(e.target.value ? {kind:"sub", code:e.target.value} : {kind:"top", n:50})}>
-          <option value="">Top 50 by market cap</option>
-          {subsectors.map(s=><option key={s.code} value={s.code}>{s.label} ({s.company_count})</option>)}
-        </select>
-      </div>
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-5">
-        <div className="card p-3 min-w-0">
-          <div className="relative rounded-xl overflow-hidden bg-void/60 border border-edge/60">
-            {loading && <Centered><LoadingHint label="Preparing company map…" /></Centered>}
-            {err && !loading && <Centered><div role="alert" className="space-y-3 p-6 text-center">
-              <p>The company map is temporarily unavailable.</p>
-              <button type="button" className="chip hover:text-ink" onClick={() => setAttempt((v) => v + 1)}>Retry map</button>
-            </div></Centered>}
-            {!loading && !err && graph && (
-              <Suspense fallback={<Centered><LoadingHint label="Opening the galaxy…" /></Centered>}>
-                <GalaxyGraph data={graph} onPick={(t) => navigate(`/company/${t}`)} height={580} />
-              </Suspense>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-3 text-xs text-faint">
-            <span>{graph ? `${graph.node_count} companies · ${graph.edge_count} links` : ""}</span>
-            <span className="flex items-center gap-3">
-              <Legend swatch="#38e8ff" label="historical review" />
-              <Legend swatch="#639ee7" label="model candidate" />
-              <span>halo = growth</span>
-            </span>
-          </div>
-        </div>
-
-        <aside className="card p-4 h-fit">
-          <div className="flex items-center justify-between mb-1">
-            <h2 className="font-semibold">Growth leaders</h2>
-            <span className="chip !py-0">Revenue YoY</span>
-          </div>
+      <details className="mt-8 border-t border-edge pt-4" onToggle={event=>setShowLeaders(event.currentTarget.open)}>
+        <summary className="cursor-pointer text-sm text-dim mb-3">Growth leaders · Revenue YoY</summary>
           <p className="text-xs text-faint mb-3">
             Historical snapshot. Near-zero-base micro-caps excluded.
           </p>
-          <ol className="space-y-1">
+          <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {leaders?.map((l, i) => (
               <li key={l.ticker + i}>
                 <button
@@ -184,21 +101,7 @@ export default function HomePage() {
             {!leaders ? <li className="text-sm text-faint px-2">Loading…</li>
               : !leaders.length && <li className="text-sm text-faint px-2">No growth leaders available.</li>}
           </ol>
-
-        </aside>
-      </div>
+      </details>
     </div>
-  );
-}
-
-function Centered({ children }: { children: React.ReactNode }) {
-  return <div className="flex items-center justify-center h-[580px] text-sm text-dim">{children}</div>;
-}
-function Legend({ swatch, label }: { swatch: string; label: string }) {
-  return (
-    <span className="inline-flex items-center gap-1.5">
-      <span className="inline-block h-1.5 w-4 rounded-full" style={{ background: swatch }} />
-      {label}
-    </span>
   );
 }

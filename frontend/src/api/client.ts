@@ -6,8 +6,6 @@ import type {
   PeersResponse,
   InsightResponse,
   EvidenceResponse,
-  GraphResponse,
-  SubsectorsResponse,
   ComparablesResponse,
   SegmentsResponse,
   ProductRevenueResponse,
@@ -89,15 +87,6 @@ export const api = {
   segments: (ticker: string) => get<SegmentsResponse>(`/companies/${ticker}/segments`),
   evidence: (ticker: string, context?: string) =>
     get<EvidenceResponse>(`/companies/${ticker}/evidence`, { context }),
-  graph: (opts: {
-    ticker?: string;
-    depth?: number;
-    subsector?: string;
-    top?: number;
-    min_strength?: number;
-    max_edges?: number;
-  }) => get<GraphResponse>("/graph", opts),
-  subsectors: () => get<SubsectorsResponse>("/subsectors"),
   leaders: (opts?: { scope?: string; metric?: string; limit?: number; include_low_base?: boolean }) =>
     get<{ leaders: any[]; low_base_excluded: boolean }>("/growth/leaders", opts),
 };

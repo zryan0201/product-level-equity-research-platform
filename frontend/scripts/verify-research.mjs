@@ -172,11 +172,11 @@ try {
       await tab("Product comparison");if(width===390)await shot("mobile-comparison");
     }
   });
-  await check("Company overview, coverage and galaxy remain reachable",async()=>{
+  await check("Company overview, coverage and search remain reachable",async()=>{
     await page.setViewportSize({width:1440,height:1050});await page.getByRole("link",{name:"Company overview",exact:true}).click();
     await page.getByRole("link",{name:/Open product research/}).waitFor();assert(page.url().endsWith("/company/PLTR"));
     await page.goto(`${base}/company-information`);await page.getByRole("heading",{name:"Company information coverage"}).waitFor();
-    await page.goto(`${base}/`);await page.locator("canvas").first().waitFor();
+    await page.goto(`${base}/`);await page.getByRole("heading",{name:"Guided research"}).waitFor();
   });
   assert.deepEqual(hashes(),before,"Source releases or legacy database were modified");
   assert.deepEqual(errors,[],"Browser exceptions");

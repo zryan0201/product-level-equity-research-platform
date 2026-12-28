@@ -24,7 +24,15 @@ body:has(.agent-drawer[open]) { overflow:hidden; }
 .agent-body .research-eyebrow { margin:0 0 6px; }
 .agent-scroll { padding:22px 24px 32px; overflow:auto; overscroll-behavior:contain; flex:1; }
 .agent-goals { display:grid; gap:6px; grid-template-columns:repeat(2,minmax(0,1fr)); }
-.agent-goals button:last-child { color:#83efd8; }
+.agent-goals button:nth-child(n+4) { color:#83efd8; }
+.agent-goals button:last-child:nth-child(odd) { grid-column:1/-1; }
+.agent-web-pair { display:grid; gap:12px; margin:12px 0; }
+.agent-web-pair a { display:block; padding:12px; background:#112333; border-radius:8px; border-left:2px solid #70ead0; overflow-wrap:anywhere; }
+.agent-web-pair a+a { border-color:#86b1ff; }
+.agent-web-pair b { font-size:13px; color:#ddedfc; }
+.agent-web-pair svg { display:inline; margin-left:4px; }
+.agent-web-pair blockquote { font-size:13px; line-height:1.55; margin-top:6px; color:#bccee0; }
+.agent-trace li > div { min-width:0; overflow-wrap:anywhere; }
 .discovery-form { display:grid; gap:8px; margin:18px 0; font-size:14px; font-weight:650; }
 .discovery-form input { width:100%; min-width:0; background:#07101c; border:1px solid #395069; padding:11px; border-radius:8px; font:inherit; font-weight:500; }
 .discovery-form input:focus { outline:2px solid #63e8cd; }
@@ -45,6 +53,7 @@ body:has(.agent-drawer[open]) { overflow:hidden; }
 .agent-scope select { width:100%; min-width:0; background:#122333; color:#e4eff8; border:1px solid var(--rule); border-radius:8px; padding:11px; font-size:14px; }
 .agent-body .agent-catalog-note { border-left:2px solid #e2bb74; padding:8px 12px; margin-bottom:15px; background:#192636; overflow-wrap:anywhere; }
 .agent-controls { justify-content:space-between; flex-wrap:wrap; padding-bottom:16px; border-bottom:1px solid var(--rule); }
+.agent-goals+.agent-scope { margin-top:16px; }
 .agent-goals+.agent-controls { padding-top:12px; }
 .agent-controls[data-working=true] { position:sticky; top:0; background:#0c1623; padding-top:6px; z-index:1; }
 .agent-controls span,.agent-body footer,.agent-body .agent-meta { font-size:12px; color:var(--quiet); }

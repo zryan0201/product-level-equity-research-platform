@@ -92,7 +92,7 @@ function Workspace({ ticker, bundle, retry }: { ticker:string; bundle:Bundle; re
   },[hash,ticker]);
   const offerings = useMemo(()=>buildOfferings(bundle.profile,bundle.info),[bundle]);
   const selected = params.get("offering");
-  const companyScope = !selected && params.get("scope")==="company";
+  const companyScope = !selected && (params.get("scope")==="company" || params.get("agent")==="products");
   const offering = companyScope ? undefined : selected ? offerings.find(o=>o.id===selected) : offerings[0];
   const [approved,setApproved] = useState<Investigation | null>(null);
   const subjectId = offering?.id ?? null;
