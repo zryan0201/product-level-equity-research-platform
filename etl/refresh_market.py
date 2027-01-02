@@ -21,11 +21,17 @@ FILE = re.compile(r"edgar/data/(\d+)/(\d{10}-\d{2}-\d{6})\.txt")
 def download(path, agent):
     sleep(0.35)
     request = Request("https://www.sec.gov/" + path, headers={"User-Agent": agent})
-    with urlopen(request, timeout=60) as response:
-        data = response.read(128 * 1024**2)
-        if not data or len(data) == 128 * 1024**2:
-            raise ValueError("Invalid SEC file size")
-        return data
+    print(f"Downloading SEC source: {request.full_url}", flush=True)
+    try:
+        with urlopen(request, timeout=60) as response:
+            data = response.read(128 * 1024**2)
+            if not data or len(data) == 128 * 1024**2:
+                raise ValueError("Invalid SEC file size")
+            return data
+    except HTTPError as exc:
+        # Log the public source, never the contact header. Access denials stay fatal.
+        print(f"SEC source failed: HTTP {exc.code} for {request.full_url}", flush=True)
+        raise
 
 
 def registry(source, prior, today):
@@ -69,16 +75,45 @@ def quarter(day):
     return f"{day.year}Q{(day.month - 1) // 3 + 1}"
 
 
+def index_date(raw):
+    """Reject error pages and obtain the index's actual publication coverage date."""
+    header = raw[:8192].decode("latin-1")
+    received = re.search(r"(?m)^Last Data Received:[ \t]+([^\r\n]+)", header)
+    if (not re.search(r"(?m)^Description:[ \t]+Master Index of EDGAR Dissemination Feed[ \t]*\r?$", header)
+            or "CIK|Company Name|Form Type|Date Filed|Filename" not in header.splitlines()
+            or not received):
+        raise ValueError("Invalid SEC master index header")
+    try:
+        return datetime.strptime(received[1].strip(), "%B %d, %Y").date()
+    except ValueError as exc:
+        raise ValueError("Invalid SEC master index coverage date") from exc
+
+
 def recent_indexes(today, agent):
-    start, _ = dates_for_quarter(quarter(today))
-    for day in (start - timedelta(days=1), today):
-        label = quarter(day)
-        try:
-            yield download(f"Archives/edgar/full-index/{label[:4]}/QTR{label[-1]}/master.idx", agent)
-        except HTTPError as exc:
-            # A new quarter can open on a weekend before the first index exists.
-            if exc.code != 404 or day != today or (today - start).days > 5:
-                raise
+    current = quarter(today)
+    start, _ = dates_for_quarter(current)
+    previous = quarter(start - timedelta(days=1))
+    # SEC's rolling index can still cover the previous quarter over a holiday.
+    # Ask for the published aggregate instead of guessing a new-quarter URL.
+    # https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
+    paths = (
+        f"Archives/edgar/full-index/{previous[:4]}/QTR{previous[-1]}/master.idx",
+        "Archives/edgar/full-index/master.idx",
+    )
+    for path in paths:
+        raw = download(path, agent)
+        received = index_date(raw)
+        if received > today:
+            raise ValueError(f"SEC index coverage is in the future: {path}")
+        if path == paths[0]:
+            if quarter(received) != previous:
+                raise ValueError(f"SEC historical index has the wrong quarter: {path}")
+        elif ((today - received).days > 7 or
+              (quarter(received) != current and
+               not (quarter(received) == previous and (today - start).days <= 5))):
+            raise ValueError(f"SEC rolling index stale: last data received {received}")
+        print(f"SEC index checked: {path}; last data received {received}", flush=True)
+        yield raw
 
 
 def newer_fact(ticker, cik, source, baseline, old, today):
